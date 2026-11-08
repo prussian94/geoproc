@@ -1,20 +1,30 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
+import { SQSClient, SendMessageCommand } from '@aws-sdk/client-sqs';
+import { ECSClient, StopTaskCommand } from '@aws-sdk/client-ecs';
+import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { toProcessDescription, toProcessSummary } from './cwl.js';
-import { getProcess, listProcesses, putJob } from './registry.js';
+import { getJob, getProcess, listJobs, listProcesses, markDismissed, putJob } from './registry.js';
 import type { JobRecord } from './types.js';
 
 const CONF_BASE = 'http://www.opengis.net/spec/ogcapi-processes-1/1.0/conf';
-// Declared classes grow with the phases: job-list + dismiss arrive in Phase 2.
 const CONFORMS_TO = [
   `${CONF_BASE}/core`,
   `${CONF_BASE}/ogc-process-description`,
   `${CONF_BASE}/json`,
   `${CONF_BASE}/oas30`,
+  `${CONF_BASE}/job-list`,
+  `${CONF_BASE}/dismiss`,
 ];
 
 const lambda = new LambdaClient({});
+const sqs = new SQSClient({});
+const ecs = new ECSClient({});
+const s3 = new S3Client({});
+
+const { QUEUE_URL = '', CLUSTER_ARN = '' } = process.env;
 
 const NO_SUCH_PROCESS = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/no-such-process';
 
@@ -69,48 +79,147 @@ export function buildApp(): FastifyInstance {
       if (!rec) {
         return reply.code(404).send({ type: NO_SUCH_PROCESS, detail: req.params.processId });
       }
-      // Phase 1: sync fast path only, FaaS-class processes (eligibility gating, Ch. 3.6).
-      if (rec.substrate !== 'lambda' || !rec.lambdaFunction) {
-        return reply.code(501).send({ detail: 'async execution arrives in Phase 2; this process is not sync-eligible' });
+
+      // Sync fast path: FaaS-class processes only (eligibility gating, Ch. 3.6).
+      if (rec.substrate === 'lambda' && rec.lambdaFunction) {
+        const jobId = randomUUID();
+        const tSubmit = new Date().toISOString();
+        const tProcStart = new Date().toISOString();
+        const invoke = await lambda.send(
+          new InvokeCommand({
+            FunctionName: rec.lambdaFunction,
+            Payload: Buffer.from(JSON.stringify({ jobId, processId: rec.processId, inputs: req.body.inputs })),
+          }),
+        );
+        const tProcEnd = new Date().toISOString();
+
+        const payload = invoke.Payload ? JSON.parse(Buffer.from(invoke.Payload).toString()) : {};
+        const failed = invoke.FunctionError !== undefined;
+
+        const job: JobRecord = {
+          jobId,
+          processId: rec.processId,
+          status: failed ? 'failed' : 'successful',
+          created: tSubmit,
+          tSubmit,
+          tProcStart,
+          tProcEnd,
+          tPersist: new Date().toISOString(),
+          outputs: failed ? undefined : payload.outputs,
+          failureCode: failed ? 'user:function-error' : undefined,
+        };
+        await putJob(job);
+
+        if (failed) {
+          return reply.code(500).send({ detail: 'process execution failed', jobId });
+        }
+        reply.header('Link', `</jobs/${jobId}>; rel="monitor"`);
+        return payload.outputs;
       }
 
+      // Async path: queue-dispatched container execution (Ch. 3.6, DR3).
       const jobId = randomUUID();
       const tSubmit = new Date().toISOString();
-      const tProcStart = new Date().toISOString();
-      const invoke = await lambda.send(
-        new InvokeCommand({
-          FunctionName: rec.lambdaFunction,
-          Payload: Buffer.from(JSON.stringify({ jobId, processId: rec.processId, inputs: req.body.inputs })),
-        }),
-      );
-      const tProcEnd = new Date().toISOString();
-
-      const payload = invoke.Payload ? JSON.parse(Buffer.from(invoke.Payload).toString()) : {};
-      const failed = invoke.FunctionError !== undefined;
-
       const job: JobRecord = {
         jobId,
         processId: rec.processId,
-        status: failed ? 'failed' : 'successful',
+        status: 'accepted',
         created: tSubmit,
         tSubmit,
-        tProcStart,
-        tProcEnd,
-        tPersist: new Date().toISOString(),
-        outputs: failed ? undefined : payload.outputs,
-        failureCode: failed ? 'user:function-error' : undefined,
+        inputs: req.body.inputs,
       };
       await putJob(job);
+      await sqs.send(new SendMessageCommand({ QueueUrl: QUEUE_URL, MessageBody: JSON.stringify({ jobId }) }));
 
-      if (failed) {
-        return reply.code(500).send({ detail: 'process execution failed', jobId });
-      }
-      reply.header('Link', `</jobs/${jobId}>; rel="monitor"`);
-      return payload.outputs;
+      reply.header('Location', `${base(req)}/jobs/${jobId}`);
+      return reply.code(201).send(statusInfo(job, base(req)));
     },
   );
 
+  app.get('/jobs', async (req) => {
+    const jobs = await listJobs();
+    return {
+      jobs: jobs.map((j) => statusInfo(j, base(req))),
+      links: [{ href: `${base(req)}/jobs`, rel: 'self', type: 'application/json' }],
+    };
+  });
+
+  app.get<{ Params: { jobId: string } }>('/jobs/:jobId', async (req, reply) => {
+    const job = await getJob(req.params.jobId);
+    if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
+    return statusInfo(job, base(req));
+  });
+
+  app.get<{ Params: { jobId: string } }>('/jobs/:jobId/results', async (req, reply) => {
+    const job = await getJob(req.params.jobId);
+    if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
+    if (job.status !== 'successful') {
+      return reply.code(404).send({ type: RESULTS_NOT_READY, detail: `job status: ${job.status}` });
+    }
+    // S3 hrefs -> short-lived presigned URLs (Ch. 3.7): clients never touch object-store credentials.
+    const outputs = job.outputs ?? {};
+    const presigned: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(outputs)) {
+      const href = (value as { href?: string }).href;
+      if (href?.startsWith('s3://')) {
+        const [, , bucket, ...keyParts] = href.split('/');
+        presigned[key] = {
+          href: await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: keyParts.join('/') }), {
+            expiresIn: 900,
+          }),
+        };
+      } else {
+        presigned[key] = value;
+      }
+    }
+    return presigned;
+  });
+
+  app.delete<{ Params: { jobId: string } }>('/jobs/:jobId', async (req, reply) => {
+    const job = await getJob(req.params.jobId);
+    if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
+    if (job.status !== 'accepted' && job.status !== 'running') {
+      return reply.code(400).send({ detail: `job is ${job.status}; only accepted/running jobs can be dismissed` });
+    }
+    if (job.taskArn) {
+      await ecs.send(new StopTaskCommand({ cluster: CLUSTER_ARN, task: job.taskArn, reason: 'dismissed via OGC API' }));
+    }
+    await markDismissed(job.jobId);
+    const updated = await getJob(job.jobId);
+    return statusInfo(updated!, base(req));
+  });
+
   return app;
+}
+
+const NO_SUCH_JOB = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/no-such-job';
+const RESULTS_NOT_READY = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/result-not-ready';
+
+/** OGC statusInfo document; exposes the QA6 timestamp chain as additional properties. */
+function statusInfo(job: JobRecord, baseUrl: string) {
+  return {
+    jobID: job.jobId,
+    processID: job.processId,
+    type: 'process',
+    status: job.status,
+    created: job.created,
+    finished: job.tPersist,
+    timestamps: {
+      tSubmit: job.tSubmit,
+      tDequeue: job.tDequeue,
+      tTaskStart: job.tTaskStart,
+      tProcStart: job.tProcStart,
+      tProcEnd: job.tProcEnd,
+      tPersist: job.tPersist,
+    },
+    failureCode: job.failureCode,
+    links: [
+      { href: `${baseUrl}/jobs/${job.jobId}`, rel: 'self', type: 'application/json' },
+      ...(job.status === 'successful'
+        ? [{ href: `${baseUrl}/jobs/${job.jobId}/results`, rel: 'http://www.opengis.net/def/rel/ogc/1.0/results', type: 'application/json' }]
+        : []),
+    ],
+  };
 }
 
 /** Minimal OpenAPI 3.0 contract (oas30 conformance artifact); grows with the phases. */

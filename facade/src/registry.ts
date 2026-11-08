@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, GetCommand, PutCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
+import { DynamoDBDocumentClient, GetCommand, PutCommand, ScanCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { JobRecord, ProcessRecord } from './types.js';
 
 const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
@@ -27,4 +27,21 @@ export async function putJob(job: JobRecord): Promise<void> {
 export async function getJob(jobId: string): Promise<JobRecord | undefined> {
   const r = await doc.send(new GetCommand({ TableName: JOBS_TABLE, Key: { jobId } }));
   return r.Item as JobRecord | undefined;
+}
+
+export async function listJobs(): Promise<JobRecord[]> {
+  const r = await doc.send(new ScanCommand({ TableName: JOBS_TABLE }));
+  return (r.Items ?? []) as JobRecord[];
+}
+
+export async function markDismissed(jobId: string): Promise<void> {
+  await doc.send(
+    new UpdateCommand({
+      TableName: JOBS_TABLE,
+      Key: { jobId },
+      UpdateExpression: 'SET #s = :d, tPersist = :t',
+      ExpressionAttributeNames: { '#s': 'status' },
+      ExpressionAttributeValues: { ':d': 'dismissed', ':t': new Date().toISOString() },
+    }),
+  );
 }

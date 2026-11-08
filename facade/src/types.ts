@@ -40,6 +40,9 @@ export interface JobRecord {
   processId: string;
   status: JobStatus;
   created: string;
+  inputs?: Record<string, unknown>;
+  taskArn?: string;
+  outputPrefix?: string;
   tSubmit?: string;
   tDequeue?: string;
   tTaskStart?: string;

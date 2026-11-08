@@ -36,10 +36,39 @@ const record: ProcessRecord = {
   },
 };
 
+const fargateRecord: ProcessRecord = {
+  processId: 'echo-fargate',
+  version: '1.0.0',
+  substrate: 'fargate',
+  imageDigest: 'asset:echo-container', // Phase 3 replaces with real digest pinning via DRU
+  owner: 'seed',
+  createdAt: new Date().toISOString(),
+  descriptor: {
+    cwlVersion: 'v1.2',
+    class: 'Workflow',
+    id: 'echo-fargate',
+    label: 'Echo (container, async)',
+    doc: 'Container-class echo exercising the full async plane: queue, RunTask, completion, results.',
+    inputs: {
+      message: { type: 'string', label: 'Message' },
+      sleepSeconds: { type: 'int?', label: 'Simulated work duration', default: 0 },
+    },
+    outputs: {
+      result: { type: 'File', label: 'Result JSON on object storage' },
+    },
+    hints: {
+      'geoproc:substrate': 'fargate',
+      ResourceRequirement: { coresMin: 0.25, ramMin: 512 },
+    },
+  },
+};
+
 const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}));
-doc
-  .send(new PutCommand({ TableName: table, Item: record }))
-  .then(() => console.log(`seeded process '${record.processId}' -> ${table} (worker: ${fnName})`))
+Promise.all([
+  doc.send(new PutCommand({ TableName: table, Item: record })),
+  doc.send(new PutCommand({ TableName: table, Item: fargateRecord })),
+])
+  .then(() => console.log(`seeded 'echo' (lambda: ${fnName}) and 'echo-fargate' -> ${table}`))
   .catch((err) => {
     console.error(err);
     process.exit(1);
