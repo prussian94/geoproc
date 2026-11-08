@@ -1,0 +1,51 @@
+/** Registry record for a deployed process (Ch. 4.4). Phase 1: seeded only; Phase 3 adds DRU. */
+export interface ProcessRecord {
+  processId: string;
+  version: string;
+  /** OCI image digest for container-class processes; 'lambda' class carries a function name instead. */
+  imageDigest?: string;
+  /** Lambda function name for the FaaS-class sync path (descriptor-driven substrate selection, P3). */
+  lambdaFunction?: string;
+  substrate: 'lambda' | 'fargate';
+  owner: string;
+  createdAt: string;
+  descriptor: CwlDescriptor;
+}
+
+/** Minimal single-step CWL application package (OGC 20-089r1 profile, Ch. 3.4). */
+export interface CwlDescriptor {
+  cwlVersion: string;
+  class: 'Workflow';
+  id: string;
+  label?: string;
+  doc?: string;
+  inputs: Record<string, CwlParameter>;
+  outputs: Record<string, CwlParameter>;
+  hints?: Record<string, unknown>;
+}
+
+export interface CwlParameter {
+  type: string; // string | int | long | float | double | boolean | File (optionally '?'-suffixed)
+  label?: string;
+  doc?: string;
+  default?: unknown;
+}
+
+/** OGC job statuses (Part 1, Table 6). */
+export type JobStatus = 'accepted' | 'running' | 'successful' | 'failed' | 'dismissed';
+
+/** Lifecycle timestamps = the Eq. 3.1 measurement instrument (QA6). */
+export interface JobRecord {
+  jobId: string;
+  processId: string;
+  status: JobStatus;
+  created: string;
+  tSubmit?: string;
+  tDequeue?: string;
+  tTaskStart?: string;
+  tProcStart?: string;
+  tProcEnd?: string;
+  tPersist?: string;
+  outputs?: Record<string, unknown>;
+  failureCode?: string;
+}
