@@ -1,0 +1,16 @@
+{
+  "name": "geoproc-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Customized geospatial analysis services on public cloud — OGC API Processes Part 1 + Part 2 (DRU) reference implementation (M.Sc. thesis prototype)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "synth": "pnpm --filter infra synth",
+    "deploy": "pnpm --filter infra deploy",
+    "diff": "pnpm --filter infra diff"
+  }
+}

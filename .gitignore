@@ -1,0 +1,13 @@
+node_modules/
+dist/
+cdk.out/
+*.js.map
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+target/
+coverage/
+.DS_Store
+Thumbs.db
