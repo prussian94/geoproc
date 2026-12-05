@@ -4,12 +4,12 @@
 
 | case | n | T_queue | T_launch | T_prov | T_container | T_persist | **T_job** | T_prov share |
 |---|---|---|---|---|---|---|---|---|
-| ndvi-default | 6 | 0.043 [0.0385-0.04675] | 0.782 [0.76-0.79275] | 20.223 [18.89-21.8867] | 35.081 [33.8507-36.27] | 10.3205 [10.3078-10.3535] | **66.364 [65.704-68.977]** | 0.299363 |
-| vessel-24h-2km | 6 | 0.0545 [0.0395-0.1205] | 0.765 [0.712-0.9545] | 20.9715 [20.3355-24.5663] | 9.9195 [9.824-9.9805] | 10.3135 [10.2985-10.3428] | **41.9755 [41.3855-45.5198]** | 0.501414 |
-| viewshed-10km | 6 | 0.044 [0.0355-0.05475] | 0.732 [0.71275-0.79775] | 17.5385 [16.9075-19.407] | 0.866 [0.80975-0.9725] | 10.317 [10.3125-10.3245] | **29.494 [28.831-31.4477]** | 0.594653 |
-| viewshed-25km | 6 | 0.049 [0.03825-0.06125] | 0.868 [0.80725-0.94675] | 16.0425 [15.1415-17.0515] | 1.445 [1.325-1.59125] | 10.312 [10.3092-10.3358] | **28.6505 [27.737-30.1295]** | 0.559792 |
+| ndvi-default | 10 | 0.043 [0.03575-0.05675] | 0.766 [0.733-0.79275] | 21.4785 [19.941-22.8805] | 36.119 [33.8507-38.6095] | 10.3295 [10.3078-10.3578] | **68.165 [65.704-71.6185]** | 0.301254 |
+| vessel-24h-2km | 10 | 0.0545 [0.045-0.07775] | 0.7925 [0.718-0.9895] | 21.38 [20.7052-26.3667] | 9.846 [9.5115-9.9805] | 10.3135 [10.2945-10.3453] | **42.1065 [41.5812-46.9783]** | 0.507759 |
+| viewshed-10km | 10 | 0.036 [0.032-0.05475] | 0.739 [0.7195-0.801] | 17.329 [16.7245-17.826] | 0.866 [0.8035-0.99675] | 10.313 [10.2965-10.3223] | **29.454 [28.6755-29.7302]** | 0.587669 |
+| viewshed-25km | 10 | 0.055 [0.039-0.0605] | 0.868 [0.78125-0.9305] | 16.694 [15.1415-17.0882] | 1.545 [1.325-1.64575] | 10.312 [10.2955-10.3365] | **29.506 [27.737-30.1977]** | 0.565486 |
 
-Local baseline (same viewshed image, local Docker): median 1.2495 s vs 29.494 s end-to-end on the platform (x23.6).
+Local baseline (same viewshed image, local Docker): median 1.2495 s vs 29.454 s end-to-end on the platform (x23.6).
 
 
 ## Table 5.y - RQ2/H1: vessel-density on CaaS (Fargate) vs FaaS (Lambda), median per job
@@ -18,14 +18,28 @@ Fargate 1 vCPU / 4 GB (60 s minimum, per-second); Lambda 3008 MB (1 ms). Prices 
 
 | workload | Fargate billed s | Fargate USD | Lambda cold ms (USD) | Lambda warm ms (USD) | cheaper cold/warm |
 |---|---|---|---|---|---|
+| W1-1h-2km | 60.0 | 0.001152 | 7402.0 (0.000363) | 5154.5 (0.000253) | FaaS/FaaS |
+| W2-24h-2km | 60.0 | 0.001152 | 6124.0 (0.000300) | 4021.0 (0.000197) | FaaS/FaaS |
+| W3-24h-500m | 60.0 | 0.001152 | 6768.0 (0.000332) | 4855.0 (0.000238) | FaaS/FaaS |
 
-Crossover t*: predicted 23.52 s; measured 23.52 s (cold) / 23.52 s (warm) -> within +/-25 %: True / True.
+Crossover t*: predicted 23.52 s; measured 22.84 s (cold) / 23.48 s (warm) -> within +/-25 %: True / True.
 
+
+## Table 5.z - RQ3/H2: ndvi-anomaly input transfer, range reads vs full download (median)
+
+| AOI side | a | range MB (Eq. 3.3 pred.) | full MB | bytes ratio | T_data range s | T_data full s | T_data ratio |
+|---|---|---|---|---|---|---|---|
+| 5 km | 0.00209 | 81.1 (30.3) | 1838 | 22.7 | 17.48 | 156.58 | 9.0 |
+| 10 km | 0.008328 | 89.6 (59.5) | nan | 19.7 | 15.6 | - | None |
+| 20 km | 0.033294 | 214.2 (132.4) | nan | 8.2 | 26.74 | - | None |
+| 40 km | 0.133145 | 439.1 (361.8) | 1820 | 4.1 | 59.14 | 157.39 | 2.7 |
 
 ## Table 5.w - QA2/H3: concurrent submissions (viewshed), cap c = 10
 
 | level | jobs | failed | T_queue median / p95 (s) | predicted p95 FIFO / retry-polling (s) | makespan median (s) | rho |
 |---|---|---|---|---|---|---|
+| level-10 | 100 | 0 | 0.0275 / 0.097 | 0.0 / 0.0 | 39.6573 | 4.64 |
+| level-50 | 500 | 0 | 60.217 / 161.647 | 119.13 / 120.0 | 230.059 | 3.55 |
 
 ## Table 5.v - Cost per analysis (median) and idle platform cost
 
@@ -33,9 +47,12 @@ Prices: AWS Price List, eu-north-1, captured 2026-12-05. Fargate includes public
 
 | case | task | billed s | USD per job |
 |---|---|---|---|
-| ndvi-default | 1 vCPU / 4 GB | 69.0 | 0.001379 |
+| ndvi-default | 1 vCPU / 4 GB | 71.5 | 0.001427 |
 | vessel-24h-2km | 1 vCPU / 4 GB | 60.0 | 0.001206 |
 | viewshed-10km | 1 vCPU / 2 GB | 60.0 | 0.001042 |
 | viewshed-25km | 1 vCPU / 2 GB | 60.0 | 0.001042 |
+| vessel-faas-W1-1h-2km-warm | Lambda | - | 0.000254 |
+| vessel-faas-W2-24h-2km-warm | Lambda | - | 0.000199 |
+| vessel-faas-W3-24h-500m-warm | Lambda | - | 0.000239 |
 
-Idle: ECR 1.27 GB ($0.127/mo) + data 0.125 GB ($0.0029/mo) = **$0.13/month**.
+Idle: ECR 1.38 GB ($0.138/mo) + data 0.125 GB ($0.0029/mo) = **$0.141/month**.
