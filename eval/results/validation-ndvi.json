@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T16:00:50.468Z",
-  "jobId": "be246fbb-9134-4bc3-9abd-e5745129754d",
+  "at": "2026-12-05T20:30:21.687Z",
+  "jobId": "b9a982f7-c55b-4fcc-a164-9d117d9bc6b9",
   "bbox": [
     32.7,
     37.53,
@@ -12,16 +12,16 @@
   "validPlatform": 1.0,
   "validReference": 1.0,
   "validMaskAgreement": 1.0,
-  "pixelsCompared": 789413,
-  "maxAbsDiff": 33.819792,
-  "rmse": 0.200049,
-  "pearsonR": 0.98214,
+  "pixelsCompared": 789426,
+  "maxAbsDiff": 0.0,
+  "rmse": 0.0,
+  "pearsonR": 1.0,
   "meanNdviBaseline": {
-    "platform": 0.8934,
+    "platform": 0.576,
     "reference": 0.576
   },
   "meanNdviAnalysis": {
-    "platform": 0.8563,
+    "platform": 0.5436,
     "reference": 0.5436
   },
   "baselineNdviPercentiles": {
