@@ -19,8 +19,11 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 /**
  * Vessel-density process package (marine case, thesis 5.3).
  *
- * <p>Contract (Ch. 3.4): INPUT_JSON, OUTPUT_PREFIX, job-scoped AWS env credentials. Aggregates AIS
- * positions (GeoParquet) into a regular grid anchored at (0,0) so any client can reproduce cell ids.
+ * <p>
+ * Contract (Ch. 3.4): INPUT_JSON, OUTPUT_PREFIX, job-scoped AWS env
+ * credentials. Aggregates AIS
+ * positions (GeoParquet) into a regular grid anchored at (0,0) so any client
+ * can reproduce cell ids.
  */
 public final class VesselDensity {
   private static final ObjectMapper JSON = new ObjectMapper();
@@ -45,16 +48,14 @@ public final class VesselDensity {
       long tData = System.nanoTime();
 
       boolean anyType = shipType.isBlank() || shipType.equalsIgnoreCase("all");
-      String filter =
-          "ts >= CAST(? AS TIMESTAMP) AND ts < CAST(? AS TIMESTAMP)"
-              + (anyType ? "" : " AND lower(ship_type) = lower(?)");
+      String filter = "ts >= CAST(? AS TIMESTAMP) AND ts < CAST(? AS TIMESTAMP)"
+          + (anyType ? "" : " AND lower(ship_type) = lower(?)");
 
       double midLat;
       long rowsScanned;
-      try (PreparedStatement ps =
-          db.prepareStatement(
-              "SELECT (min(lat)+max(lat))/2, count(*) FROM read_parquet('/tmp/ais.parquet') WHERE "
-                  + filter)) {
+      try (PreparedStatement ps = db.prepareStatement(
+          "SELECT (min(lat)+max(lat))/2, count(*) FROM read_parquet('/tmp/ais.parquet') WHERE "
+              + filter)) {
         bind(ps, start, end, anyType ? null : shipType);
         try (ResultSet rs = ps.executeQuery()) {
           rs.next();
@@ -62,29 +63,31 @@ public final class VesselDensity {
           rowsScanned = rs.getLong(2);
         }
       }
-      if (rowsScanned == 0) throw new IllegalArgumentException("no AIS positions match the filter");
+      if (rowsScanned == 0)
+        throw new IllegalArgumentException("no AIS positions match the filter");
 
       double dLat = cellM / M_PER_DEG;
       double dLon = cellM / (M_PER_DEG * Math.cos(Math.toRadians(midLat)));
 
       StringBuilder fc = new StringBuilder("{\"type\":\"FeatureCollection\",\"features\":[");
       long cells = 0, total = 0, maxValue = 0;
-      String sql =
-          "SELECT CAST(floor(lon/?) AS BIGINT) ix, CAST(floor(lat/?) AS BIGINT) iy, count(*) n,"
-              + " count(DISTINCT mmsi) v FROM read_parquet('/tmp/ais.parquet') WHERE "
-              + filter
-              + " GROUP BY 1,2 ORDER BY 1,2";
+      String sql = "SELECT CAST(floor(lon/?) AS BIGINT) ix, CAST(floor(lat/?) AS BIGINT) iy, count(*) n,"
+          + " count(DISTINCT mmsi) v FROM read_parquet('/tmp/ais.parquet') WHERE "
+          + filter
+          + " GROUP BY 1,2 ORDER BY 1,2";
       try (PreparedStatement ps = db.prepareStatement(sql)) {
         ps.setDouble(1, dLon);
         ps.setDouble(2, dLat);
         ps.setString(3, start);
         ps.setString(4, end);
-        if (!anyType) ps.setString(5, shipType);
+        if (!anyType)
+          ps.setString(5, shipType);
         try (ResultSet rs = ps.executeQuery()) {
           while (rs.next()) {
             long ix = rs.getLong(1), iy = rs.getLong(2), n = rs.getLong(3), v = rs.getLong(4);
             double x0 = ix * dLon, y0 = iy * dLat, x1 = x0 + dLon, y1 = y0 + dLat;
-            if (cells++ > 0) fc.append(',');
+            if (cells++ > 0)
+              fc.append(',');
             fc.append(
                 String.format(
                     Locale.ROOT,
@@ -120,7 +123,8 @@ public final class VesselDensity {
   private static void bind(PreparedStatement ps, String start, String end, String type) throws Exception {
     ps.setString(1, start);
     ps.setString(2, end);
-    if (type != null) ps.setString(3, type);
+    if (type != null)
+      ps.setString(3, type);
   }
 
   private static void put(S3Client s3, String bucket, String key, String body, String type) {
@@ -132,6 +136,6 @@ public final class VesselDensity {
   private static String[] splitS3(String uri) {
     String p = uri.replaceFirst("^s3://", "");
     int i = p.indexOf('/');
-    return new String[] {p.substring(0, i), p.substring(i + 1)};
+    return new String[] { p.substring(0, i), p.substring(i + 1) };
   }
 }

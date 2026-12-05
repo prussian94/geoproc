@@ -5,19 +5,50 @@
   "label": "Vessel density / maritime traffic (marine)",
   "doc": "Aggregates AIS vessel positions (GeoParquet) into a regular grid of position counts and distinct vessels per cell, filtered by time window and ship type.",
   "inputs": {
-    "start": { "type": "string", "label": "Window start (UTC, ISO 8601)", "default": "2026-11-13T00:00:00" },
-    "end": { "type": "string", "label": "Window end (UTC, ISO 8601)", "default": "2026-11-14T00:00:00" },
-    "shipType": { "type": "string", "label": "Ship type filter (e.g. Cargo, Tanker, Passenger, Fishing, all)", "default": "all" },
-    "cellSize": { "type": "double", "label": "Grid cell size (m)", "default": 2000 },
-    "ais": { "type": "File", "label": "AIS positions (GeoParquet)", "default": "s3://{{DATA_BUCKET}}/ais/dma/aisdk-2026-11-13.parquet" }
+    "start": {
+      "type": "string",
+      "label": "Window start (UTC, ISO 8601)",
+      "default": "2026-11-13T00:00:00"
+    },
+    "end": {
+      "type": "string",
+      "label": "Window end (UTC, ISO 8601)",
+      "default": "2026-11-14T00:00:00"
+    },
+    "shipType": {
+      "type": "string",
+      "label": "Ship type filter (e.g. Cargo, Tanker, Passenger, Fishing, all)",
+      "default": "all"
+    },
+    "cellSize": {
+      "type": "double",
+      "label": "Grid cell size (m)",
+      "default": 2000
+    },
+    "ais": {
+      "type": "File",
+      "label": "AIS positions (GeoParquet)",
+      "default": "s3://{{DATA_BUCKET}}/ais/dma/aisdk-2026-11-13.parquet"
+    }
   },
   "outputs": {
-    "density": { "type": "File", "label": "Density grid (GeoJSON; value = positions per cell)" },
-    "summary": { "type": "File", "label": "Summary statistics (JSON)" }
+    "density": {
+      "type": "File",
+      "label": "Density grid (GeoJSON; value = positions per cell)"
+    },
+    "summary": {
+      "type": "File",
+      "label": "Summary statistics (JSON)"
+    }
   },
   "hints": {
     "geoproc:substrate": "fargate",
-    "DockerRequirement": { "dockerPull": "{{REPO_URI}}:vessel-density" },
-    "ResourceRequirement": { "coresMin": 1, "ramMin": 4096 }
+    "DockerRequirement": {
+      "dockerPull": "{{REPO_URI}}:vessel-density"
+    },
+    "ResourceRequirement": {
+      "coresMin": 1,
+      "ramMin": 4096
+    }
   }
 }
