@@ -167,12 +167,14 @@ export function buildApp(): FastifyInstance {
     return job && job.owner === callerOf(req) ? job : undefined;
   };
 
-  app.get('/jobs', async (req) => {
+  app.get<{ Querystring: { limit?: string } }>('/jobs', async (req) => {
     const caller = callerOf(req);
-    const jobs = (await listJobs()).filter((j) => j.owner === caller);
+    const jobs = (await listJobs(caller)).filter((j) => j.owner === caller);
     jobs.sort((a, b) => (b.created ?? '').localeCompare(a.created ?? ''));
+    // OGC job-list `limit` (1..10000), newest first; same bounds as /processes.
+    const limit = Math.min(Math.max(Number.parseInt(req.query.limit ?? '', 10) || 10000, 1), 10000);
     return {
-      jobs: jobs.map((j) => statusInfo(j, base(req))),
+      jobs: jobs.slice(0, limit).map((j) => statusInfo(j, base(req))),
       links: [{ href: `${base(req)}/jobs`, rel: 'self', type: 'application/json' }],
     };
   });

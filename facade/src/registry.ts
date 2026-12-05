@@ -1,5 +1,12 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, GetCommand, PutCommand, ScanCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import {
+  DynamoDBDocumentClient,
+  GetCommand,
+  PutCommand,
+  ScanCommand,
+  type ScanCommandInput,
+  UpdateCommand,
+} from '@aws-sdk/lib-dynamodb';
 import type { JobRecord, ProcessRecord } from './types.js';
 
 const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
@@ -9,10 +16,26 @@ const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
 const PROCESSES_TABLE = process.env.PROCESSES_TABLE ?? 'geoproc-processes';
 const JOBS_TABLE = process.env.JOBS_TABLE ?? 'geoproc-jobs';
 
+/**
+ * Full table scan across all pages. A single Scan returns at most 1 MB; without following
+ * LastEvaluatedKey, items beyond the first page are silently dropped (found 2026-12-05: /jobs
+ * omitted the newest jobs once the jobs table outgrew one page).
+ */
+async function scanAll<T>(input: ScanCommandInput): Promise<T[]> {
+  const items: T[] = [];
+  let ExclusiveStartKey: ScanCommandInput['ExclusiveStartKey'];
+  do {
+    const r = await doc.send(new ScanCommand({ ...input, ExclusiveStartKey }));
+    items.push(...((r.Items ?? []) as T[]));
+    ExclusiveStartKey = r.LastEvaluatedKey;
+  } while (ExclusiveStartKey);
+  return items;
+}
+
 export async function listProcesses(): Promise<ProcessRecord[]> {
   // Scan is acceptable at catalog scale (tens of processes); registry reads are not hot-path.
-  const r = await doc.send(new ScanCommand({ TableName: PROCESSES_TABLE }));
-  return ((r.Items ?? []) as ProcessRecord[]).filter((p) => p.status !== 'retired');
+  const items = await scanAll<ProcessRecord>({ TableName: PROCESSES_TABLE });
+  return items.filter((p) => p.status !== 'retired');
 }
 
 export async function getProcess(processId: string): Promise<ProcessRecord | undefined> {
@@ -46,9 +69,18 @@ export async function getJob(jobId: string): Promise<JobRecord | undefined> {
   return r.Item as JobRecord | undefined;
 }
 
-export async function listJobs(): Promise<JobRecord[]> {
-  const r = await doc.send(new ScanCommand({ TableName: JOBS_TABLE }));
-  return (r.Items ?? []) as JobRecord[];
+export async function listJobs(owner?: string): Promise<JobRecord[]> {
+  // Owner filter is applied server-side to cut transfer; pagination still walks the whole table.
+  return scanAll<JobRecord>(
+    owner === undefined
+      ? { TableName: JOBS_TABLE }
+      : {
+          TableName: JOBS_TABLE,
+          FilterExpression: '#o = :o',
+          ExpressionAttributeNames: { '#o': 'owner' },
+          ExpressionAttributeValues: { ':o': owner },
+        },
+  );
 }
 
 export async function markDismissed(jobId: string): Promise<void> {
