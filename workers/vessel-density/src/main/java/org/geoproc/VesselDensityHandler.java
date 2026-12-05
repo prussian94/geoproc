@@ -4,7 +4,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Map;
 
-/** FaaS variant of the vessel-density package (RQ2/H1); invoked by the facade's sync path. */
+/**
+ * FaaS variant of the vessel-density package (RQ2/H1); invoked by the facade's
+ * sync path.
+ */
 public final class VesselDensityHandler {
   private static final ObjectMapper JSON = new ObjectMapper();
 

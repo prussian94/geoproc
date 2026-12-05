@@ -34,7 +34,10 @@ public final class VesselDensity {
     System.out.println(run(in, System.getenv("OUTPUT_PREFIX"), "fargate"));
   }
 
-  /** Shared by the container entrypoint and the FaaS handler (RQ2: same code on both substrates). */
+  /**
+   * Shared by the container entrypoint and the FaaS handler (RQ2: same code on
+   * both substrates).
+   */
   public static ObjectNode run(JsonNode in, String outputPrefix, String substrate) throws Exception {
     long t0 = System.nanoTime();
     String out = outputPrefix.replaceAll("/+$", "");
