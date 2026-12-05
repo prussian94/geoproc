@@ -34,6 +34,11 @@
       "type": "double",
       "label": "Max scene cloud cover (%)",
       "default": 20
+    },
+    "accessMode": {
+      "type": "string",
+      "label": "Data access (range = read AOI windows; full = download whole scenes)",
+      "default": "range"
     }
   },
   "outputs": {

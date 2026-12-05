@@ -3,6 +3,7 @@ import type { EventBridgeEvent } from 'aws-lambda';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
+import { releaseJobSlotOnce } from './slots.js';
 
 const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
   marshallOptions: { removeUndefinedValues: true },
@@ -25,23 +26,36 @@ interface EcsTaskDetail {
   lastStatus: string;
   stopCode?: string;
   stoppedReason?: string;
+  cpu?: string;
+  memory?: string;
+  createdAt?: string;
+  pullStartedAt?: string;
+  pullStoppedAt?: string;
   startedAt?: string;
+  executionStoppedAt?: string;
   stoppedAt?: string;
   containers?: { name: string; exitCode?: number }[];
 }
 
 export const handler = async (event: EventBridgeEvent<'ECS Task State Change', EcsTaskDetail>): Promise<void> => {
   const d = event.detail;
-  if (d.lastStatus !== 'STOPPED') return;
-
   const jobId = d.startedBy;
   if (!jobId || jobId.length !== 36) return; // not one of ours
 
+  const stopped = d.lastStatus === 'STOPPED';
+  const exitCode = d.containers?.[0]?.exitCode;
+  // The job is complete when the container exits; STOPPED follows ~25 s later (ENI teardown) and
+  // matters only for billing and the execution slot.
+  if (!stopped && exitCode === undefined) return;
+
   const job = (await doc.send(new GetCommand({ TableName: JOBS_TABLE, Key: { jobId } }))).Item;
   if (!job) return;
-  if (job.status === 'dismissed') return; // dismissal wins; don't overwrite
+  if (stopped) {
+    await recordStop(jobId, d);
+    await releaseJobSlotOnce(doc, JOBS_TABLE, jobId);
+  }
+  if (job.status !== 'running') return; // already terminal, or dismissed (dismissal wins)
 
-  const exitCode = d.containers?.[0]?.exitCode;
   const userFailure = exitCode !== undefined && exitCode !== 0;
   const platformFailure = exitCode === undefined; // task died before the container ran (image pull, capacity...)
   const failed = userFailure || platformFailure;
@@ -81,7 +95,7 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
         ':running': 'running',
         ':terminal': failed ? 'failed' : 'successful',
         ':ps': d.startedAt ?? '',
-        ':pe': d.stoppedAt ?? '',
+        ':pe': d.executionStoppedAt ?? d.stoppedAt ?? '',
         ':tp': new Date().toISOString(),
         ...(outputs ? { ':out': outputs } : {}),
         ...(failureCode ? { ':fc': failureCode } : {}),
@@ -95,3 +109,24 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
     throw e;
   });
 };
+
+/** Fargate bills from image pull start to task stop (Eq. 3.2); provisioning = created..started (Eq. 3.1). */
+async function recordStop(jobId: string, d: EcsTaskDetail): Promise<void> {
+  const fields = Object.entries({
+    tTaskCreated: d.createdAt,
+    tPullStart: d.pullStartedAt,
+    tPullEnd: d.pullStoppedAt,
+    tTaskStopped: d.stoppedAt,
+    taskCpu: d.cpu,
+    taskMemory: d.memory,
+  }).filter(([, v]) => v !== undefined);
+  if (!fields.length) return;
+  await doc.send(
+    new UpdateCommand({
+      TableName: JOBS_TABLE,
+      Key: { jobId },
+      UpdateExpression: 'SET ' + fields.map(([k]) => `${k} = :${k}`).join(', '),
+      ExpressionAttributeValues: Object.fromEntries(fields.map(([k, v]) => [`:${k}`, v])),
+    }),
+  );
+}

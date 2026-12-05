@@ -16,7 +16,8 @@ gdal.UseExceptions()
 
 
 def vsis3(uri: str) -> str:
-    return "/vsis3/" + uri.removeprefix("s3://")
+    # Non-S3 paths pass through so the same image runs locally (platform-overhead baseline, 5.6.1).
+    return "/vsis3/" + uri.removeprefix("s3://") if uri.startswith("s3://") else uri
 
 
 def write_text(uri: str, text: str) -> None:

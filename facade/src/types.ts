@@ -53,9 +53,15 @@ export interface JobRecord {
   tSubmit?: string;
   tDequeue?: string;
   tTaskStart?: string;
+  tTaskCreated?: string;
+  tPullStart?: string;
+  tPullEnd?: string;
   tProcStart?: string;
   tProcEnd?: string;
+  tTaskStopped?: string;
   tPersist?: string;
+  taskCpu?: string;
+  taskMemory?: string;
   outputs?: Record<string, unknown>;
   failureCode?: string;
 }

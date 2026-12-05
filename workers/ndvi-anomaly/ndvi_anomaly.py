@@ -8,7 +8,9 @@ import io
 import json
 import math
 import os
+import shutil
 import time
+import urllib.request
 
 import boto3
 import numpy as np
@@ -21,6 +23,28 @@ from rasterio.vrt import WarpedVRT
 from rasterio.warp import reproject, transform_bounds, transform_geom
 
 VALID_SCL = [4, 5, 6, 7]  # vegetation, bare soil, water, unclassified — clouds/shadows excluded
+READ_S = 0.0  # cumulative time spent obtaining pixels (T_data, Eq. 3.1)
+
+
+def rx_bytes() -> int:
+    """Bytes received on all non-loopback interfaces of the task's network namespace."""
+    try:
+        with open("/proc/net/dev") as f:
+            rows = [line.split(":", 1) for line in f.readlines()[2:]]
+        return sum(int(v.split()[0]) for k, v in rows if k.strip() != "lo")
+    except OSError:
+        return -1
+
+
+def localize(href: str, mode: str) -> str:
+    """range: read COG windows in place over HTTPS; full: download the whole asset first (H2 baseline)."""
+    if mode != "full":
+        return href
+    os.makedirs("/tmp/dl", exist_ok=True)
+    path = os.path.join("/tmp/dl", href.replace("://", "_").replace("/", "_"))
+    with urllib.request.urlopen(href, timeout=120) as r, open(path, "wb") as f:
+        shutil.copyfileobj(r, f, length=8 << 20)
+    return path
 
 
 def s3_split(uri: str) -> tuple[str, str]:
@@ -28,21 +52,28 @@ def s3_split(uri: str) -> tuple[str, str]:
     return bucket, key
 
 
-def read_aligned(href: str, crs, transform, w: int, h: int, resampling) -> np.ndarray:
-    with rasterio.open(href) as src, WarpedVRT(src, crs=crs, transform=transform, width=w, height=h,
-                                               resampling=resampling, src_nodata=0, nodata=0) as vrt:
-        return vrt.read(1)
+def read_aligned(href: str, crs, transform, w: int, h: int, resampling, mode: str = "range") -> np.ndarray:
+    global READ_S
+    t = time.time()
+    src_path = localize(href, mode)
+    with rasterio.open(src_path) as src, WarpedVRT(src, crs=crs, transform=transform, width=w, height=h,
+                                                   resampling=resampling, src_nodata=0, nodata=0) as vrt:
+        data = vrt.read(1)
+    if src_path != href:
+        os.remove(src_path)
+    READ_S += time.time() - t
+    return data
 
 
-def composite(items, crs, transform, w, h) -> tuple[np.ndarray, list[str]]:
+def composite(items, crs, transform, w, h, mode) -> tuple[np.ndarray, list[str]]:
     stack, used = [], []
     for it in items:
         red_a, nir_a = it.assets["red"], it.assets["nir"]
         rb = (red_a.extra_fields.get("raster:bands") or [{}])[0]
         nb = (nir_a.extra_fields.get("raster:bands") or [{}])[0]
-        red_dn = read_aligned(red_a.href, crs, transform, w, h, Resampling.bilinear).astype("float32")
-        nir_dn = read_aligned(nir_a.href, crs, transform, w, h, Resampling.bilinear).astype("float32")
-        scl = read_aligned(it.assets["scl"].href, crs, transform, w, h, Resampling.nearest)
+        red_dn = read_aligned(red_a.href, crs, transform, w, h, Resampling.bilinear, mode).astype("float32")
+        nir_dn = read_aligned(nir_a.href, crs, transform, w, h, Resampling.bilinear, mode).astype("float32")
+        scl = read_aligned(it.assets["scl"].href, crs, transform, w, h, Resampling.nearest, mode)
         red = red_dn * rb.get("scale", 1e-4) + rb.get("offset", 0.0)
         nir = nir_dn * nb.get("scale", 1e-4) + nb.get("offset", 0.0)
         valid = (red_dn > 0) & (nir_dn > 0) & np.isin(scl, VALID_SCL) & ((nir + red) > 0)
@@ -72,6 +103,9 @@ def main() -> None:
     threshold = float(inp.get("threshold", 0.15))
     max_scenes = int(inp.get("maxScenes", 3))
     max_cloud = float(inp.get("maxCloudCover", 20))
+    mode = str(inp.get("accessMode", "range")).lower()
+    if mode not in ("range", "full"):
+        raise SystemExit(f"accessMode must be range or full, got {mode}")
 
     lon_c = (bbox[0] + bbox[2]) / 2
     crs = f"EPSG:{32600 + int((lon_c + 180) // 6) + 1}"
@@ -93,12 +127,14 @@ def main() -> None:
     if not base_items or not ana_items:
         raise SystemExit(f"no scenes found (baseline={len(base_items)}, analysis={len(ana_items)})")
     t_disc = time.time()
+    rx0 = rx_bytes()
 
     with rasterio.Env(CPL_VSIL_CURL_CHUNK_SIZE=1048576) as env:
-        base, base_ids = composite(base_items, crs, transform, w, h)
-        ana, ana_ids = composite(ana_items, crs, transform, w, h)
+        base, base_ids = composite(base_items, crs, transform, w, h, mode)
+        ana, ana_ids = composite(ana_items, crs, transform, w, h, mode)
     anomaly = ana - base
     t_comp = time.time()
+    rx1 = rx_bytes()
 
     s3 = boto3.client("s3")
     profile = {"driver": "GTiff", "width": w, "height": h, "count": 1, "dtype": "float32", "crs": crs,
@@ -155,8 +191,12 @@ def main() -> None:
         "lossAreaHa": round(sum(f["properties"]["areaHa"] for f in feats), 2),
         "lossPolygons": len(feats),
         "previewBounds": [[west, north], [east, north], [east, south], [west, south]],
+        "accessMode": mode,
+        # AOI fraction a of Eq. 3.3, relative to one 10 m band of a 109.8 km Sentinel-2 tile.
+        "aoiFraction": round(w * h / 10980 ** 2, 6),
+        "bytesReceived": rx1 - rx0 if rx0 >= 0 else None,
         "timingS": {"discovery": round(t_disc - t0, 2), "readAndCompute": round(t_comp - t_disc, 2),
-                    "total": round(time.time() - t0, 2)},
+                    "dataRead": round(READ_S, 2), "total": round(time.time() - t0, 2)},
     }
     s3.put_object(Bucket=out_bucket, Key=f"{out_key}/summary.json", Body=json.dumps(summary, indent=2),
                   ContentType="application/json")

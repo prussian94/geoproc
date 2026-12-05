@@ -30,9 +30,14 @@ public final class VesselDensity {
   private static final double M_PER_DEG = 111_320.0;
 
   public static void main(String[] args) throws Exception {
-    long t0 = System.nanoTime();
     JsonNode in = JSON.readTree(System.getenv("INPUT_JSON"));
-    String out = System.getenv("OUTPUT_PREFIX").replaceAll("/+$", "");
+    System.out.println(run(in, System.getenv("OUTPUT_PREFIX"), "fargate"));
+  }
+
+  /** Shared by the container entrypoint and the FaaS handler (RQ2: same code on both substrates). */
+  public static ObjectNode run(JsonNode in, String outputPrefix, String substrate) throws Exception {
+    long t0 = System.nanoTime();
+    String out = outputPrefix.replaceAll("/+$", "");
     String ais = in.path("ais").asText();
     String start = in.path("start").asText();
     String end = in.path("end").asText();
@@ -41,6 +46,9 @@ public final class VesselDensity {
 
     try (S3Client s3 = S3Client.builder().httpClientBuilder(UrlConnectionHttpClient.builder()).build();
         Connection db = DriverManager.getConnection("jdbc:duckdb:")) {
+      try (var st = db.createStatement()) {
+        st.execute("SET home_directory='/tmp'"); // Lambda has no writable HOME
+      }
       Path local = Path.of("/tmp/ais.parquet");
       Files.deleteIfExists(local);
       String[] src = splitS3(ais);
@@ -109,6 +117,7 @@ public final class VesselDensity {
       ObjectNode summary = JSON.createObjectNode();
       summary.put("process", "vessel-density");
       summary.put("runtime", "Java " + Runtime.version().feature() + " + DuckDB");
+      summary.put("substrate", substrate);
       summary.put("start", start).put("end", end).put("shipType", anyType ? "all" : shipType);
       summary.put("cellSizeM", cellM).put("gridDegLon", dLon).put("gridDegLat", dLat).put("midLat", midLat);
       summary.put("positions", total).put("cells", cells).put("maxValue", maxValue);
@@ -116,7 +125,7 @@ public final class VesselDensity {
       timing.put("dataRead", (tData - t0) / 1e9).put("compute", (tComp - tData) / 1e9);
       timing.put("total", (System.nanoTime() - t0) / 1e9);
       put(s3, dst[0], dst[1] + "/summary.json", summary.toPrettyString(), "application/json");
-      System.out.println(summary);
+      return summary;
     }
   }
 

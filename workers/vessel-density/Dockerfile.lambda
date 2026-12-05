@@ -1,0 +1,11 @@
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+RUN mvn -q -B package -DskipTests
+
+# Same jar as the container variant; only the entry point differs (RQ2 controlled comparison).
+FROM public.ecr.aws/lambda/java:21
+COPY --from=build /src/target/vessel-density-1.0.0.jar ${LAMBDA_TASK_ROOT}/lib/
+CMD ["org.geoproc.VesselDensityHandler::handleRequest"]

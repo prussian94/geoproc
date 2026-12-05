@@ -15,3 +15,5 @@ Thumbs.db
 .cache-stage.log
 test-results/
 playwright-report/
+eval/.venv/
+eval/validation/work/

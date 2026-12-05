@@ -117,7 +117,8 @@ export class PlatformStack extends cdk.Stack {
     const dlq = new sqs.Queue(this, 'DispatchDlq', { retentionPeriod: cdk.Duration.days(14) });
     const dispatchQueue = new sqs.Queue(this, 'DispatchQueue', {
       visibilityTimeout: cdk.Duration.seconds(120),
-      deadLetterQueue: { queue: dlq, maxReceiveCount: 3 },
+      // Over-cap messages are re-received every CAP_RETRY_SECONDS; only real crash loops should dead-letter.
+      deadLetterQueue: { queue: dlq, maxReceiveCount: 100 },
     });
 
     // --- Job manager: SQS consumer -> RunTask (idempotent launch, concurrency cap, job-scoped creds) ---
@@ -147,9 +148,14 @@ export class PlatformStack extends cdk.Stack {
         RESULTS_BUCKET: resultsBucket.bucketName,
         WORKER_DATA_ROLE_ARN: workerDataRole.roleArn,
         MAX_CONCURRENT: '10',
+        QUEUE_URL: dispatchQueue.queueUrl,
+        CAP_RETRY_SECONDS: '10',
       },
     });
-    jobManager.addEventSource(new SqsEventSource(dispatchQueue, { batchSize: 1 }));
+    // maxConcurrency 2: the account's Lambda concurrency (10) is shared with the facade and completion.
+    jobManager.addEventSource(
+      new SqsEventSource(dispatchQueue, { batchSize: 1, reportBatchItemFailures: true, maxConcurrency: 2 }),
+    );
     jobsTable.grantReadWriteData(jobManager);
     processesTable.grantReadData(jobManager);
     echoTask.grantRun(jobManager);
@@ -197,7 +203,8 @@ export class PlatformStack extends cdk.Stack {
       eventPattern: {
         source: ['aws.ecs'],
         detailType: ['ECS Task State Change'],
-        detail: { clusterArn: [cluster.clusterArn], lastStatus: ['STOPPED'] },
+        // desiredStatus flips to STOPPED when the essential container exits; lastStatus STOPPED (billing end) follows.
+        detail: { clusterArn: [cluster.clusterArn], desiredStatus: ['STOPPED'] },
       },
       targets: [new targets.LambdaFunction(completion)],
     });
@@ -226,6 +233,19 @@ export class PlatformStack extends cdk.Stack {
     processesTable.grantReadWriteData(facadeFn);
     jobsTable.grantReadWriteData(facadeFn);
     echoFn.grantInvoke(facadeFn); // Phase 3 narrows this to registry-driven per-process grants
+
+    // --- RQ2: the vessel-density jar packaged for the functions substrate (operator-registered, sync path) ---
+    const vesselFaas = new lambda.DockerImageFunction(this, 'VesselDensityFaas', {
+      code: lambda.DockerImageCode.fromImageAsset(path.join(REPO_ROOT, 'workers', 'vessel-density'), {
+        file: 'Dockerfile.lambda',
+      }),
+      memorySize: 3008, // account maximum (new-account quota); Fargate task has 4096 — Eq. 3.2 uses each m
+      timeout: cdk.Duration.seconds(120),
+      environment: { RESULTS_BUCKET: resultsBucket.bucketName },
+    });
+    dataBucket.grantRead(vesselFaas);
+    resultsBucket.grantPut(vesselFaas, 'jobs/*');
+    vesselFaas.grantInvoke(facadeFn);
     dispatchQueue.grantSendMessages(facadeFn);
     resultsBucket.grantRead(facadeFn); // presigned result URLs
     workerRepo.grant(facadeFn, 'ecr:DescribeImages', 'ecr:DescribeImageScanFindings');
@@ -338,6 +358,7 @@ export class PlatformStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'ProcessesTableName', { value: processesTable.tableName });
     new cdk.CfnOutput(this, 'JobsTableName', { value: jobsTable.tableName });
     new cdk.CfnOutput(this, 'EchoFunctionName', { value: echoFn.functionName });
+    new cdk.CfnOutput(this, 'VesselFaasFunctionName', { value: vesselFaas.functionName });
     new cdk.CfnOutput(this, 'DataBucketName', { value: dataBucket.bucketName });
     new cdk.CfnOutput(this, 'ResultsBucketName', { value: resultsBucket.bucketName });
     new cdk.CfnOutput(this, 'WorkerRepoUri', { value: workerRepo.repositoryUri });
