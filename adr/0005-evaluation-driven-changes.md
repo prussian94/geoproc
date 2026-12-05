@@ -51,3 +51,12 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
 8. **Measurement-host hygiene.** A PostgreSQL installer left `CURL_CA_BUNDLE`, `PROJ_LIB` and
    `GDAL_DATA` pointing at its own (partly missing) files. The harness sanitizes them for its own
    process only.
+9. **`GET /jobs` truncated by an unpaginated scan (found 2026-12-05, during E2).** `listJobs()` and
+   `listProcesses()` issued a single DynamoDB Scan, which returns at most 1 MB. Once the jobs table
+   outgrew one page, `/jobs` silently omitted jobs (live table: one page = 783 of 800 items). The
+   harness polls `/jobs`, so the last E2 burst was only collected after its timeout fallback to
+   per-job `GET /jobs/{id}`; the measurements are unaffected because they come from server-side
+   job timestamps. Fix (commit ccc728b): scans follow `LastEvaluatedKey`, `/jobs` filters by owner
+   server-side and honours the OGC `limit` parameter. Not yet deployed (2026-12-05); it ships with
+   the facade fixes of item 5. A Scan still reads the whole table per request; an owner-keyed index with paging links is
+   recorded as future work.
