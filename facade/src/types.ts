@@ -1,13 +1,18 @@
-/** Registry record for a deployed process (Ch. 4.4). Phase 1: seeded only; Phase 3 adds DRU. */
+/** Registry record for a deployed process (Ch. 4.4). */
 export interface ProcessRecord {
   processId: string;
   version: string;
-  /** OCI image digest for container-class processes; 'lambda' class carries a function name instead. */
+  /** Mutable reference the user deployed (repo:tag) — audit only; launches use the digest. */
+  imageRef?: string;
+  /** OCI image digest pinned at deploy time (P6); 'lambda' class carries a function name instead. */
   imageDigest?: string;
+  /** Per-process Fargate task definition registered at deploy time. */
+  taskDefArn?: string;
   /** Lambda function name for the FaaS-class sync path (descriptor-driven substrate selection, P3). */
   lambdaFunction?: string;
   substrate: 'lambda' | 'fargate';
   owner: string;
+  status?: 'active' | 'retired';
   createdAt: string;
   descriptor: CwlDescriptor;
 }

@@ -10,10 +10,13 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import * as logs from 'aws-cdk-lib/aws-logs';
+import * as cognito from 'aws-cdk-lib/aws-cognito';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as apigwv2 from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+import { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import * as path from 'node:path';
 
 const REPO_ROOT = path.join(__dirname, '..', '..');
@@ -77,6 +80,22 @@ export class PlatformStack extends cdk.Stack {
 
     const taskSg = new ec2.SecurityGroup(this, 'WorkerSg', { vpc, allowAllOutbound: true });
 
+    // --- DRU execution identities (Ch. 3.8, ADR-0003) ---
+    // Task role is intentionally permissionless: data access arrives only via job-scoped STS env credentials.
+    const workerTaskRole = new iam.Role(this, 'WorkerTaskRole', {
+      assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'),
+    });
+    const workerExecRole = new iam.Role(this, 'WorkerExecRole', {
+      assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'),
+      managedPolicies: [iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AmazonECSTaskExecutionRolePolicy')],
+    });
+    const workerLogGroup = new logs.LogGroup(this, 'WorkerLogs', {
+      logGroupName: '/geoproc/workers',
+      retention: logs.RetentionDays.ONE_MONTH,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
+    workerLogGroup.grantWrite(workerExecRole);
+
     // Phase 2: one platform task definition (echo container). Phase 3 derives task defs from registry records.
     const echoTask = new ecs.FargateTaskDefinition(this, 'EchoContainerTask', {
       cpu: 256,
@@ -95,7 +114,14 @@ export class PlatformStack extends cdk.Stack {
       deadLetterQueue: { queue: dlq, maxReceiveCount: 3 },
     });
 
-    // --- Job manager: SQS consumer -> RunTask (idempotent launch, concurrency cap) ---
+    // --- Job manager: SQS consumer -> RunTask (idempotent launch, concurrency cap, job-scoped creds) ---
+    const workerDataRole = new iam.Role(this, 'WorkerDataRole', {
+      assumedBy: new iam.AccountPrincipal(this.account), // narrowed below to the job manager role
+      maxSessionDuration: cdk.Duration.hours(1),
+    });
+    dataBucket.grantRead(workerDataRole); // max envelope; per-job session policy narrows to the job prefix
+    resultsBucket.grantWrite(workerDataRole);
+
     const jobManager = new NodejsFunction(this, 'JobManager', {
       entry: path.join(REPO_ROOT, 'control', 'src', 'job-manager.ts'),
       handler: 'handler',
@@ -105,20 +131,45 @@ export class PlatformStack extends cdk.Stack {
       depsLockFilePath: path.join(REPO_ROOT, 'pnpm-lock.yaml'),
       environment: {
         JOBS_TABLE: jobsTable.tableName,
+        PROCESSES_TABLE: processesTable.tableName,
         CLUSTER_ARN: cluster.clusterArn,
         TASKDEF_ARN: echoTask.taskDefinitionArn,
         CONTAINER_NAME: 'worker',
         SUBNET_IDS: vpc.publicSubnets.map((s) => s.subnetId).join(','),
         SECURITY_GROUP_ID: taskSg.securityGroupId,
+        DATA_BUCKET: dataBucket.bucketName,
         RESULTS_BUCKET: resultsBucket.bucketName,
+        WORKER_DATA_ROLE_ARN: workerDataRole.roleArn,
         MAX_CONCURRENT: '10',
       },
     });
     jobManager.addEventSource(new SqsEventSource(dispatchQueue, { batchSize: 1 }));
     jobsTable.grantReadWriteData(jobManager);
+    processesTable.grantReadData(jobManager);
     echoTask.grantRun(jobManager);
-
-    resultsBucket.grantWrite(echoTask.taskRole); // Phase 3 narrows to job-scoped prefixes
+    jobManager.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['sts:AssumeRole'], resources: [workerDataRole.roleArn] }),
+    );
+    workerDataRole.assumeRolePolicy?.addStatements(
+      new iam.PolicyStatement({
+        actions: ['sts:AssumeRole'],
+        principals: [new iam.ArnPrincipal(jobManager.role!.roleArn)],
+      }),
+    );
+    // DRU-registered task definitions (family geoproc-*): run + pass their roles.
+    jobManager.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['ecs:RunTask'],
+        resources: [`arn:aws:ecs:${this.region}:${this.account}:task-definition/geoproc-*`],
+        conditions: { ArnEquals: { 'ecs:cluster': cluster.clusterArn } },
+      }),
+    );
+    jobManager.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['iam:PassRole'],
+        resources: [workerTaskRole.roleArn, workerExecRole.roleArn],
+      }),
+    );
 
     // --- Completion detection: event-driven, no polling (Ch. 4.5) ---
     const completion = new NodejsFunction(this, 'Completion', {
@@ -159,13 +210,25 @@ export class PlatformStack extends cdk.Stack {
         QUEUE_URL: dispatchQueue.queueUrl,
         RESULTS_BUCKET: resultsBucket.bucketName,
         CLUSTER_ARN: cluster.clusterArn,
+        WORKER_REPO: workerRepo.repositoryName,
+        WORKER_REPO_URI: workerRepo.repositoryUri,
+        EXECUTION_ROLE_ARN: workerExecRole.roleArn,
+        WORKER_TASK_ROLE_ARN: workerTaskRole.roleArn,
+        WORKER_LOG_GROUP: workerLogGroup.logGroupName,
       },
     });
-    processesTable.grantReadData(facadeFn);
+    processesTable.grantReadWriteData(facadeFn);
     jobsTable.grantReadWriteData(facadeFn);
     echoFn.grantInvoke(facadeFn); // Phase 3 narrows this to registry-driven per-process grants
     dispatchQueue.grantSendMessages(facadeFn);
     resultsBucket.grantRead(facadeFn); // presigned result URLs
+    workerRepo.grant(facadeFn, 'ecr:DescribeImages', 'ecr:DescribeImageScanFindings');
+    facadeFn.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['ecs:RegisterTaskDefinition'], resources: ['*'] }), // API supports no resource scoping
+    );
+    facadeFn.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['iam:PassRole'], resources: [workerTaskRole.roleArn, workerExecRole.roleArn] }),
+    );
     facadeFn.addToRolePolicy(
       new iam.PolicyStatement({
         actions: ['ecs:StopTask'],
@@ -174,9 +237,38 @@ export class PlatformStack extends cdk.Stack {
       }),
     );
 
+    // --- Deployer identity: Cognito client-credentials for the DRU surface (Ch. 3.8) ---
+    const userPool = new cognito.UserPool(this, 'UserPool', {
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
+    new cognito.UserPoolDomain(this, 'UserPoolDomain', {
+      userPool,
+      cognitoDomain: { domainPrefix: `geoproc-${this.account}` },
+    });
+    const deployScope = new cognito.ResourceServerScope({ scopeName: 'deploy', scopeDescription: 'Deploy processes' });
+    const resourceServer = userPool.addResourceServer('DruResourceServer', {
+      identifier: 'geoproc',
+      scopes: [deployScope],
+    });
+    const deployerClient = userPool.addClient('DeployerClient', {
+      generateSecret: true,
+      oAuth: {
+        flows: { clientCredentials: true },
+        scopes: [cognito.OAuthScope.resourceServer(resourceServer, deployScope)],
+      },
+    });
+
+    const jwtAuthorizer = new HttpJwtAuthorizer('DruAuthorizer', `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
+      jwtAudience: [deployerClient.userPoolClientId],
+    });
+
     const api = new apigwv2.HttpApi(this, 'Api', {
       defaultIntegration: new HttpLambdaIntegration('FacadeIntegration', facadeFn),
     });
+    // DRU surface is role-gated; execution/monitoring stay public in this build (UI auth arrives in Phase 5).
+    const facadeIntegration = new HttpLambdaIntegration('FacadeDruIntegration', facadeFn);
+    api.addRoutes({ path: '/processes', methods: [apigwv2.HttpMethod.POST], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    api.addRoutes({ path: '/processes/{processId}', methods: [apigwv2.HttpMethod.PUT, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer });
 
     new cdk.CfnOutput(this, 'ApiUrl', { value: api.apiEndpoint });
     new cdk.CfnOutput(this, 'ProcessesTableName', { value: processesTable.tableName });
@@ -187,5 +279,9 @@ export class PlatformStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'WorkerRepoUri', { value: workerRepo.repositoryUri });
     new cdk.CfnOutput(this, 'DispatchQueueUrl', { value: dispatchQueue.queueUrl });
     new cdk.CfnOutput(this, 'DlqUrl', { value: dlq.queueUrl });
+    new cdk.CfnOutput(this, 'TokenUrl', {
+      value: `https://geoproc-${this.account}.auth.${this.region}.amazoncognito.com/oauth2/token`,
+    });
+    new cdk.CfnOutput(this, 'DeployerClientId', { value: deployerClient.userPoolClientId });
   }
 }

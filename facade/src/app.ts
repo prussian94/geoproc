@@ -6,10 +6,12 @@ import { ECSClient, StopTaskCommand } from '@aws-sdk/client-ecs';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { toProcessDescription, toProcessSummary } from './cwl.js';
+import { registerDruRoutes } from './dru.js';
 import { getJob, getProcess, listJobs, listProcesses, markDismissed, putJob } from './registry.js';
 import type { JobRecord } from './types.js';
 
 const CONF_BASE = 'http://www.opengis.net/spec/ogcapi-processes-1/1.0/conf';
+const CONF_BASE_P2 = 'http://www.opengis.net/spec/ogcapi-processes-2/1.0/conf';
 const CONFORMS_TO = [
   `${CONF_BASE}/core`,
   `${CONF_BASE}/ogc-process-description`,
@@ -17,6 +19,7 @@ const CONFORMS_TO = [
   `${CONF_BASE}/oas30`,
   `${CONF_BASE}/job-list`,
   `${CONF_BASE}/dismiss`,
+  `${CONF_BASE_P2}/deploy-replace-undeploy`, // Part 2 DRAFT: URI subject to change before standardization
 ];
 
 const lambda = new LambdaClient({});
@@ -65,18 +68,20 @@ export function buildApp(): FastifyInstance {
 
   app.get<{ Params: { processId: string } }>('/processes/:processId', async (req, reply) => {
     const rec = await getProcess(req.params.processId);
-    if (!rec) {
+    if (!rec || rec.status === 'retired') {
       return reply.code(404).send({ type: NO_SUCH_PROCESS, detail: req.params.processId });
     }
     return toProcessDescription(rec, base(req));
   });
+
+  registerDruRoutes(app);
 
   app.post<{ Params: { processId: string }; Body: { inputs: Record<string, unknown> } }>(
     '/processes/:processId/execution',
     { schema: { body: executeBodySchema } },
     async (req, reply) => {
       const rec = await getProcess(req.params.processId);
-      if (!rec) {
+      if (!rec || rec.status === 'retired') {
         return reply.code(404).send({ type: NO_SUCH_PROCESS, detail: req.params.processId });
       }
 
