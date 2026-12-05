@@ -11,3 +11,7 @@ target/
 coverage/
 .DS_Store
 Thumbs.db
+.cache/
+.cache-stage.log
+test-results/
+playwright-report/

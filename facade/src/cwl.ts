@@ -26,7 +26,7 @@ function ioEntries(params: Record<string, CwlParameter>) {
       {
         title: p.label ?? key,
         description: p.doc,
-        schema: cwlTypeToSchema(p),
+        schema: { ...cwlTypeToSchema(p), ...(p.default !== undefined ? { default: p.default } : {}) },
         minOccurs: p.type.endsWith('?') || p.default !== undefined ? 0 : 1,
         maxOccurs: 1,
       },

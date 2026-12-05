@@ -113,6 +113,8 @@ export const handler = async (event: SQSEvent): Promise<void> => {
                 { name: 'AWS_ACCESS_KEY_ID', value: c.AccessKeyId! },
                 { name: 'AWS_SECRET_ACCESS_KEY', value: c.SecretAccessKey! },
                 { name: 'AWS_SESSION_TOKEN', value: c.SessionToken! },
+                { name: 'AWS_REGION', value: process.env.AWS_REGION ?? 'eu-north-1' },
+                { name: 'AWS_DEFAULT_REGION', value: process.env.AWS_REGION ?? 'eu-north-1' },
               ],
             },
           ],

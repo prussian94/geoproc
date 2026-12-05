@@ -11,6 +11,14 @@ const s3 = new S3Client({});
 
 const { JOBS_TABLE = '', RESULTS_BUCKET = '' } = process.env;
 
+const MEDIA_TYPES: Record<string, string> = {
+  tif: 'image/tiff; application=geotiff; profile=cloud-optimized',
+  geojson: 'application/geo+json',
+  json: 'application/json',
+  png: 'image/png',
+  parquet: 'application/vnd.apache.parquet',
+};
+
 interface EcsTaskDetail {
   taskArn: string;
   startedBy?: string;
@@ -51,8 +59,10 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
     const listed = await s3.send(new ListObjectsV2Command({ Bucket: RESULTS_BUCKET, Prefix: prefix }));
     outputs = Object.fromEntries(
       (listed.Contents ?? []).map((o) => {
-        const name = o.Key!.slice(prefix.length).replace(/\.[^.]+$/, '') || 'result';
-        return [name, { href: `s3://${RESULTS_BUCKET}/${o.Key}` }];
+        const file = o.Key!.slice(prefix.length);
+        const name = file.replace(/\.[^.]+$/, '') || 'result';
+        const ext = file.split('.').pop()?.toLowerCase() ?? '';
+        return [name, { href: `s3://${RESULTS_BUCKET}/${o.Key}`, type: MEDIA_TYPES[ext] ?? 'application/octet-stream' }];
       }),
     );
   }

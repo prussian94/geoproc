@@ -1,46 +1,15 @@
 # Phase 3 gate: DRU deploy/replace/undeploy with auth, digest pinning, QA1 timing, QA4 isolation probe.
-param(
-    [Parameter(Mandatory = $true)][string]$ApiUrl,
-    [Parameter(Mandatory = $true)][string]$TokenUrl,
-    [Parameter(Mandatory = $true)][string]$ClientId,
-    [Parameter(Mandatory = $true)][string]$RepoUri
-)
-
-$ErrorActionPreference = 'Stop'
+. "$PSScriptRoot\_env.ps1"
 $fail = 0
-$region = 'eu-north-1'
+$region = $Region
+$RepoUri = $Stack['WorkerRepoUri']
+Set-Alias -Name Check -Value Invoke-Check -Scope Script
 
-function Check($name, $scriptblock) {
-    try {
-        & $scriptblock
-        Write-Host "PASS  $name"
-    } catch {
-        Write-Host "FAIL  $name : $($_.Exception.Message)"
-        $script:fail++
-    }
-}
-
-# --- Deployer token (client credentials) ---
-$poolId = (aws cloudformation describe-stack-resources --stack-name GeoprocPlatform --region $region `
-        --query "StackResources[?ResourceType=='AWS::Cognito::UserPool'].PhysicalResourceId" --output text)
-$secret = (aws cognito-idp describe-user-pool-client --user-pool-id $poolId --client-id $ClientId --region $region `
-        --query 'UserPoolClient.ClientSecret' --output text)
-$basic = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("${ClientId}:${secret}"))
-$tok = Invoke-RestMethod -Uri $TokenUrl -Method Post -Headers @{ Authorization = "Basic $basic" } `
-    -ContentType 'application/x-www-form-urlencoded' -Body 'grant_type=client_credentials&scope=geoproc/deploy'
-$auth = @{ Authorization = "Bearer $($tok.access_token)" }
-Write-Host "token acquired (expires in $($tok.expires_in)s)"
+$auth = @{ Authorization = "Bearer $(Get-DeployerToken)" }
+Write-Host 'deployer token acquired'
 
 # --- Push test images (user-side action: users push to the platform registry, then deploy) ---
-# Isolated DOCKER_CONFIG with the ECR auth written directly: Docker Desktop's credential helper
-# intermittently fails to store fresh tokens ("error storing credentials"), so docker login is bypassed.
-$env:DOCKER_CONFIG = Join-Path $env:TEMP 'geoproc-docker-config'
-New-Item -ItemType Directory -Force -Path $env:DOCKER_CONFIG | Out-Null
-$registry = $RepoUri.Split('/')[0]
-$ecrPassword = aws ecr get-login-password --region $region
-$authB64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("AWS:$ecrPassword"))
-@{ auths = @{ $registry = @{ auth = $authB64 } } } | ConvertTo-Json -Depth 4 |
-    Set-Content -Path (Join-Path $env:DOCKER_CONFIG 'config.json')
+Set-EcrDockerConfig
 foreach ($img in @(@{t = 'echo-test'; d = 'workers/echo-container' }, @{t = 'qa4-probe'; d = 'workers/qa4-probe' })) {
     docker build -t "${RepoUri}:$($img.t)" $img.d
     if ($LASTEXITCODE -ne 0) { throw "docker build $($img.t) failed" }
@@ -89,12 +58,12 @@ Check 'deployed process immediately listed + described' {
 
 Check 'QA1b: deploy -> invocable -> successful < 5 min' {
     $body = @{ inputs = @{ message = 'dru-gate' } } | ConvertTo-Json
-    $resp = Invoke-WebRequest -Uri "$ApiUrl/processes/echo-test/execution" -Method Post -Body $body -ContentType 'application/json'
+    $resp = Invoke-WebRequest -Uri "$ApiUrl/processes/echo-test/execution" -Method Post -Headers $auth -Body $body -ContentType 'application/json'
     $jobUrl = [string]$resp.Headers['Location']
     $deadline = (Get-Date).AddMinutes(5)
     do {
         Start-Sleep -Seconds 10
-        $job = Invoke-RestMethod -Uri $jobUrl
+        $job = Invoke-RestMethod -Uri $jobUrl -Headers $auth
         if ($job.status -in @('failed', 'dismissed')) { throw "terminal $($job.status): $($job.failureCode)" }
     } until ($job.status -eq 'successful' -or (Get-Date) -gt $deadline)
     if ($job.status -ne 'successful') { throw "timed out in $($job.status)" }
@@ -113,19 +82,19 @@ $script:probeJobUrl = $null
 Check 'QA4: isolation probe runs as deployed package' {
     $r = Invoke-RestMethod -Uri "$ApiUrl/processes" -Method Post -Headers $auth -Body (Cwl 'qa4-probe' 'qa4-probe') -ContentType 'application/json'
     $body = @{ inputs = @{ message = 'probe' } } | ConvertTo-Json
-    $resp = Invoke-WebRequest -Uri "$ApiUrl/processes/qa4-probe/execution" -Method Post -Body $body -ContentType 'application/json'
+    $resp = Invoke-WebRequest -Uri "$ApiUrl/processes/qa4-probe/execution" -Method Post -Headers $auth -Body $body -ContentType 'application/json'
     $script:probeJobUrl = [string]$resp.Headers['Location']
     $deadline = (Get-Date).AddMinutes(5)
     do {
         Start-Sleep -Seconds 10
-        $job = Invoke-RestMethod -Uri $probeJobUrl
+        $job = Invoke-RestMethod -Uri $probeJobUrl -Headers $auth
         if ($job.status -in @('failed', 'dismissed')) { throw "terminal $($job.status): $($job.failureCode)" }
     } until ($job.status -eq 'successful' -or (Get-Date) -gt $deadline)
     if ($job.status -ne 'successful') { throw "timed out in $($job.status)" }
 }
 
 Check 'QA4: cross-prefix write and read DENIED, own write OK' {
-    $res = Invoke-RestMethod -Uri "$probeJobUrl/results"
+    $res = Invoke-RestMethod -Uri "$probeJobUrl/results" -Headers $auth
     $report = Invoke-RestMethod -Uri $res.report.href
     if ($report.writeOwn -ne 'ok') { throw "writeOwn=$($report.writeOwn)" }
     if ($report.writeOther -ne 'denied') { throw "SECURITY: writeOther=$($report.writeOther)" }

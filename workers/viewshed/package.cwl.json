@@ -1,0 +1,24 @@
+{
+  "cwlVersion": "v1.2",
+  "class": "Workflow",
+  "id": "viewshed",
+  "label": "Viewshed / line-of-sight (military terrain analysis)",
+  "doc": "Terrain visibility from an observer over Copernicus DEM GLO-30. Outputs a visibility COG, a map preview and summary statistics (visible area, fraction).",
+  "inputs": {
+    "observerLon": { "type": "double", "label": "Observer longitude (°)", "default": 26.3236 },
+    "observerLat": { "type": "double", "label": "Observer latitude (°)", "default": 40.2342 },
+    "observerHeight": { "type": "double", "label": "Observer height above ground (m)", "default": 2.0 },
+    "radius": { "type": "double", "label": "Maximum distance (m)", "default": 10000 },
+    "dem": { "type": "File", "label": "Elevation model (COG)", "default": "s3://{{DATA_BUCKET}}/dem/copernicus-glo30/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif" }
+  },
+  "outputs": {
+    "viewshed": { "type": "File", "label": "Visibility raster (COG; 255 visible, 0 invisible, 1 out of range)" },
+    "preview": { "type": "File", "label": "Map preview (PNG)" },
+    "summary": { "type": "File", "label": "Summary statistics (JSON)" }
+  },
+  "hints": {
+    "geoproc:substrate": "fargate",
+    "DockerRequirement": { "dockerPull": "{{REPO_URI}}:viewshed" },
+    "ResourceRequirement": { "coresMin": 1, "ramMin": 2048 }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cwlVersion": "v1.2",
+  "class": "Workflow",
+  "id": "ndvi-anomaly",
+  "label": "NDVI anomaly / crop-vigor monitoring (agriculture)",
+  "doc": "Compares cloud-masked Sentinel-2 L2A NDVI composites of an analysis period against a baseline period over an area of interest. Scenes are discovered live from a public STAC API; only the AOI windows are read.",
+  "inputs": {
+    "bbox": { "type": "string", "label": "Area of interest (minLon,minLat,maxLon,maxLat)", "default": "32.70,37.53,32.80,37.61" },
+    "baselinePeriod": { "type": "string", "label": "Baseline period (ISO interval)", "default": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z" },
+    "analysisPeriod": { "type": "string", "label": "Analysis period (ISO interval)", "default": "2024-07-01T00:00:00Z/2024-07-31T23:59:59Z" },
+    "threshold": { "type": "double", "label": "Vigor-loss threshold (NDVI drop)", "default": 0.15 },
+    "maxScenes": { "type": "int", "label": "Max scenes per period (least cloudy)", "default": 3 },
+    "maxCloudCover": { "type": "double", "label": "Max scene cloud cover (%)", "default": 20 }
+  },
+  "outputs": {
+    "anomaly": { "type": "File", "label": "NDVI anomaly raster (COG, analysis minus baseline)" },
+    "exceedance": { "type": "File", "label": "Vigor-loss polygons (GeoJSON; value = mean anomaly)" },
+    "preview": { "type": "File", "label": "Map preview (PNG)" },
+    "summary": { "type": "File", "label": "Summary statistics (JSON)" }
+  },
+  "hints": {
+    "geoproc:substrate": "fargate",
+    "DockerRequirement": { "dockerPull": "{{REPO_URI}}:ndvi-anomaly" },
+    "ResourceRequirement": { "coresMin": 1, "ramMin": 4096 }
+  }
+}

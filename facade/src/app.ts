@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyRequest } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import { SQSClient, SendMessageCommand } from '@aws-sdk/client-sqs';
@@ -6,9 +6,9 @@ import { ECSClient, StopTaskCommand } from '@aws-sdk/client-ecs';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { toProcessDescription, toProcessSummary } from './cwl.js';
-import { registerDruRoutes } from './dru.js';
+import { registerDruRoutes, claimsOf } from './dru.js';
 import { getJob, getProcess, listJobs, listProcesses, markDismissed, putJob } from './registry.js';
-import type { JobRecord } from './types.js';
+import type { CwlDescriptor, JobRecord } from './types.js';
 
 const CONF_BASE = 'http://www.opengis.net/spec/ogcapi-processes-1/1.0/conf';
 const CONF_BASE_P2 = 'http://www.opengis.net/spec/ogcapi-processes-2/1.0/conf';
@@ -56,6 +56,20 @@ export function buildApp(): FastifyInstance {
 
   app.get('/conformance', async () => ({ conformsTo: CONFORMS_TO }));
 
+  // The public $default API route also catches OPTIONS, so API Gateway's built-in preflight never runs.
+  app.route({
+    method: 'OPTIONS',
+    url: '/*',
+    handler: async (_req, reply) =>
+      reply
+        .code(204)
+        .header('Access-Control-Allow-Origin', '*')
+        .header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
+        .header('Access-Control-Allow-Headers', 'authorization,content-type')
+        .header('Access-Control-Max-Age', '3600')
+        .send(),
+  });
+
   app.get('/api', async () => openapiDocument());
 
   app.get('/processes', async (req) => {
@@ -84,6 +98,9 @@ export function buildApp(): FastifyInstance {
       if (!rec || rec.status === 'retired') {
         return reply.code(404).send({ type: NO_SUCH_PROCESS, detail: req.params.processId });
       }
+      const resolved = resolveInputs(rec.descriptor, req.body.inputs);
+      if ('error' in resolved) return reply.code(400).send({ type: INVALID_PARAMETER, detail: resolved.error });
+      const owner = callerOf(req);
 
       // Sync fast path: FaaS-class processes only (eligibility gating, Ch. 3.6).
       if (rec.substrate === 'lambda' && rec.lambdaFunction) {
@@ -93,7 +110,7 @@ export function buildApp(): FastifyInstance {
         const invoke = await lambda.send(
           new InvokeCommand({
             FunctionName: rec.lambdaFunction,
-            Payload: Buffer.from(JSON.stringify({ jobId, processId: rec.processId, inputs: req.body.inputs })),
+            Payload: Buffer.from(JSON.stringify({ jobId, processId: rec.processId, inputs: resolved.inputs })),
           }),
         );
         const tProcEnd = new Date().toISOString();
@@ -104,6 +121,7 @@ export function buildApp(): FastifyInstance {
         const job: JobRecord = {
           jobId,
           processId: rec.processId,
+          owner,
           status: failed ? 'failed' : 'successful',
           created: tSubmit,
           tSubmit,
@@ -128,10 +146,11 @@ export function buildApp(): FastifyInstance {
       const job: JobRecord = {
         jobId,
         processId: rec.processId,
+        owner,
         status: 'accepted',
         created: tSubmit,
         tSubmit,
-        inputs: req.body.inputs,
+        inputs: resolved.inputs,
       };
       await putJob(job);
       await sqs.send(new SendMessageCommand({ QueueUrl: QUEUE_URL, MessageBody: JSON.stringify({ jobId }) }));
@@ -141,8 +160,16 @@ export function buildApp(): FastifyInstance {
     },
   );
 
+  // Job metadata is per caller (FR8): other users' jobs are indistinguishable from nonexistent ones.
+  const ownJob = async (req: FastifyRequest<{ Params: { jobId: string } }>) => {
+    const job = await getJob(req.params.jobId);
+    return job && job.owner === callerOf(req) ? job : undefined;
+  };
+
   app.get('/jobs', async (req) => {
-    const jobs = await listJobs();
+    const caller = callerOf(req);
+    const jobs = (await listJobs()).filter((j) => j.owner === caller);
+    jobs.sort((a, b) => (b.created ?? '').localeCompare(a.created ?? ''));
     return {
       jobs: jobs.map((j) => statusInfo(j, base(req))),
       links: [{ href: `${base(req)}/jobs`, rel: 'self', type: 'application/json' }],
@@ -150,13 +177,13 @@ export function buildApp(): FastifyInstance {
   });
 
   app.get<{ Params: { jobId: string } }>('/jobs/:jobId', async (req, reply) => {
-    const job = await getJob(req.params.jobId);
+    const job = await ownJob(req);
     if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
     return statusInfo(job, base(req));
   });
 
   app.get<{ Params: { jobId: string } }>('/jobs/:jobId/results', async (req, reply) => {
-    const job = await getJob(req.params.jobId);
+    const job = await ownJob(req);
     if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
     if (job.status !== 'successful') {
       return reply.code(404).send({ type: RESULTS_NOT_READY, detail: `job status: ${job.status}` });
@@ -165,13 +192,14 @@ export function buildApp(): FastifyInstance {
     const outputs = job.outputs ?? {};
     const presigned: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(outputs)) {
-      const href = (value as { href?: string }).href;
-      if (href?.startsWith('s3://')) {
-        const [, , bucket, ...keyParts] = href.split('/');
+      const v = value as { href?: string; type?: string };
+      if (v.href?.startsWith('s3://')) {
+        const [, , bucket, ...keyParts] = v.href.split('/');
         presigned[key] = {
           href: await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: keyParts.join('/') }), {
             expiresIn: 900,
           }),
+          type: v.type,
         };
       } else {
         presigned[key] = value;
@@ -181,7 +209,7 @@ export function buildApp(): FastifyInstance {
   });
 
   app.delete<{ Params: { jobId: string } }>('/jobs/:jobId', async (req, reply) => {
-    const job = await getJob(req.params.jobId);
+    const job = await ownJob(req);
     if (!job) return reply.code(404).send({ type: NO_SUCH_JOB, detail: req.params.jobId });
     if (job.status !== 'accepted' && job.status !== 'running') {
       return reply.code(400).send({ detail: `job is ${job.status}; only accepted/running jobs can be dismissed` });
@@ -198,6 +226,29 @@ export function buildApp(): FastifyInstance {
 }
 
 const NO_SUCH_JOB = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/no-such-job';
+const INVALID_PARAMETER = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/invalid-parameter-value';
+
+function callerOf(req: FastifyRequest): string {
+  const c = claimsOf(req);
+  return c['sub'] ?? c['client_id'] ?? 'anonymous';
+}
+
+/** Apply descriptor defaults, reject unknown or missing-required inputs (OGC invalid-parameter-value). */
+function resolveInputs(
+  d: CwlDescriptor,
+  given: Record<string, unknown>,
+): { inputs: Record<string, unknown> } | { error: string } {
+  const unknown = Object.keys(given).filter((k) => !(k in d.inputs) && k !== 'sleepSeconds');
+  if (unknown.length) return { error: `unknown input(s): ${unknown.join(', ')}` };
+  const inputs: Record<string, unknown> = { ...given };
+  for (const [k, p] of Object.entries(d.inputs)) {
+    if (inputs[k] === undefined || inputs[k] === '') {
+      if (p.default !== undefined) inputs[k] = p.default;
+      else if (!p.type.endsWith('?')) return { error: `missing required input: ${k}` };
+    }
+  }
+  return { inputs };
+}
 const RESULTS_NOT_READY = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/result-not-ready';
 
 /** OGC statusInfo document; exposes the QA6 timestamp chain as additional properties. */

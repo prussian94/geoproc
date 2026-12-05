@@ -43,6 +43,8 @@ export type JobStatus = 'accepted' | 'running' | 'successful' | 'failed' | 'dism
 export interface JobRecord {
   jobId: string;
   processId: string;
+  /** Caller identity (JWT sub / client_id) — job metadata is per owner (FR8). */
+  owner?: string;
   status: JobStatus;
   created: string;
   inputs?: Record<string, unknown>;

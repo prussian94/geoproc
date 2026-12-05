@@ -17,6 +17,10 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as apigwv2 from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+import * as cloudfront from 'aws-cdk-lib/aws-cloudfront';
+import * as origins from 'aws-cdk-lib/aws-cloudfront-origins';
+import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+import * as fs from 'node:fs';
 import * as path from 'node:path';
 
 const REPO_ROOT = path.join(__dirname, '..', '..');
@@ -48,6 +52,8 @@ export class PlatformStack extends cdk.Stack {
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
       lifecycleRules: [{ expiration: cdk.Duration.days(14) }], // cost note, Ch. 4.2
+      // Browser clients fetch presigned result URLs directly (web UI map rendering).
+      cors: [{ allowedMethods: [s3.HttpMethods.GET, s3.HttpMethods.HEAD], allowedOrigins: ['*'], allowedHeaders: ['*'], maxAge: 3600 }],
     });
 
     // --- Image registry for container-class workers (used from Phase 3/4) ---
@@ -258,17 +264,75 @@ export class PlatformStack extends cdk.Stack {
       },
     });
 
-    const jwtAuthorizer = new HttpJwtAuthorizer('DruAuthorizer', `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
-      jwtAudience: [deployerClient.userPoolClientId],
+    // --- Web UI (Ch. 4.7): static SPA on S3 behind CloudFront (OAC), PKCE public client ---
+    const uiBucket = new s3.Bucket(this, 'UiBucket', {
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+      autoDeleteObjects: true,
+    });
+    const distribution = new cloudfront.Distribution(this, 'UiDistribution', {
+      defaultBehavior: {
+        origin: origins.S3BucketOrigin.withOriginAccessControl(uiBucket),
+        viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+      },
+      defaultRootObject: 'index.html',
+      priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
+    });
+    const uiUrl = `https://${distribution.distributionDomainName}/`;
+    const uiClient = userPool.addClient('UiClient', {
+      generateSecret: false,
+      oAuth: {
+        flows: { authorizationCodeGrant: true },
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
+        callbackUrls: [uiUrl, 'http://localhost:5173/'],
+        logoutUrls: [uiUrl, 'http://localhost:5173/'],
+      },
+      supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
     });
 
+    const jwtAuthorizer = new HttpJwtAuthorizer('DruAuthorizer', `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
+      jwtAudience: [deployerClient.userPoolClientId, uiClient.userPoolClientId],
+    });
+
+    // Reads (landing, conformance, process catalog) stay public for interoperability (QA5);
+    // execution and job resources require a user; deployment additionally requires the deploy scope.
     const api = new apigwv2.HttpApi(this, 'Api', {
       defaultIntegration: new HttpLambdaIntegration('FacadeIntegration', facadeFn),
+      corsPreflight: {
+        allowOrigins: ['*'],
+        allowHeaders: ['authorization', 'content-type'],
+        allowMethods: [apigwv2.CorsHttpMethod.GET, apigwv2.CorsHttpMethod.POST, apigwv2.CorsHttpMethod.PUT, apigwv2.CorsHttpMethod.DELETE],
+        exposeHeaders: ['location', 'link'],
+        maxAge: cdk.Duration.hours(1),
+      },
     });
-    // DRU surface is role-gated; execution/monitoring stay public in this build (UI auth arrives in Phase 5).
     const facadeIntegration = new HttpLambdaIntegration('FacadeDruIntegration', facadeFn);
-    api.addRoutes({ path: '/processes', methods: [apigwv2.HttpMethod.POST], integration: facadeIntegration, authorizer: jwtAuthorizer });
-    api.addRoutes({ path: '/processes/{processId}', methods: [apigwv2.HttpMethod.PUT, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    const deployScopes = ['geoproc/deploy'];
+    api.addRoutes({ path: '/processes', methods: [apigwv2.HttpMethod.POST], integration: facadeIntegration, authorizer: jwtAuthorizer, authorizationScopes: deployScopes });
+    api.addRoutes({ path: '/processes/{processId}', methods: [apigwv2.HttpMethod.PUT, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer, authorizationScopes: deployScopes });
+    api.addRoutes({ path: '/processes/{processId}/execution', methods: [apigwv2.HttpMethod.POST], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    api.addRoutes({ path: '/jobs', methods: [apigwv2.HttpMethod.GET], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    api.addRoutes({ path: '/jobs/{jobId}', methods: [apigwv2.HttpMethod.GET, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    api.addRoutes({ path: '/jobs/{jobId}/results', methods: [apigwv2.HttpMethod.GET], integration: facadeIntegration, authorizer: jwtAuthorizer });
+
+    // UI assets + runtime config (one build serves any stack). Skipped when ui/dist is absent (e.g. CI synth).
+    const uiDist = path.join(REPO_ROOT, 'ui', 'dist');
+    if (fs.existsSync(uiDist)) {
+      new s3deploy.BucketDeployment(this, 'UiDeployment', {
+        sources: [
+          s3deploy.Source.asset(uiDist),
+          s3deploy.Source.jsonData('config.json', {
+            apiUrl: api.apiEndpoint,
+            authDomain: `https://geoproc-${this.account}.auth.${this.region}.amazoncognito.com`,
+            clientId: uiClient.userPoolClientId,
+            redirectUri: uiUrl,
+          }),
+        ],
+        destinationBucket: uiBucket,
+        distribution,
+        distributionPaths: ['/*'],
+      });
+    }
 
     new cdk.CfnOutput(this, 'ApiUrl', { value: api.apiEndpoint });
     new cdk.CfnOutput(this, 'ProcessesTableName', { value: processesTable.tableName });
@@ -283,5 +347,8 @@ export class PlatformStack extends cdk.Stack {
       value: `https://geoproc-${this.account}.auth.${this.region}.amazoncognito.com/oauth2/token`,
     });
     new cdk.CfnOutput(this, 'DeployerClientId', { value: deployerClient.userPoolClientId });
+    new cdk.CfnOutput(this, 'UserPoolId', { value: userPool.userPoolId });
+    new cdk.CfnOutput(this, 'UiClientId', { value: uiClient.userPoolClientId });
+    new cdk.CfnOutput(this, 'UiUrl', { value: uiUrl });
   }
 }
