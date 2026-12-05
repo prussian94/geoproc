@@ -1,0 +1,880 @@
+{
+  "E1": {
+    "ndvi-default": {
+      "T_queue": {
+        "n": 6,
+        "median": 0.043,
+        "iqr": [
+          0.0385,
+          0.04675
+        ],
+        "p95": 0.05675,
+        "min": 0.035,
+        "max": 0.06
+      },
+      "T_launch": {
+        "n": 6,
+        "median": 0.782,
+        "iqr": [
+          0.76,
+          0.79275
+        ],
+        "p95": 0.8115,
+        "min": 0.726,
+        "max": 0.817
+      },
+      "T_prov": {
+        "n": 6,
+        "median": 20.223,
+        "iqr": [
+          18.89,
+          21.8867
+        ],
+        "p95": 23.9623,
+        "min": 18.424,
+        "max": 24.518
+      },
+      "T_container": {
+        "n": 6,
+        "median": 35.081,
+        "iqr": [
+          33.8507,
+          36.27
+        ],
+        "p95": 38.2135,
+        "min": 33.081,
+        "max": 38.811
+      },
+      "T_persist": {
+        "n": 6,
+        "median": 10.3205,
+        "iqr": [
+          10.3078,
+          10.3535
+        ],
+        "p95": 10.3663,
+        "min": 10.288,
+        "max": 10.368
+      },
+      "T_job": {
+        "n": 6,
+        "median": 66.364,
+        "iqr": [
+          65.704,
+          68.977
+        ],
+        "p95": 69.8978,
+        "min": 65.329,
+        "max": 69.934
+      },
+      "T_prov_pull": {
+        "n": 6,
+        "median": 6.594,
+        "iqr": [
+          6.0865,
+          7.01075
+        ],
+        "p95": 7.099,
+        "min": 5.837,
+        "max": 7.11
+      },
+      "T_data": {
+        "n": 6,
+        "median": 17.095,
+        "iqr": [
+          16.5625,
+          17.2825
+        ],
+        "p95": 17.41,
+        "min": 16.38,
+        "max": 17.44
+      },
+      "T_comp": {
+        "n": 6,
+        "median": 17.76,
+        "iqr": [
+          17.2425,
+          17.8875
+        ],
+        "p95": 17.995,
+        "min": 17.07,
+        "max": 18.03
+      },
+      "T_api_client_to_submit": {
+        "n": 6,
+        "median": 0.501,
+        "iqr": [
+          0.4955,
+          0.5095
+        ],
+        "p95": 0.58525,
+        "min": 0.492,
+        "max": 0.61
+      },
+      "fargate_billed_s": {
+        "n": 6,
+        "median": 69.0,
+        "iqr": [
+          67.0,
+          71.75
+        ],
+        "p95": 73.5,
+        "min": 66.0,
+        "max": 74.0
+      },
+      "provShareOfJob": {
+        "n": 6,
+        "median": 0.299363,
+        "iqr": [
+          0.282385,
+          0.330103
+        ],
+        "p95": 0.346705,
+        "min": 0.280901,
+        "max": 0.350588
+      }
+    },
+    "vessel-24h-2km": {
+      "T_queue": {
+        "n": 6,
+        "median": 0.0545,
+        "iqr": [
+          0.0395,
+          0.1205
+        ],
+        "p95": 0.169,
+        "min": 0.033,
+        "max": 0.178
+      },
+      "T_launch": {
+        "n": 6,
+        "median": 0.765,
+        "iqr": [
+          0.712,
+          0.9545
+        ],
+        "p95": 1.07475,
+        "min": 0.691,
+        "max": 1.097
+      },
+      "T_prov": {
+        "n": 6,
+        "median": 20.9715,
+        "iqr": [
+          20.3355,
+          24.5663
+        ],
+        "p95": 28.853,
+        "min": 19.895,
+        "max": 29.899
+      },
+      "T_container": {
+        "n": 6,
+        "median": 9.9195,
+        "iqr": [
+          9.824,
+          9.9805
+        ],
+        "p95": 10.4943,
+        "min": 8.924,
+        "max": 10.662
+      },
+      "T_persist": {
+        "n": 6,
+        "median": 10.3135,
+        "iqr": [
+          10.2985,
+          10.3428
+        ],
+        "p95": 10.3603,
+        "min": 10.29,
+        "max": 10.363
+      },
+      "T_job": {
+        "n": 6,
+        "median": 41.9755,
+        "iqr": [
+          41.3855,
+          45.5198
+        ],
+        "p95": 50.8145,
+        "min": 40.256,
+        "max": 52.199
+      },
+      "T_prov_pull": {
+        "n": 6,
+        "median": 8.038,
+        "iqr": [
+          7.09125,
+          8.32625
+        ],
+        "p95": 9.325,
+        "min": 6.691,
+        "max": 9.628
+      },
+      "T_data": {
+        "n": 6,
+        "median": 6.74301,
+        "iqr": [
+          6.657,
+          6.9941
+        ],
+        "p95": 7.19677,
+        "min": 6.10503,
+        "max": 7.24149
+      },
+      "T_comp": {
+        "n": 6,
+        "median": 2.12815,
+        "iqr": [
+          1.97093,
+          2.24599
+        ],
+        "p95": 2.27379,
+        "min": 1.83697,
+        "max": 2.27449
+      },
+      "T_api_client_to_submit": {
+        "n": 6,
+        "median": 0.5025,
+        "iqr": [
+          0.49375,
+          0.5105
+        ],
+        "p95": 1.96175,
+        "min": 0.492,
+        "max": 2.445
+      },
+      "fargate_billed_s": {
+        "n": 6,
+        "median": 60.0,
+        "iqr": [
+          60.0,
+          60.0
+        ],
+        "p95": 60.0,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "provShareOfJob": {
+        "n": 6,
+        "median": 0.501414,
+        "iqr": [
+          0.498407,
+          0.538755
+        ],
+        "p95": 0.567367,
+        "min": 0.482549,
+        "max": 0.572789
+      }
+    },
+    "viewshed-10km": {
+      "T_queue": {
+        "n": 6,
+        "median": 0.044,
+        "iqr": [
+          0.0355,
+          0.05475
+        ],
+        "p95": 0.32675,
+        "min": 0.03,
+        "max": 0.417
+      },
+      "T_launch": {
+        "n": 6,
+        "median": 0.732,
+        "iqr": [
+          0.71275,
+          0.79775
+        ],
+        "p95": 1.26075,
+        "min": 0.684,
+        "max": 1.409
+      },
+      "T_prov": {
+        "n": 6,
+        "median": 17.5385,
+        "iqr": [
+          16.9075,
+          19.407
+        ],
+        "p95": 23.5565,
+        "min": 13.654,
+        "max": 24.739
+      },
+      "T_container": {
+        "n": 6,
+        "median": 0.866,
+        "iqr": [
+          0.80975,
+          0.9725
+        ],
+        "p95": 1.02225,
+        "min": 0.779,
+        "max": 1.031
+      },
+      "T_persist": {
+        "n": 6,
+        "median": 10.317,
+        "iqr": [
+          10.3125,
+          10.3245
+        ],
+        "p95": 10.3328,
+        "min": 10.28,
+        "max": 10.335
+      },
+      "T_job": {
+        "n": 6,
+        "median": 29.494,
+        "iqr": [
+          28.831,
+          31.4477
+        ],
+        "p95": 35.6208,
+        "min": 26.636,
+        "max": 36.801
+      },
+      "T_prov_pull": {
+        "n": 6,
+        "median": 3.5965,
+        "iqr": [
+          2.695,
+          4.60225
+        ],
+        "p95": 5.3035,
+        "min": 2.645,
+        "max": 5.515
+      },
+      "T_data": {
+        "n": 6,
+        "median": 0.355,
+        "iqr": [
+          0.32,
+          0.36
+        ],
+        "p95": 0.3675,
+        "min": 0.28,
+        "max": 0.37
+      },
+      "T_comp": {
+        "n": 6,
+        "median": 0.04,
+        "iqr": [
+          0.0325,
+          0.0475
+        ],
+        "p95": 0.05,
+        "min": 0.03,
+        "max": 0.05
+      },
+      "T_api_client_to_submit": {
+        "n": 6,
+        "median": 0.498,
+        "iqr": [
+          0.49275,
+          0.5025
+        ],
+        "p95": 0.507,
+        "min": 0.489,
+        "max": 0.508
+      },
+      "fargate_billed_s": {
+        "n": 6,
+        "median": 60.0,
+        "iqr": [
+          60.0,
+          60.0
+        ],
+        "p95": 60.0,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "provShareOfJob": {
+        "n": 6,
+        "median": 0.594653,
+        "iqr": [
+          0.585811,
+          0.617272
+        ],
+        "p95": 0.660108,
+        "min": 0.512615,
+        "max": 0.672237
+      }
+    },
+    "viewshed-25km": {
+      "T_queue": {
+        "n": 6,
+        "median": 0.049,
+        "iqr": [
+          0.03825,
+          0.06125
+        ],
+        "p95": 0.07425,
+        "min": 0.032,
+        "max": 0.078
+      },
+      "T_launch": {
+        "n": 6,
+        "median": 0.868,
+        "iqr": [
+          0.80725,
+          0.94675
+        ],
+        "p95": 1.01025,
+        "min": 0.723,
+        "max": 1.027
+      },
+      "T_prov": {
+        "n": 6,
+        "median": 16.0425,
+        "iqr": [
+          15.1415,
+          17.0515
+        ],
+        "p95": 18.7978,
+        "min": 13.833,
+        "max": 19.343
+      },
+      "T_container": {
+        "n": 6,
+        "median": 1.445,
+        "iqr": [
+          1.325,
+          1.59125
+        ],
+        "p95": 1.7455,
+        "min": 1.159,
+        "max": 1.788
+      },
+      "T_persist": {
+        "n": 6,
+        "median": 10.312,
+        "iqr": [
+          10.3092,
+          10.3358
+        ],
+        "p95": 10.3445,
+        "min": 10.268,
+        "max": 10.345
+      },
+      "T_job": {
+        "n": 6,
+        "median": 28.6505,
+        "iqr": [
+          27.737,
+          30.1295
+        ],
+        "p95": 31.5295,
+        "min": 26.406,
+        "max": 31.933
+      },
+      "T_prov_pull": {
+        "n": 6,
+        "median": 3.598,
+        "iqr": [
+          2.77475,
+          4.78425
+        ],
+        "p95": 5.24175,
+        "min": 2.328,
+        "max": 5.352
+      },
+      "T_data": {
+        "n": 6,
+        "median": 0.67,
+        "iqr": [
+          0.63,
+          0.7475
+        ],
+        "p95": 0.7975,
+        "min": 0.57,
+        "max": 0.81
+      },
+      "T_comp": {
+        "n": 6,
+        "median": 0.075,
+        "iqr": [
+          0.07,
+          0.0875
+        ],
+        "p95": 0.105,
+        "min": 0.06,
+        "max": 0.11
+      },
+      "T_api_client_to_submit": {
+        "n": 6,
+        "median": 0.4985,
+        "iqr": [
+          0.49275,
+          0.50275
+        ],
+        "p95": 0.50375,
+        "min": 0.492,
+        "max": 0.504
+      },
+      "fargate_billed_s": {
+        "n": 6,
+        "median": 60.0,
+        "iqr": [
+          60.0,
+          60.0
+        ],
+        "p95": 60.0,
+        "min": 60.0,
+        "max": 60.0
+      },
+      "provShareOfJob": {
+        "n": 6,
+        "median": 0.559792,
+        "iqr": [
+          0.545856,
+          0.565938
+        ],
+        "p95": 0.595815,
+        "min": 0.523858,
+        "max": 0.605737
+      }
+    },
+    "local-viewshed": {
+      "wallS": {
+        "n": 10,
+        "median": 1.2495,
+        "iqr": [
+          1.2375,
+          1.2975
+        ],
+        "p95": 1.42525,
+        "min": 1.208,
+        "max": 1.513
+      },
+      "workerTotal": {
+        "n": 10,
+        "median": 0.23,
+        "iqr": [
+          0.23,
+          0.25
+        ],
+        "p95": 0.271,
+        "min": 0.22,
+        "max": 0.28
+      }
+    },
+    "viewshedPlatformOverhead": {
+      "cloudMedianS": 29.494,
+      "localMedianS": 1.2495,
+      "ratio": 23.6
+    }
+  },
+  "H1": {
+    "fargate": {
+      "vcpu": 1.0,
+      "gb": 4.0
+    },
+    "lambdaMemoryMb": 3008,
+    "workloads": {},
+    "crossover": {
+      "predictedS": 23.52,
+      "assumptions": {
+        "caasOverheadS": 20.9715,
+        "faasOverheadS": 0.0
+      },
+      "measuredColdS": 23.52,
+      "measuredWarmS": 23.52,
+      "measuredOverheads": {
+        "caasS": 20.97,
+        "faasColdS": 0.0,
+        "faasWarmS": 0.0
+      },
+      "withinTolCold": true,
+      "withinTolWarm": true
+    },
+    "apiSyncWallS": {
+      "n": 0
+    }
+  },
+  "H3": {},
+  "costs": {
+    "prices": {
+      "capturedOn": "2026-12-05",
+      "fargate_vcpu_hour": 0.0445,
+      "fargate_gb_hour": 0.0049,
+      "lambda_gb_second_x86": 1.66667e-05,
+      "lambda_request": 2e-07,
+      "public_ipv4_hour": 0.005,
+      "s3_standard_gb_month": 0.023,
+      "s3_get_per_request": 4e-07,
+      "s3_put_per_request": 5e-06,
+      "ddb_write_request_unit": 6.7e-07,
+      "ddb_read_request_unit": 1.345e-07,
+      "sqs_request": 4e-07,
+      "http_api_request": 1.06e-06,
+      "ecr_storage_gb_month": 0.1,
+      "cw_logs_ingest_gb": 0.54
+    },
+    "perJob": {
+      "ndvi-default": {
+        "vcpu": 1.0,
+        "gb": 4.0,
+        "billedS": {
+          "n": 6,
+          "median": 69.0,
+          "iqr": [
+            67.0,
+            71.75
+          ],
+          "p95": 73.5,
+          "min": 66.0,
+          "max": 74.0
+        },
+        "computeUsd": {
+          "n": 6,
+          "median": 0.00132442,
+          "iqr": [
+            0.00128603,
+            0.0013772
+          ],
+          "p95": 0.00141079,
+          "min": 0.00126683,
+          "max": 0.00142039
+        },
+        "controlPlaneUsd": 5.41e-05,
+        "totalUsdMedian": 0.001379
+      },
+      "vessel-24h-2km": {
+        "vcpu": 1.0,
+        "gb": 4.0,
+        "billedS": {
+          "n": 6,
+          "median": 60.0,
+          "iqr": [
+            60.0,
+            60.0
+          ],
+          "p95": 60.0,
+          "min": 60.0,
+          "max": 60.0
+        },
+        "computeUsd": {
+          "n": 6,
+          "median": 0.00115167,
+          "iqr": [
+            0.00115167,
+            0.00115167
+          ],
+          "p95": 0.00115167,
+          "min": 0.00115167,
+          "max": 0.00115167
+        },
+        "controlPlaneUsd": 5.41e-05,
+        "totalUsdMedian": 0.001206
+      },
+      "viewshed-10km": {
+        "vcpu": 1.0,
+        "gb": 2.0,
+        "billedS": {
+          "n": 6,
+          "median": 60.0,
+          "iqr": [
+            60.0,
+            60.0
+          ],
+          "p95": 60.0,
+          "min": 60.0,
+          "max": 60.0
+        },
+        "computeUsd": {
+          "n": 6,
+          "median": 0.000988333,
+          "iqr": [
+            0.000988333,
+            0.000988333
+          ],
+          "p95": 0.000988333,
+          "min": 0.000988333,
+          "max": 0.000988333
+        },
+        "controlPlaneUsd": 5.41e-05,
+        "totalUsdMedian": 0.001042
+      },
+      "viewshed-25km": {
+        "vcpu": 1.0,
+        "gb": 2.0,
+        "billedS": {
+          "n": 6,
+          "median": 60.0,
+          "iqr": [
+            60.0,
+            60.0
+          ],
+          "p95": 60.0,
+          "min": 60.0,
+          "max": 60.0
+        },
+        "computeUsd": {
+          "n": 6,
+          "median": 0.000988333,
+          "iqr": [
+            0.000988333,
+            0.000988333
+          ],
+          "p95": 0.000988333,
+          "min": 0.000988333,
+          "max": 0.000988333
+        },
+        "controlPlaneUsd": 5.41e-05,
+        "totalUsdMedian": 0.001042
+      }
+    },
+    "idleMonthly": {
+      "ecrGb": 1.27,
+      "ecrUsd": 0.127,
+      "dataGb": 0.125,
+      "s3Usd": 0.0029,
+      "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, CloudFront, CloudWatch within free tiers at prototype volume (not modeled).",
+      "totalUsdPerMonth": 0.13
+    }
+  },
+  "validation-viewshed": {
+    "at": "2026-12-05T15:53:36.087Z",
+    "reference": "GRASS r.viewshed (osgeo/grass-gis:releasebranch_8_4-ubuntu)",
+    "refraction": 0.14286,
+    "cases": [
+      {
+        "case": "viewshed-chunuk-bair",
+        "jobId": "44df93a6-ecb6-4838-bd79-81d512cec1a0",
+        "observer": {
+          "observerLon": 26.3236,
+          "observerLat": 40.2342,
+          "observerHeight": 2.0,
+          "radius": 10000.0,
+          "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+        },
+        "crs": "EPSG:32635",
+        "cellsCompared": 349113,
+        "agreement": 0.9966,
+        "kappa": 0.9488,
+        "visibleKm2Platform": 10.72,
+        "visibleKm2Grass": 10.982,
+        "confusion(platform,grass)": {
+          "00": 336461,
+          "01": 741,
+          "10": 450,
+          "11": 11461
+        },
+        "cloudEqualsLocal": true
+      },
+      {
+        "case": "viewshed-eceabat",
+        "jobId": "b4717a86-4ebb-4dac-8179-59804a8f5fb2",
+        "observer": {
+          "observerLon": 26.357,
+          "observerLat": 40.184,
+          "observerHeight": 2.0,
+          "radius": 10000.0,
+          "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+        },
+        "crs": "EPSG:32635",
+        "cellsCompared": 349113,
+        "agreement": 0.9873,
+        "kappa": 0.9473,
+        "visibleKm2Platform": 42.988,
+        "visibleKm2Grass": 45.296,
+        "confusion(platform,grass)": {
+          "00": 297845,
+          "01": 3504,
+          "10": 939,
+          "11": 46825
+        },
+        "cloudEqualsLocal": true
+      },
+      {
+        "case": "viewshed-kepez",
+        "jobId": "f52e3817-cef1-4d97-9f6d-3fe2e4d90321",
+        "observer": {
+          "observerLon": 26.45,
+          "observerLat": 40.1,
+          "observerHeight": 2.0,
+          "radius": 10000.0,
+          "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+        },
+        "crs": "EPSG:32635",
+        "cellsCompared": 349113,
+        "agreement": 0.9819,
+        "kappa": 0.9266,
+        "visibleKm2Platform": 43.354,
+        "visibleKm2Grass": 47.301,
+        "confusion(platform,grass)": {
+          "00": 295585,
+          "01": 5357,
+          "10": 971,
+          "11": 47200
+        },
+        "cloudEqualsLocal": true
+      }
+    ]
+  },
+  "validation-vessel": {
+    "at": "2026-12-05T15:55:08.059Z",
+    "reference": "PostGIS (postgis/postgis:16-3.4), geometry from WKB",
+    "jobId": "f1121a0a-5a20-4f18-a879-ce895a8c56e0",
+    "window": [
+      "2026-11-13T00:00:00",
+      "2026-11-14T00:00:00"
+    ],
+    "cellSizeM": 2000.0,
+    "midLatPlatform": 55.5,
+    "midLatPostgis": 55.5,
+    "cellsPlatform": 3447,
+    "cellsPostgis": 3447,
+    "cellsBoth": 3447,
+    "cellsOnlyPlatform": 0,
+    "cellsOnlyPostgis": 0,
+    "positionsPlatform": 5469875,
+    "positionsPostgis": 5469875,
+    "cellsCountEqual": 3447,
+    "cellsVesselsEqual": 3447,
+    "maxAbsCountDiff": 0
+  },
+  "validation-ndvi": {
+    "at": "2026-12-05T16:00:50.468Z",
+    "jobId": "be246fbb-9134-4bc3-9abd-e5745129754d",
+    "bbox": [
+      32.7,
+      37.53,
+      32.8,
+      37.61
+    ],
+    "crs": "EPSG:32636",
+    "itemCrsMatchesGrid": false,
+    "validPlatform": 1.0,
+    "validReference": 1.0,
+    "validMaskAgreement": 1.0,
+    "pixelsCompared": 789413,
+    "maxAbsDiff": 33.819792,
+    "rmse": 0.200049,
+    "pearsonR": 0.98214,
+    "meanNdviBaseline": {
+      "platform": 0.8934,
+      "reference": 0.576
+    },
+    "meanNdviAnalysis": {
+      "platform": 0.8563,
+      "reference": 0.5436
+    },
+    "baselineNdviPercentiles": {
+      "5": 0.13,
+      "25": 0.25,
+      "50": 0.725,
+      "75": 0.846,
+      "95": 0.882
+    },
+    "baselineShareNdviBelow0.3": 0.3016,
+    "baselineShareNdviAbove1": 0.0,
+    "sclShares": {
+      "vegetation": 0.607,
+      "bare soil": 0.393,
+      "unclassified": 0.0
+    }
+  }
+}

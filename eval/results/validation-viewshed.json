@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-05T15:53:36.087Z",
+  "reference": "GRASS r.viewshed (osgeo/grass-gis:releasebranch_8_4-ubuntu)",
+  "refraction": 0.14286,
+  "cases": [
+    {
+      "case": "viewshed-chunuk-bair",
+      "jobId": "44df93a6-ecb6-4838-bd79-81d512cec1a0",
+      "observer": {
+        "observerLon": 26.3236,
+        "observerLat": 40.2342,
+        "observerHeight": 2.0,
+        "radius": 10000.0,
+        "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+      },
+      "crs": "EPSG:32635",
+      "cellsCompared": 349113,
+      "agreement": 0.9966,
+      "kappa": 0.9488,
+      "visibleKm2Platform": 10.72,
+      "visibleKm2Grass": 10.982,
+      "confusion(platform,grass)": {
+        "00": 336461,
+        "01": 741,
+        "10": 450,
+        "11": 11461
+      },
+      "cloudEqualsLocal": true
+    },
+    {
+      "case": "viewshed-eceabat",
+      "jobId": "b4717a86-4ebb-4dac-8179-59804a8f5fb2",
+      "observer": {
+        "observerLon": 26.357,
+        "observerLat": 40.184,
+        "observerHeight": 2.0,
+        "radius": 10000.0,
+        "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+      },
+      "crs": "EPSG:32635",
+      "cellsCompared": 349113,
+      "agreement": 0.9873,
+      "kappa": 0.9473,
+      "visibleKm2Platform": 42.988,
+      "visibleKm2Grass": 45.296,
+      "confusion(platform,grass)": {
+        "00": 297845,
+        "01": 3504,
+        "10": 939,
+        "11": 46825
+      },
+      "cloudEqualsLocal": true
+    },
+    {
+      "case": "viewshed-kepez",
+      "jobId": "f52e3817-cef1-4d97-9f6d-3fe2e4d90321",
+      "observer": {
+        "observerLon": 26.45,
+        "observerLat": 40.1,
+        "observerHeight": 2.0,
+        "radius": 10000.0,
+        "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+      },
+      "crs": "EPSG:32635",
+      "cellsCompared": 349113,
+      "agreement": 0.9819,
+      "kappa": 0.9266,
+      "visibleKm2Platform": 43.354,
+      "visibleKm2Grass": 47.301,
+      "confusion(platform,grass)": {
+        "00": 295585,
+        "01": 5357,
+        "10": 971,
+        "11": 47200
+      },
+      "cloudEqualsLocal": true
+    }
+  ]
+}

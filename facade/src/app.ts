@@ -72,10 +72,11 @@ export function buildApp(): FastifyInstance {
 
   app.get('/api', async () => openapiDocument());
 
-  app.get('/processes', async (req) => {
+  app.get<{ Querystring: { limit?: string } }>('/processes', async (req) => {
     const records = await listProcesses();
+    const limit = Math.min(Math.max(Number.parseInt(req.query.limit ?? '', 10) || 10000, 1), 10000);
     return {
-      processes: records.map((r) => toProcessSummary(r, base(req))),
+      processes: records.slice(0, limit).map((r) => toProcessSummary(r, base(req))),
       links: [{ href: `${base(req)}/processes`, rel: 'self', type: 'application/json' }],
     };
   });
@@ -134,9 +135,9 @@ export function buildApp(): FastifyInstance {
         await putJob(job);
 
         if (failed) {
-          return reply.code(500).send({ detail: 'process execution failed', jobId });
+          return reply.code(500).send({ type: EXECUTION_FAILED, detail: 'process execution failed', jobId });
         }
-        reply.header('Link', `</jobs/${jobId}>; rel="monitor"`);
+        reply.header('Link', `<${base(req)}/jobs/${jobId}>; rel="monitor"`);
         return payload.outputs;
       }
 
@@ -226,6 +227,8 @@ export function buildApp(): FastifyInstance {
 }
 
 const NO_SUCH_JOB = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/no-such-job';
+// OGC defines no URI for execution failure; exception.yaml only requires a 'type'.
+const EXECUTION_FAILED = 'urn:geoproc:exception:execution-failed';
 const INVALID_PARAMETER = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/invalid-parameter-value';
 
 function callerOf(req: FastifyRequest): string {

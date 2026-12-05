@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-05T16:00:50.468Z",
+  "jobId": "be246fbb-9134-4bc3-9abd-e5745129754d",
+  "bbox": [
+    32.7,
+    37.53,
+    32.8,
+    37.61
+  ],
+  "crs": "EPSG:32636",
+  "itemCrsMatchesGrid": false,
+  "validPlatform": 1.0,
+  "validReference": 1.0,
+  "validMaskAgreement": 1.0,
+  "pixelsCompared": 789413,
+  "maxAbsDiff": 33.819792,
+  "rmse": 0.200049,
+  "pearsonR": 0.98214,
+  "meanNdviBaseline": {
+    "platform": 0.8934,
+    "reference": 0.576
+  },
+  "meanNdviAnalysis": {
+    "platform": 0.8563,
+    "reference": 0.5436
+  },
+  "baselineNdviPercentiles": {
+    "5": 0.13,
+    "25": 0.25,
+    "50": 0.725,
+    "75": 0.846,
+    "95": 0.882
+  },
+  "baselineShareNdviBelow0.3": 0.3016,
+  "baselineShareNdviAbove1": 0.0,
+  "sclShares": {
+    "vegetation": 0.607,
+    "bare soil": 0.393,
+    "unclassified": 0.0
+  }
+}

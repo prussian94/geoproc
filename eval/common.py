@@ -16,6 +16,9 @@ import requests
 for _var in ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
     if os.environ.get(_var) and not Path(os.environ[_var]).exists():
         del os.environ[_var]
+# Same installer sets PROJ/GDAL data paths that shadow the data bundled with the rasterio wheel.
+for _var in ("PROJ_LIB", "PROJ_DATA", "GDAL_DATA", "GDAL_DRIVER_PATH"):
+    os.environ.pop(_var, None)
 
 REGION = "eu-north-1"
 PROFILE = "geoproc-cloud"

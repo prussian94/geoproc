@@ -1,0 +1,326 @@
+[
+  {
+    "class": "Jobs",
+    "test": "testJobCreationAutoExecutionMode",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultExecutionMode",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultOutputs",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputArray",
+    "status": "SKIP",
+    "message": "No input of type array found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInline",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBbox",
+    "status": "SKIP",
+    "message": "No input of type bounding box found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBinary",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineMixed",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineObject",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputRef",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputValidation",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputs",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationOp",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationRequest",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSuccessAsync",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncDocument",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawMixedMulti",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawRef",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueMulti",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueOne",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobExceptionNoSuchJob",
+    "status": "FAIL",
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobOp",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResults",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncDocument",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawMixedMulti",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawRef",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueMulti",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueOne",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsExceptionResultsNotReady",
+    "status": "SKIP",
+    "message": "No input with id pause found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsFailed",
+    "status": "FAIL",
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsNoSuchJob",
+    "status": "FAIL",
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsSync",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobSuccess",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+  },
+  {
+    "class": "GeneralHttp",
+    "test": "testHttp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageRetrieval",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageValidation",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Conformance",
+    "test": "testValidateConformanceOperationAndResponse",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessExceptionNoSuchProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitDefinition",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitResponse",
+    "status": "FAIL",
+    "message": "Wrong number of processes, expected 1, got 6 expected [true] but found [false]"
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLinks",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessList",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessListSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionJSON",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No input definition of 'echo' process identifies a mixed type input"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No output definition of 'echo' process identifies a mixed type output"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "JobList",
+    "test": "testJobList",
+    "status": "FAIL",
+    "message": "jobList.testjobList(): An exception occured when trying to retrieve the job list from https://zzp95259ze.execute-api.eu-north-1.amazonaws.com//jobs"
+  },
+  {
+    "class": "JobList",
+    "test": "testJobListSuccess",
+    "status": "FAIL",
+    "message": "The response document failed validation against: https://schemas.opengis.net/ogcapi/processes/part1/1.0/openapi/schemas/jobList.yaml expected [true] but found [false]"
+  }
+]

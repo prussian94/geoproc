@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-05T15:55:08.059Z",
+  "reference": "PostGIS (postgis/postgis:16-3.4), geometry from WKB",
+  "jobId": "f1121a0a-5a20-4f18-a879-ce895a8c56e0",
+  "window": [
+    "2026-11-13T00:00:00",
+    "2026-11-14T00:00:00"
+  ],
+  "cellSizeM": 2000.0,
+  "midLatPlatform": 55.5,
+  "midLatPostgis": 55.5,
+  "cellsPlatform": 3447,
+  "cellsPostgis": 3447,
+  "cellsBoth": 3447,
+  "cellsOnlyPlatform": 0,
+  "cellsOnlyPostgis": 0,
+  "positionsPlatform": 5469875,
+  "positionsPostgis": 5469875,
+  "cellsCountEqual": 3447,
+  "cellsVesselsEqual": 3447,
+  "maxAbsCountDiff": 0
+}

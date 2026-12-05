@@ -1,0 +1,326 @@
+[
+  {
+    "class": "Jobs",
+    "test": "testJobCreationAutoExecutionMode",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultExecutionMode",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultOutputs",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputArray",
+    "status": "SKIP",
+    "message": "No input of type array found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInline",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBbox",
+    "status": "SKIP",
+    "message": "No input of type bounding box found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBinary",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineMixed",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineObject",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputRef",
+    "status": "FAIL",
+    "message": "body: More than 1 schema is valid. (code: 1023) From: body.<oneOf> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputValidation",
+    "status": "FAIL",
+    "message": "body: More than 1 schema is valid. (code: 1023) From: body.<oneOf> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputs",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationOp",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationRequest",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSuccessAsync",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncDocument",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawMixedMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawRef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueOne",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobExceptionNoSuchJob",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobOp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResults",
+    "status": "FAIL",
+    "message": "Got unexpected status code: 200 expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncDocument",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawMixedMulti",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawRef",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueMulti",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueOne",
+    "status": "FAIL",
+    "message": "expected [teststring] but found []"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsExceptionResultsNotReady",
+    "status": "SKIP",
+    "message": "No input with id pause found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsFailed",
+    "status": "FAIL",
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsNoSuchJob",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsSync",
+    "status": "FAIL",
+    "message": "Permission 7 and Requirement 33 of OGC 18-062r2 state that for servers that support the creation of a job for synchronously executed processes, a successful execution of the operation SHALL include an HTTP Link header wi"
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobSuccess",
+    "status": "FAIL",
+    "message": "Cannot invoke \"org.apache.http.Header.getValue()\" because \"locationHeader\" is null"
+  },
+  {
+    "class": "GeneralHttp",
+    "test": "testHttp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageRetrieval",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageValidation",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Conformance",
+    "test": "testValidateConformanceOperationAndResponse",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessExceptionNoSuchProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitDefinition",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitResponse",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLinks",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessList",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessListSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionJSON",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No input definition of 'echo' process identifies a mixed type input"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No output definition of 'echo' process identifies a mixed type output"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "JobList",
+    "test": "testJobList",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "JobList",
+    "test": "testJobListSuccess",
+    "status": "PASS",
+    "message": ""
+  }
+]

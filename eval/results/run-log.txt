@@ -1,0 +1,24 @@
+=== latency 2026-12-05T18:49:03.2012939+03:00
+rep 0 vessel-24h-2km: 1/1 ok, median T_job=52.199
+rep 0 ndvi-default: 1/1 ok, median T_job=66.541
+rep 0 viewshed-25km: 1/1 ok, median T_job=26.406
+rep 0 viewshed-10km: 1/1 ok, median T_job=29.437
+rep 1 vessel-24h-2km: 1/1 ok, median T_job=41.855
+rep 1 ndvi-default: 1/1 ok, median T_job=65.543
+rep 1 viewshed-10km: 1/1 ok, median T_job=28.629
+rep 1 viewshed-25km: 1/1 ok, median T_job=27.736
+rep 2 vessel-24h-2km: 1/1 ok, median T_job=42.096
+rep 2 ndvi-default: 1/1 ok, median T_job=69.789
+rep 2 viewshed-25km: 1/1 ok, median T_job=27.74
+rep 2 viewshed-10km: 1/1 ok, median T_job=29.551
+rep 3 viewshed-10km: 1/1 ok, median T_job=32.08
+rep 3 viewshed-25km: 1/1 ok, median T_job=30.319
+rep 3 vessel-24h-2km: 1/1 ok, median T_job=40.256
+rep 3 ndvi-default: 1/1 ok, median T_job=66.187
+rep 4 viewshed-25km: 1/1 ok, median T_job=29.561
+rep 4 ndvi-default: 1/1 ok, median T_job=69.934
+rep 4 vessel-24h-2km: 1/1 ok, median T_job=46.661
+rep 4 viewshed-10km: 1/1 ok, median T_job=26.636
+rep 5 viewshed-25km: 1/1 ok, median T_job=31.933
+rep 5 viewshed-10km: 1/1 ok, median T_job=36.801
+rep 5 vessel-24h-2km: 1/1 ok, median T_job=41.229

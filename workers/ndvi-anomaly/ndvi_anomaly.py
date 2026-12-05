@@ -74,8 +74,10 @@ def composite(items, crs, transform, w, h, mode) -> tuple[np.ndarray, list[str]]
         red_dn = read_aligned(red_a.href, crs, transform, w, h, Resampling.bilinear, mode).astype("float32")
         nir_dn = read_aligned(nir_a.href, crs, transform, w, h, Resampling.bilinear, mode).astype("float32")
         scl = read_aligned(it.assets["scl"].href, crs, transform, w, h, Resampling.nearest, mode)
-        red = red_dn * rb.get("scale", 1e-4) + rb.get("offset", 0.0)
-        nir = nir_dn * nb.get("scale", 1e-4) + nb.get("offset", 0.0)
+        # Items flagged boa_offset_applied carry harmonized DNs; re-applying the -0.1 offset gives NDVI > 1.
+        harmonized = bool(it.properties.get("earthsearch:boa_offset_applied"))
+        red = red_dn * rb.get("scale", 1e-4) + (0.0 if harmonized else rb.get("offset", 0.0))
+        nir = nir_dn * nb.get("scale", 1e-4) + (0.0 if harmonized else nb.get("offset", 0.0))
         valid = (red_dn > 0) & (nir_dn > 0) & np.isin(scl, VALID_SCL) & ((nir + red) > 0)
         ndvi = np.full((h, w), np.nan, dtype="float32")
         ndvi[valid] = (nir[valid] - red[valid]) / (nir[valid] + red[valid])
