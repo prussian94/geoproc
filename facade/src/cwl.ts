@@ -41,8 +41,8 @@ export function toProcessSummary(rec: ProcessRecord, baseUrl: string) {
     version: rec.version,
     title: d.label ?? rec.processId,
     description: d.doc,
-    // Lambda-class processes run only on the sync path (app.ts ignores Prefer), so they advertise exactly that.
-    jobControlOptions: rec.substrate === 'lambda' ? ['sync-execute'] : ['async-execute'],
+    // Lambda-class: sync by default, async on Prefer: respond-async (app.ts). Containers: async only.
+    jobControlOptions: rec.substrate === 'lambda' ? ['sync-execute', 'async-execute'] : ['async-execute'],
     outputTransmission: ['value'],
     links: [
       {

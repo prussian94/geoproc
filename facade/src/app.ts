@@ -7,7 +7,7 @@ import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { toProcessDescription, toProcessSummary } from './cwl.js';
 import { registerDruRoutes, claimsOf } from './dru.js';
-import { getJob, getProcess, listJobs, listProcesses, markDismissed, putJob } from './registry.js';
+import { getJob, getProcess, listJobs, listProcesses, markDismissed, markRunning, putJob } from './registry.js';
 import type { CwlDescriptor, JobRecord } from './types.js';
 
 const CONF_BASE = 'http://www.opengis.net/spec/ogcapi-processes-1/1.0/conf';
@@ -33,7 +33,11 @@ const NO_SUCH_PROCESS = 'http://www.opengis.net/def/exceptions/ogcapi-processes-
 
 const executeBodySchema = {
   type: 'object',
-  properties: { inputs: { type: 'object' }, outputs: { type: 'object' } },
+  properties: {
+    inputs: { type: 'object' },
+    outputs: { type: 'object' },
+    response: { type: 'string', enum: ['raw', 'document'] },
+  },
   required: ['inputs'],
   additionalProperties: true,
 } as const;
@@ -103,7 +107,10 @@ export function buildApp(): FastifyInstance {
 
   registerDruRoutes(app);
 
-  app.post<{ Params: { processId: string }; Body: { inputs: Record<string, unknown> } }>(
+  app.post<{
+    Params: { processId: string };
+    Body: { inputs: Record<string, unknown>; outputs?: Record<string, unknown>; response?: 'raw' | 'document' };
+  }>(
     '/processes/:processId/execution',
     { schema: { body: executeBodySchema } },
     async (req, reply) => {
@@ -115,8 +122,49 @@ export function buildApp(): FastifyInstance {
       if ('error' in resolved) return reply.code(400).send({ type: INVALID_PARAMETER, detail: resolved.error });
       const owner = callerOf(req);
 
-      // Sync fast path: FaaS-class processes only (eligibility gating, Ch. 3.6).
+      // OGC execution mode: FaaS-class processes run sync unless the client sends Prefer: respond-async.
+      const prefersAsync = /\brespond-async\b/i.test(String(req.headers['prefer'] ?? ''));
+
+      // Async FaaS path: Event invocation; Lambda destinations deliver the outcome to the faas-completion
+      // function, which writes the terminal state (ADR-0005 item 12). No queue, no execution slot.
+      if (rec.substrate === 'lambda' && rec.lambdaFunction && prefersAsync) {
+        const jobId = randomUUID();
+        const tSubmit = new Date().toISOString();
+        const job: JobRecord = {
+          jobId,
+          processId: rec.processId,
+          owner,
+          status: 'accepted',
+          created: tSubmit,
+          tSubmit,
+          inputs: resolved.inputs,
+        };
+        await putJob(job); // before the invoke: the completion record may arrive within milliseconds
+        try {
+          await lambda.send(
+            new InvokeCommand({
+              FunctionName: rec.lambdaFunction,
+              InvocationType: 'Event',
+              Payload: Buffer.from(JSON.stringify({ jobId, processId: rec.processId, inputs: resolved.inputs })),
+            }),
+          );
+        } catch (e) {
+          await putJob({ ...job, status: 'failed', failureCode: 'platform:async-invoke', tPersist: new Date().toISOString() });
+          throw e;
+        }
+        const tProcStart = new Date().toISOString();
+        const current = (await markRunning(jobId, tProcStart)) ? { ...job, status: 'running' as const, tProcStart } : await getJob(jobId);
+        reply.header('Location', `${base(req)}/jobs/${jobId}`);
+        reply.header('Preference-Applied', 'respond-async');
+        return reply.code(201).send(statusInfo(current ?? job, base(req)));
+      }
+
+      // Sync fast path: FaaS-class processes only (eligibility gating, Ch. 3.6). No OGC job is created
+      // (Permission 7 not taken): the response carries the results, and the execution record below is
+      // internal (audit + measurement), never listed or served by /jobs.
       if (rec.substrate === 'lambda' && rec.lambdaFunction) {
+        const selected = selectOutputs(Object.keys(rec.descriptor.outputs ?? {}), req.body.outputs);
+        if ('error' in selected) return reply.code(400).send({ type: INVALID_PARAMETER, detail: selected.error });
         const jobId = randomUUID();
         const tSubmit = new Date().toISOString();
         const tProcStart = new Date().toISOString();
@@ -143,14 +191,31 @@ export function buildApp(): FastifyInstance {
           tPersist: new Date().toISOString(),
           outputs: failed ? undefined : payload.outputs,
           failureCode: failed ? 'user:function-error' : undefined,
+          internal: true,
         };
         await putJob(job);
 
         if (failed) {
-          return reply.code(500).send({ type: EXECUTION_FAILED, detail: 'process execution failed', jobId });
+          return reply.code(500).send({ type: EXECUTION_FAILED, detail: 'process execution failed' });
         }
-        reply.header('Link', `<${base(req)}/jobs/${jobId}>; rel="monitor"`);
-        return payload.outputs;
+        // Only the requested (declared) outputs, object-store hrefs presigned (Requirement 27).
+        const produced = (payload.outputs ?? {}) as Record<string, unknown>;
+        const values: Record<string, unknown> = {};
+        for (const id of selected.ids) values[id] = await presign(produced[id] ?? null);
+
+        // response=document: results document (Requirement 32). Default response=raw (execute.yaml):
+        // one output -> the value itself (Requirement 28); several -> multipart/related (Requirement 29).
+        if (req.body.response === 'document') return reply.type('application/json').send(values);
+        if (selected.ids.length === 1) {
+          const part = rawPart(values[selected.ids[0]!]);
+          return reply.type(part.contentType).send(part.body);
+        }
+        const boundary = `geoproc-${randomUUID()}`;
+        const parts = selected.ids.map((id) => ({ id, ...rawPart(values[id]) }));
+        const body =
+          parts.map((p) => `--${boundary}\r\nContent-ID: <${p.id}>\r\nContent-Type: ${p.contentType}\r\n\r\n${p.body}\r\n`).join('') +
+          `--${boundary}--\r\n`;
+        return reply.type(`multipart/related; boundary="${boundary}"; type="${parts[0]!.contentType.split(';')[0]}"`).send(body);
       }
 
       // Async path: queue-dispatched container execution (Ch. 3.6, DR3).
@@ -176,12 +241,12 @@ export function buildApp(): FastifyInstance {
   // Job metadata is per caller (FR8): other users' jobs are indistinguishable from nonexistent ones.
   const ownJob = async (req: FastifyRequest<{ Params: { jobId: string } }>) => {
     const job = await getJob(req.params.jobId);
-    return job && job.owner === callerOf(req) ? job : undefined;
+    return job && job.owner === callerOf(req) && !job.internal ? job : undefined;
   };
 
   app.get<{ Querystring: { limit?: string } }>('/jobs', async (req) => {
     const caller = callerOf(req);
-    const jobs = (await listJobs(caller)).filter((j) => j.owner === caller);
+    const jobs = (await listJobs(caller)).filter((j) => j.owner === caller && !j.internal);
     jobs.sort((a, b) => (b.created ?? '').localeCompare(a.created ?? ''));
     // OGC job-list `limit` (1..10000), newest first; same bounds as /processes.
     const limit = Math.min(Math.max(Number.parseInt(req.query.limit ?? '', 10) || 10000, 1), 10000);
@@ -203,23 +268,8 @@ export function buildApp(): FastifyInstance {
     if (job.status !== 'successful') {
       return reply.code(404).send({ type: RESULTS_NOT_READY, detail: `job status: ${job.status}` });
     }
-    // S3 hrefs -> short-lived presigned URLs (Ch. 3.7): clients never touch object-store credentials.
-    const outputs = job.outputs ?? {};
     const presigned: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(outputs)) {
-      const v = value as { href?: string; type?: string };
-      if (v.href?.startsWith('s3://')) {
-        const [, , bucket, ...keyParts] = v.href.split('/');
-        presigned[key] = {
-          href: await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: keyParts.join('/') }), {
-            expiresIn: 900,
-          }),
-          type: v.type,
-        };
-      } else {
-        presigned[key] = value;
-      }
-    }
+    for (const [key, value] of Object.entries(job.outputs ?? {})) presigned[key] = await presign(value);
     return presigned;
   });
 
@@ -244,6 +294,33 @@ const NO_SUCH_JOB = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.
 // OGC defines no URI for execution failure; exception.yaml only requires a 'type'.
 const EXECUTION_FAILED = 'urn:geoproc:exception:execution-failed';
 const INVALID_PARAMETER = 'http://www.opengis.net/def/exceptions/ogcapi-processes-1/1.0/invalid-parameter-value';
+
+/** S3 hrefs -> short-lived presigned URLs (Ch. 3.7): clients never touch object-store credentials. */
+async function presign(value: unknown): Promise<unknown> {
+  const v = value as { href?: unknown; type?: string } | null;
+  if (v && typeof v === 'object' && typeof v.href === 'string' && v.href.startsWith('s3://')) {
+    const [, , bucket, ...keyParts] = v.href.split('/');
+    const href = await getSignedUrl(s3, new GetObjectCommand({ Bucket: bucket, Key: keyParts.join('/') }), {
+      expiresIn: 900,
+    });
+    return { href, type: v.type };
+  }
+  return value;
+}
+
+/** Raw encoding of one output value: strings as text, everything else (numbers, links, objects) as JSON. */
+function rawPart(value: unknown): { contentType: string; body: string } {
+  return typeof value === 'string'
+    ? { contentType: 'text/plain; charset=utf-8', body: value }
+    : { contentType: 'application/json', body: JSON.stringify(value) };
+}
+
+/** Requested output ids; omitted or empty `outputs` means all declared outputs (Requirement 27). */
+function selectOutputs(declared: string[], requested?: Record<string, unknown>): { ids: string[] } | { error: string } {
+  const ids = requested && Object.keys(requested).length > 0 ? Object.keys(requested) : declared;
+  const unknown = ids.filter((id) => !declared.includes(id));
+  return unknown.length > 0 ? { error: `unknown output(s): ${unknown.join(', ')}` } : { ids };
+}
 
 function callerOf(req: FastifyRequest): string {
   const c = claimsOf(req);

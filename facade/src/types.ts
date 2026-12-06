@@ -64,4 +64,9 @@ export interface JobRecord {
   taskMemory?: string;
   outputs?: Record<string, unknown>;
   failureCode?: string;
+  /**
+   * Internal execution record of a synchronous execution: kept for audit and measurement, but not an
+   * OGC job (Permission 7 not taken), so never listed or served by /jobs.
+   */
+  internal?: boolean;
 }

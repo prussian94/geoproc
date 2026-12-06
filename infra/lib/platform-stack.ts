@@ -12,6 +12,7 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as cognito from 'aws-cdk-lib/aws-cognito';
+import * as destinations from 'aws-cdk-lib/aws-lambda-destinations';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as apigwv2 from 'aws-cdk-lib/aws-apigatewayv2';
@@ -246,6 +247,27 @@ export class PlatformStack extends cdk.Stack {
     dataBucket.grantRead(vesselFaas);
     resultsBucket.grantPut(vesselFaas, 'jobs/*');
     vesselFaas.grantInvoke(facadeFn);
+
+    // --- Async execution of FaaS-class processes (Prefer: respond-async, ADR-0005 item 12) ---
+    // Event invocation; both destinations deliver the invocation record to faas-completion, which writes the
+    // terminal job state. No retries: a failed user function fails its job (same as on the sync path).
+    const faasCompletion = new NodejsFunction(this, 'FaasCompletion', {
+      entry: path.join(REPO_ROOT, 'control', 'src', 'faas-completion.ts'),
+      handler: 'handler',
+      runtime: lambda.Runtime.NODEJS_22_X,
+      memorySize: 256,
+      timeout: cdk.Duration.seconds(30),
+      depsLockFilePath: path.join(REPO_ROOT, 'pnpm-lock.yaml'),
+      environment: { JOBS_TABLE: jobsTable.tableName },
+    });
+    jobsTable.grantReadWriteData(faasCompletion);
+    for (const fn of [echoFn, vesselFaas]) {
+      fn.configureAsyncInvoke({
+        onSuccess: new destinations.LambdaDestination(faasCompletion),
+        onFailure: new destinations.LambdaDestination(faasCompletion),
+        retryAttempts: 0,
+      });
+    }
     dispatchQueue.grantSendMessages(facadeFn);
     resultsBucket.grantRead(facadeFn); // presigned result URLs
     workerRepo.grant(facadeFn, 'ecr:DescribeImages', 'ecr:DescribeImageScanFindings');

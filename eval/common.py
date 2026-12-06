@@ -86,7 +86,9 @@ class Api:
     def execute(self, process: str, inputs: dict) -> tuple[dict, float, float]:
         """Returns (response json, client send time, client receive time)."""
         t0 = time.time()
-        r = self._req("POST", f"/processes/{process}/execution", json={"inputs": inputs})
+        # response=document: sync (FaaS) processes return a results document; since 2026-12-06 the default
+        # (raw) returns bare values (OGC Req 28/29). Async processes are unaffected.
+        r = self._req("POST", f"/processes/{process}/execution", json={"inputs": inputs, "response": "document"})
         t1 = time.time()
         if r.status_code >= 400:
             raise RuntimeError(f"execute {process}: {r.status_code} {r.text[:300]}")

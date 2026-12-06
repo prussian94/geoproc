@@ -63,7 +63,8 @@ export class Api {
   async execute(id: string, inputs: Record<string, unknown>): Promise<StatusInfo> {
     return (await this.req<StatusInfo>(`/processes/${encodeURIComponent(id)}/execution`, {
       method: 'POST',
-      body: JSON.stringify({ inputs }),
+      // Sync-execute processes then answer with a results document (OGC response=document), not raw values.
+      body: JSON.stringify({ inputs, response: 'document' }),
     })).body;
   }
 

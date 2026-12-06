@@ -83,6 +83,26 @@ export async function listJobs(owner?: string): Promise<JobRecord[]> {
   );
 }
 
+/** accepted -> running for an async FaaS job; a no-op if its completion record already arrived. */
+export async function markRunning(jobId: string, tProcStart: string): Promise<boolean> {
+  try {
+    await doc.send(
+      new UpdateCommand({
+        TableName: JOBS_TABLE,
+        Key: { jobId },
+        ConditionExpression: '#s = :a',
+        UpdateExpression: 'SET #s = :r, tProcStart = :t', // no queue on this path, so no tDequeue
+        ExpressionAttributeNames: { '#s': 'status' },
+        ExpressionAttributeValues: { ':a': 'accepted', ':r': 'running', ':t': tProcStart },
+      }),
+    );
+    return true;
+  } catch (e) {
+    if ((e as Error).name === 'ConditionalCheckFailedException') return false;
+    throw e;
+  }
+}
+
 export async function markDismissed(jobId: string): Promise<void> {
   await doc.send(
     new UpdateCommand({
