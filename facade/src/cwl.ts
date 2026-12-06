@@ -64,5 +64,16 @@ export function toProcessDescription(rec: ProcessRecord, baseUrl: string) {
         { title: p.label ?? key, description: p.doc, schema: cwlTypeToSchema(p) },
       ]),
     ),
+    // Platform extension (vendor-prefixed, ignored by OGC clients): provenance shown by the web UI.
+    'x-geoproc': {
+      substrate: rec.substrate,
+      imageDigest: rec.imageDigest,
+      imageRef: rec.imageRef,
+      lambdaFunction: rec.substrate === 'lambda' ? rec.lambdaFunction : undefined,
+      deployedAt: rec.createdAt,
+      // UI hints declared by the package author (CWL hints, `geoproc:UiHints`): widgets, groups, result
+      // headlines and legends. The web UI renders any hinted process generically (P2: no per-process UI code).
+      ui: rec.descriptor.hints?.['geoproc:UiHints'],
+    },
   };
 }

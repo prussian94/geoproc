@@ -2,7 +2,7 @@
 import type { EventBridgeEvent } from 'aws-lambda';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
-import { ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
+import { GetObjectCommand, ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
 import { releaseJobSlotOnce } from './slots.js';
 
 const doc = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
@@ -67,6 +67,9 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
       ? `platform:${d.stopCode ?? 'unknown'}:${d.stoppedReason ?? ''}`
       : undefined;
 
+  // Worker convention: a failing worker may leave jobs/<id>/error.json {"message"}; shown as statusInfo.message.
+  const failureMessage = userFailure ? await readErrorMessage(jobId) : undefined;
+
   let outputs: Record<string, unknown> | undefined;
   if (!failed) {
     const prefix = `jobs/${jobId}/`;
@@ -89,7 +92,8 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
       UpdateExpression:
         'SET #s = :terminal, tProcStart = :ps, tProcEnd = :pe, tPersist = :tp' +
         (outputs ? ', outputs = :out' : '') +
-        (failureCode ? ', failureCode = :fc' : ''),
+        (failureCode ? ', failureCode = :fc' : '') +
+        (failureMessage ? ', failureMessage = :fm' : ''),
       ExpressionAttributeNames: { '#s': 'status' },
       ExpressionAttributeValues: {
         ':running': 'running',
@@ -99,6 +103,7 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
         ':tp': new Date().toISOString(),
         ...(outputs ? { ':out': outputs } : {}),
         ...(failureCode ? { ':fc': failureCode } : {}),
+        ...(failureMessage ? { ':fm': failureMessage } : {}),
       },
     }),
   ).catch((e: Error) => {
@@ -109,6 +114,17 @@ export const handler = async (event: EventBridgeEvent<'ECS Task State Change', E
     throw e;
   });
 };
+
+/** jobs/<id>/error.json -> its "message" (max 500 chars); undefined when absent or unreadable. */
+async function readErrorMessage(jobId: string): Promise<string | undefined> {
+  try {
+    const r = await s3.send(new GetObjectCommand({ Bucket: RESULTS_BUCKET, Key: `jobs/${jobId}/error.json` }));
+    const body = JSON.parse((await r.Body?.transformToString()) ?? '{}') as { message?: unknown };
+    return typeof body.message === 'string' ? body.message.slice(0, 500) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /** Fargate bills from image pull start to task stop (Eq. 3.2); provisioning = created..started (Eq. 3.1). */
 async function recordStop(jobId: string, d: EcsTaskDetail): Promise<void> {

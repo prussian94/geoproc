@@ -32,10 +32,11 @@ export const handler = async (record: InvocationRecord): Promise<void> => {
 
   const update = failed
     ? {
-        UpdateExpression: 'SET #s = :f, failureCode = :c, tProcEnd = :pe, tPersist = :t',
+        UpdateExpression: 'SET #s = :f, failureCode = :c, failureMessage = :m, tProcEnd = :pe, tPersist = :t',
         ExpressionAttributeValues: {
           ':f': 'failed',
           ':c': functionError ? 'user:function-error' : `platform:async-invoke:${condition}`,
+          ':m': String(record.responsePayload?.errorMessage ?? condition).slice(0, 500),
           ':pe': tProcEnd,
           ':t': tPersist,
         },

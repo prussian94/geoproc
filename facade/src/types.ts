@@ -64,6 +64,8 @@ export interface JobRecord {
   taskMemory?: string;
   outputs?: Record<string, unknown>;
   failureCode?: string;
+  /** Human-readable failure reason (worker's error.json, or the function error), served as statusInfo.message. */
+  failureMessage?: string;
   /**
    * Internal execution record of a synchronous execution: kept for audit and measurement, but not an
    * OGC job (Permission 7 not taken), so never listed or served by /jobs.

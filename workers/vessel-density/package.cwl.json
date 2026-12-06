@@ -42,6 +42,58 @@
     }
   },
   "hints": {
+    "geoproc:UiHints": {
+      "product": {
+        "name": "Maritime Traffic Density",
+        "category": "Maritime",
+        "icon": "vessel",
+        "order": 2,
+        "summary": "Turn raw AIS ship positions into a traffic-density grid for a time window and ship type."
+      },
+      "composites": {
+        "window": { "widget": "time-range", "start": "start", "end": "end", "label": "Time window (UTC)", "valueFormat": "iso-no-zone" }
+      },
+      "inputs": {
+        "shipType": { "widget": "select", "label": "Ship type", "options": [
+          { "value": "all", "label": "All vessels" },
+          { "value": "Cargo", "label": "Cargo" },
+          { "value": "Passenger", "label": "Passenger" },
+          { "value": "Tanker", "label": "Tanker" },
+          { "value": "Fishing", "label": "Fishing" },
+          { "value": "Tug", "label": "Tug" },
+          { "value": "Pilot", "label": "Pilot" },
+          { "value": "HSC", "label": "High-speed craft" },
+          { "value": "Dredging", "label": "Dredging" },
+          { "value": "Pleasure", "label": "Pleasure craft" },
+          { "value": "Sailing", "label": "Sailing" },
+          { "value": "SAR", "label": "Search and rescue" },
+          { "value": "Military", "label": "Military" },
+          { "value": "Other", "label": "Other" }
+        ] },
+        "cellSize": { "widget": "select", "label": "Grid resolution", "options": [
+          { "value": 500, "label": "500 m (detailed, slower)" },
+          { "value": 1000, "label": "1 km" },
+          { "value": 2000, "label": "2 km" },
+          { "value": 5000, "label": "5 km (overview)" }
+        ] },
+        "ais": { "widget": "dataset", "label": "AIS positions", "accept": [".parquet"], "preview": "geoparquet", "timeColumn": "ts", "fills": "window", "sampleLabel": "Danish straits — DMA AIS, 13 Nov 2026 (5.5 M positions)", "help": "GeoParquet with columns ts, mmsi, lon, lat, ship_type (the platform's AIS schema)." }
+      },
+      "groups": [
+        { "title": "When", "inputs": ["window"] },
+        { "title": "Filter", "inputs": ["shipType", "cellSize"] },
+        { "title": "Data", "inputs": ["ais"] }
+      ],
+      "results": {
+        "headline": [
+          { "key": "positions", "label": "AIS positions", "decimals": 0 },
+          { "key": "cells", "label": "Grid cells with traffic", "decimals": 0 },
+          { "key": "maxValue", "label": "Busiest cell (positions)", "decimals": 0 }
+        ],
+        "layers": {
+          "density": { "label": "Positions per cell", "style": "choropleth", "property": "value", "ramp": ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"] }
+        }
+      }
+    },
     "geoproc:substrate": "fargate",
     "DockerRequirement": {
       "dockerPull": "{{REPO_URI}}:vessel-density"

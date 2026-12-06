@@ -7,6 +7,7 @@ import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { toProcessDescription, toProcessSummary } from './cwl.js';
 import { registerDruRoutes, claimsOf } from './dru.js';
+import { registerUploadRoutes } from './uploads.js';
 import { getJob, getProcess, listJobs, listProcesses, markDismissed, markRunning, putJob } from './registry.js';
 import type { CwlDescriptor, JobRecord } from './types.js';
 
@@ -106,6 +107,7 @@ export function buildApp(): FastifyInstance {
   });
 
   registerDruRoutes(app);
+  registerUploadRoutes(app);
 
   app.post<{
     Params: { processId: string };
@@ -352,6 +354,7 @@ function statusInfo(job: JobRecord, baseUrl: string) {
     processID: job.processId,
     type: 'process',
     status: job.status,
+    message: job.failureMessage, // OGC statusInfo.message
     created: job.created,
     finished: job.tPersist,
     timestamps: {

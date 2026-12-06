@@ -46,6 +46,37 @@
     }
   },
   "hints": {
+    "geoproc:UiHints": {
+      "product": {
+        "name": "Terrain Visibility",
+        "category": "Defense & terrain",
+        "icon": "visibility",
+        "order": 1,
+        "summary": "See which ground is visible from an observation point within a chosen range, computed on a 30 m elevation model."
+      },
+      "composites": {
+        "observer": { "widget": "map-point", "lon": "observerLon", "lat": "observerLat", "label": "Observation point", "help": "Click the map or drag the marker." }
+      },
+      "inputs": {
+        "radius": { "widget": "slider", "label": "Range", "min": 1000, "max": 25000, "step": 500, "unit": "m", "display": { "unit": "km", "factor": 0.001, "decimals": 1 }, "mapCircle": "observer" },
+        "observerHeight": { "widget": "slider", "label": "Eye height above ground", "min": 0, "max": 100, "step": 1, "unit": "m", "help": "2 m = standing observer; raise it for a mast or tower." },
+        "dem": { "widget": "dataset", "label": "Elevation model", "accept": [".tif", ".tiff"], "preview": "dem", "contains": "observer", "sampleLabel": "Çanakkale, Türkiye — Copernicus DEM 30 m (26–27° E, 40–41° N)", "help": "A GeoTIFF/COG elevation model; the observation point and range must lie inside it." }
+      },
+      "groups": [
+        { "title": "Where", "inputs": ["observer", "radius"] },
+        { "title": "Observer", "inputs": ["observerHeight"] },
+        { "title": "Data", "inputs": ["dem"] }
+      ],
+      "results": {
+        "headline": [
+          { "key": "visibleAreaKm2", "label": "Visible area", "unit": "km²", "decimals": 2 },
+          { "key": "visibleFraction", "label": "Of the area in range", "format": "percent", "decimals": 1 }
+        ],
+        "layers": {
+          "preview": { "label": "Visibility", "legend": [ { "color": "#ff8c00", "label": "Visible" }, { "color": "#1e286e", "label": "Not visible" } ] }
+        }
+      }
+    },
     "geoproc:substrate": "fargate",
     "DockerRequirement": {
       "dockerPull": "{{REPO_URI}}:viewshed"

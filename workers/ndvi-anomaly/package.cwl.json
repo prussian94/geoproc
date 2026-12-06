@@ -60,6 +60,53 @@
     }
   },
   "hints": {
+    "geoproc:UiHints": {
+      "product": {
+        "name": "Crop Vigor Change",
+        "category": "Agriculture",
+        "icon": "vegetation",
+        "order": 3,
+        "summary": "Compare vegetation health (NDVI) between two periods from Sentinel-2 imagery and outline fields that lost vigor."
+      },
+      "sceneCheck": {
+        "stacSearch": "https://earth-search.aws.element84.com/v1/search",
+        "collection": "sentinel-2-l2a",
+        "bbox": "bbox",
+        "periods": ["baselinePeriod", "analysisPeriod"],
+        "maxCloudCover": "maxCloudCover"
+      },
+      "inputs": {
+        "bbox": { "widget": "map-bbox", "label": "Area of interest", "maxSpanKm": 20, "help": "Click \"Draw area\", then click two opposite corners on the map. Larger areas take longer (up to ~20 min at 40 km)." },
+        "baselinePeriod": { "widget": "date-interval", "label": "Reference period", "help": "The 'normal' season to compare against." },
+        "analysisPeriod": { "widget": "date-interval", "label": "Period to check" },
+        "threshold": { "widget": "slider", "label": "Loss threshold (NDVI drop)", "min": 0.05, "max": 0.4, "step": 0.01, "display": { "decimals": 2 } },
+        "maxCloudCover": { "widget": "slider", "label": "Max cloud cover per scene", "min": 0, "max": 60, "step": 5, "unit": "%" },
+        "maxScenes": { "widget": "select", "label": "Scenes per period", "options": [
+          { "value": 1, "label": "1 (fastest)" }, { "value": 2, "label": "2" }, { "value": 3, "label": "3" }, { "value": 5, "label": "5 (most robust)" }
+        ] },
+        "accessMode": { "widget": "select", "label": "Data access", "options": [
+          { "value": "range", "label": "Read only the area (fast)" },
+          { "value": "full", "label": "Download full scenes (slow)" }
+        ] }
+      },
+      "groups": [
+        { "title": "Where", "inputs": ["bbox"] },
+        { "title": "When", "inputs": ["baselinePeriod", "analysisPeriod"] },
+        { "title": "Sensitivity", "inputs": ["threshold"] },
+        { "title": "Advanced", "inputs": ["maxCloudCover", "maxScenes", "accessMode"], "advanced": true }
+      ],
+      "results": {
+        "headline": [
+          { "key": "lossAreaHa", "label": "Vegetation loss", "unit": "ha", "decimals": 1 },
+          { "key": "lossPolygons", "label": "Affected areas", "decimals": 0 },
+          { "key": "meanAnomaly", "label": "Mean NDVI change", "decimals": 3, "signed": true }
+        ],
+        "layers": {
+          "preview": { "label": "NDVI change", "gradient": { "colors": ["#ff0000", "#ffffff", "#00ff00"], "labels": ["−0.4 loss", "0", "+0.4 gain"] } },
+          "exceedance": { "label": "Vigor-loss areas", "style": "outline", "color": "#b91c1c" }
+        }
+      }
+    },
     "geoproc:substrate": "fargate",
     "DockerRequirement": {
       "dockerPull": "{{REPO_URI}}:ndvi-anomaly"

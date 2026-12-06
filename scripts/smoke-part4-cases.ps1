@@ -45,6 +45,18 @@ Invoke-Check 'viewshed (military): runs with defaults, plausible visibility' {
     Write-Host "      visible area $($s.visibleAreaKm2) km2 ($([math]::Round($s.visibleFraction * 100, 1)) % of range)"
 }
 
+Invoke-Check 'viewshed: observer outside the DEM fails with a readable message (statusInfo.message)' {
+    # Regression for 2026-12-06: such a run used to "succeed" on a zero-filled window.
+    $body = @{ inputs = @{ observerLon = 29.15167; observerLat = 41.15028 } } | ConvertTo-Json
+    $resp = Invoke-WebRequest -Uri "$ApiUrl/processes/viewshed/execution" -Method Post -Headers $auth -Body $body -ContentType 'application/json'
+    $jobUrl = [string]$resp.Headers['Location']
+    $deadline = (Get-Date).AddMinutes(5)
+    do { Start-Sleep -Seconds 10; $job = Invoke-RestMethod -Uri $jobUrl -Headers $auth } until ($job.status -notin @('accepted', 'running') -or (Get-Date) -gt $deadline)
+    if ($job.status -ne 'failed') { throw "expected failed, got $($job.status)" }
+    if ($job.message -notlike '*outside the DEM extent*') { throw "message '$($job.message)'" }
+    Write-Host "      message: $($job.message)"
+}
+
 $script:vd = $null
 Invoke-Check 'vessel-density (marine): runs with defaults, grid consistent' {
     $script:vd = Run-Case 'vessel-density' @{}

@@ -223,6 +223,7 @@ export class PlatformStack extends cdk.Stack {
         JOBS_TABLE: jobsTable.tableName,
         QUEUE_URL: dispatchQueue.queueUrl,
         RESULTS_BUCKET: resultsBucket.bucketName,
+        DATA_BUCKET: dataBucket.bucketName, // user uploads (uploads.ts)
         CLUSTER_ARN: cluster.clusterArn,
         WORKER_REPO: workerRepo.repositoryName,
         WORKER_REPO_URI: workerRepo.repositoryUri,
@@ -270,6 +271,20 @@ export class PlatformStack extends cdk.Stack {
     }
     dispatchQueue.grantSendMessages(facadeFn);
     resultsBucket.grantRead(facadeFn); // presigned result URLs
+    // User uploads (uploads.ts): presigned PUT, list and delete, confined to the uploads/ prefix.
+    dataBucket.grantPut(facadeFn, 'uploads/*');
+    dataBucket.grantDelete(facadeFn, 'uploads/*');
+    // Preview read URLs (uploads.ts /datasets/url): own uploads + sample datasets.
+    for (const p of ['uploads/*', 'dem/*', 'ais/*']) {
+      facadeFn.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:GetObject'], resources: [dataBucket.arnForObjects(p)] }));
+    }
+    facadeFn.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['s3:ListBucket'],
+        resources: [dataBucket.bucketArn],
+        conditions: { StringLike: { 's3:prefix': ['uploads/*'] } },
+      }),
+    );
     workerRepo.grant(facadeFn, 'ecr:DescribeImages', 'ecr:DescribeImageScanFindings');
     facadeFn.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['ecs:RegisterTaskDefinition'], resources: ['*'] }), // API supports no resource scoping
@@ -321,6 +336,14 @@ export class PlatformStack extends cdk.Stack {
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
     });
     const uiUrl = `https://${distribution.distributionDomainName}/`;
+    // Browser uploads go straight to the data bucket with presigned PUTs from the UI origin only.
+    dataBucket.addCorsRule({
+      allowedMethods: [s3.HttpMethods.PUT, s3.HttpMethods.GET, s3.HttpMethods.HEAD],
+      allowedOrigins: [`https://${distribution.distributionDomainName}`, 'http://localhost:5173'],
+      allowedHeaders: ['content-type', 'range'],
+      exposedHeaders: ['content-range', 'content-length', 'accept-ranges', 'etag'],
+      maxAge: 3600,
+    });
     const uiClient = userPool.addClient('UiClient', {
       generateSecret: false,
       oAuth: {
@@ -356,6 +379,9 @@ export class PlatformStack extends cdk.Stack {
     api.addRoutes({ path: '/jobs', methods: [apigwv2.HttpMethod.GET], integration: facadeIntegration, authorizer: jwtAuthorizer });
     api.addRoutes({ path: '/jobs/{jobId}', methods: [apigwv2.HttpMethod.GET, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer });
     api.addRoutes({ path: '/jobs/{jobId}/results', methods: [apigwv2.HttpMethod.GET], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    // User data uploads (platform extension); without these routes the public $default route would serve /uploads.
+    api.addRoutes({ path: '/uploads', methods: [apigwv2.HttpMethod.GET, apigwv2.HttpMethod.POST, apigwv2.HttpMethod.DELETE], integration: facadeIntegration, authorizer: jwtAuthorizer });
+    api.addRoutes({ path: '/datasets/url', methods: [apigwv2.HttpMethod.GET], integration: facadeIntegration, authorizer: jwtAuthorizer });
 
     // UI assets + runtime config (one build serves any stack). Skipped when ui/dist is absent (e.g. CI synth).
     const uiDist = path.join(REPO_ROOT, 'ui', 'dist');

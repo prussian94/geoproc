@@ -1,5 +1,5 @@
-// Phase 5 gate: a non-developer signs in and runs all three case-study processes from the browser.
-// Forms come from the generated process descriptions; no per-process UI code exists.
+// UI gate: a non-developer signs in and runs all three analyses from the browser. Screens are generated from the
+// packages' UI hints (x-geoproc.ui); no per-process UI code exists.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,37 +20,37 @@ async function signIn(page: Page) {
   await page.locator('input[name="password"]:visible').fill(creds.password);
   await page.locator('input[name="signInSubmitButton"]:visible').click();
   await expect(page.getByTestId('catalog')).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.analysis-card')).toHaveCount(3, { timeout: 30_000 });
 }
 
-const CASES: { id: string; expectLayer: RegExp }[] = [
-  { id: 'viewshed', expectLayer: /result-preview/ },
-  { id: 'vessel-density', expectLayer: /result-density-fill/ },
-  { id: 'ndvi-anomaly', expectLayer: /result-preview/ },
+const CASES: { id: string; expectLayer: RegExp; preview: boolean }[] = [
+  { id: 'viewshed', expectLayer: /result-preview/, preview: true },
+  { id: 'vessel-density', expectLayer: /result-density-fill/, preview: true },
+  { id: 'ndvi-anomaly', expectLayer: /result-preview/, preview: false },
 ];
 
-test('non-developer runs all three case studies from the browser', async ({ page }) => {
+test('non-developer runs all three analyses from the browser', async ({ page }) => {
+  test.setTimeout(45 * 60_000);
+  await page.setViewportSize({ width: 1600, height: 960 });
   await signIn(page);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: join(SHOTS, '0-catalog.png') });
 
   for (const c of CASES) {
+    await page.goto(`${creds.uiUrl}#/`);
     await page.getByTestId(`process-${c.id}`).click();
     const form = page.locator(`[data-testid="process-form"][data-process-id="${c.id}"]`);
     await expect(form).toBeVisible();
-    // Generated form must contain one field per described input, prefilled with defaults.
-    const desc = await (await page.request.get(`${await apiUrl(page)}/processes/${c.id}`)).json();
-    await expect(form.locator('input')).toHaveCount(Object.keys(desc.inputs).length);
+    if (c.preview) await expect(page.getByTestId('dataset-preview')).toContainText(/Elevation|Rows/, { timeout: 60_000 });
+    await page.waitForTimeout(2500); // tiles + preview overlay
+    await page.screenshot({ path: join(SHOTS, `${c.id}-setup.png`) });
 
     await form.getByTestId('execute').click();
-    await expect(page.getByTestId('job')).toHaveAttribute('data-status', 'successful', { timeout: 15 * 60_000 });
+    await expect(page.getByTestId('job')).toHaveAttribute('data-status', 'successful', { timeout: 20 * 60_000 });
     await expect(page.getByTestId('summary')).toBeVisible({ timeout: 60_000 });
     await expect(page.getByTestId('map')).toHaveAttribute('data-layers', c.expectLayer, { timeout: 60_000 });
-    await page.waitForTimeout(2500); // let tiles and the overlay paint for the figure
+    await page.waitForTimeout(3000);
     await page.screenshot({ path: join(SHOTS, `${c.id}.png`) });
     await expect(page.getByTestId('error')).toHaveCount(0);
   }
 });
-
-async function apiUrl(page: Page): Promise<string> {
-  const cfg = await (await page.request.get(new URL('/config.json', creds.uiUrl).toString())).json();
-  return cfg.apiUrl as string;
-}
