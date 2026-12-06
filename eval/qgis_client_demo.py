@@ -16,7 +16,8 @@ from pathlib import Path
 from qgis.core import (QgsApplication, QgsBlockingNetworkRequest, QgsColorRampShader, QgsCoordinateReferenceSystem,
                        QgsCoordinateTransform, QgsGraduatedSymbolRenderer, QgsMapRendererParallelJob, QgsMapSettings,
                        QgsPalettedRasterRenderer, QgsProject, QgsRasterLayer, QgsVectorLayer, QgsClassificationQuantile,
-                       QgsGradientColorRamp, QgsRectangle)
+                       QgsGradientColorRamp, QgsRectangle, QgsRasterShader, QgsSingleBandPseudoColorRenderer,
+                       QgsFillSymbol, QgsSingleSymbolRenderer)
 from qgis.PyQt.QtCore import QByteArray, QSize, QUrl
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtNetwork import QNetworkRequest
@@ -57,7 +58,7 @@ def run(process: str, inputs: dict) -> dict:
         _, job = http("GET", f"/jobs/{jid}")
         if job["status"] in ("successful", "failed", "dismissed"):
             break
-    assert job["status"] == "successful", job
+    assert job["status"] == "successful", job  # 90 x 5 s = 7.5 min budget (ndvi default ~70 s in E1)
     return http("GET", f"/jobs/{jid}/results")[1]
 
 
@@ -117,6 +118,28 @@ def main() -> None:
     vd.setOpacity(0.8)
     project.addMapLayer(vd)
     render([vd, osm], vd, "fig-4-2-qgis-vessel-density")
+
+    # 4. Execute ndvi-anomaly (Sentinel-2 L2A via STAC, defaults: Cumra) and load the anomaly COG (diverging ramp)
+    #    with the vigor-loss polygons on top.
+    res = run("ndvi-anomaly", {})
+    an = QgsRasterLayer(f"/vsicurl/{res['anomaly']['href']}", "NDVI anomaly (geoproc-cloud)", "gdal")
+    assert an.isValid(), "anomaly COG not loadable"
+    shader = QgsColorRampShader(-0.6, 0.6)
+    shader.setColorRampType(QgsColorRampShader.Interpolated)
+    shader.setColorRampItemList([QgsColorRampShader.ColorRampItem(-0.6, QColor(140, 81, 10), "-0.6 (loss)"),
+                                 QgsColorRampShader.ColorRampItem(0.0, QColor(245, 245, 245), "0"),
+                                 QgsColorRampShader.ColorRampItem(0.6, QColor(1, 102, 94), "+0.6 (gain)")])
+    raster_shader = QgsRasterShader()
+    raster_shader.setRasterShaderFunction(shader)
+    an.setRenderer(QgsSingleBandPseudoColorRenderer(an.dataProvider(), 1, raster_shader))
+    an.setOpacity(0.85)
+    ex = QgsVectorLayer(res["exceedance"]["href"], "vigor-loss polygons (geoproc-cloud)", "ogr")
+    assert ex.isValid(), "exceedance GeoJSON not loadable"
+    ex.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple(
+        {"color": "0,0,0,0", "outline_color": "200,0,0", "outline_width": "0.5"})))
+    project.addMapLayer(an)
+    project.addMapLayer(ex)
+    render([ex, an, osm], an, "fig-4-2-qgis-ndvi-anomaly")
 
     project.write(str(OUT / "geoproc-results.qgz"))
     (OUT / "http-log.json").write_text(json.dumps(LOG, indent=2))
