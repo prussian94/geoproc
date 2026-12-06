@@ -1,0 +1,14 @@
+# Viewshed on the functions substrate: same pinned GDAL base, same security updates, same viewshed.py as the
+# container variant (Dockerfile); only the entry point differs (RQ2/H1 controlled comparison).
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.9.3
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+ && apt-get install -y --no-install-recommends python3-pip && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir --break-system-packages awslambdaric==4.2.3
+RUN python3 -c "from osgeo import gdal, osr; print('GDAL', gdal.__version__)"
+ENV GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR \
+    CPL_VSIL_USE_TEMP_FILE_FOR_RANDOM_WRITE=YES \
+    GDAL_HTTP_MAX_RETRY=3
+WORKDIR /app
+COPY viewshed.py lambda_handler.py /app/
+ENTRYPOINT ["python3", "-m", "awslambdaric"]
+CMD ["lambda_handler.handler"]

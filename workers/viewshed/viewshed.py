@@ -141,6 +141,7 @@ def main() -> None:
     }
     write_text(f"{out}/summary.json", json.dumps(summary, indent=2))
     print(json.dumps(summary))
+    return summary
 
 
 def report_error(message: str) -> None:

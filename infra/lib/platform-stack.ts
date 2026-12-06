@@ -5,6 +5,7 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as ecr from 'aws-cdk-lib/aws-ecr';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as ecs from 'aws-cdk-lib/aws-ecs';
+import * as batch from 'aws-cdk-lib/aws-batch';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as events from 'aws-cdk-lib/aws-events';
@@ -249,6 +250,38 @@ export class PlatformStack extends cdk.Stack {
     resultsBucket.grantPut(vesselFaas, 'jobs/*');
     vesselFaas.grantInvoke(facadeFn);
 
+    // --- Evaluation only (examiner review, H1 second clause): the viewshed package on the functions substrate.
+    // Same GDAL base and viewshed.py as the container variant; memory matches the Fargate task (2 GB).
+    const viewshedFaas = new lambda.DockerImageFunction(this, 'ViewshedFaas', {
+      code: lambda.DockerImageCode.fromImageAsset(path.join(REPO_ROOT, 'workers', 'viewshed'), {
+        file: 'Dockerfile.lambda',
+      }),
+      memorySize: 2048,
+      ephemeralStorageSize: cdk.Size.mebibytes(1024),
+      timeout: cdk.Duration.seconds(120),
+      environment: { RESULTS_BUCKET: resultsBucket.bucketName },
+    });
+    dataBucket.grantRead(viewshedFaas);
+    resultsBucket.grantPut(viewshedFaas, 'jobs/*');
+
+    // --- Evaluation only (examiner review, RQ2): managed batch on the same Fargate capacity.
+    // The harness registers the job definition at run time with the digest-pinned vessel-density image.
+    const batchJobRole = new iam.Role(this, 'BatchJobRole', {
+      assumedBy: new iam.ServicePrincipal('ecs-tasks.amazonaws.com'),
+    });
+    dataBucket.grantRead(batchJobRole);
+    resultsBucket.grantPut(batchJobRole, 'jobs/*');
+    const batchCe = new batch.FargateComputeEnvironment(this, 'EvalBatchCe', {
+      vpc,
+      vpcSubnets: { subnetType: ec2.SubnetType.PUBLIC },
+      securityGroups: [taskSg],
+      maxvCpus: 8,
+      spot: false,
+    });
+    const batchQueue = new batch.JobQueue(this, 'EvalBatchQueue', {
+      computeEnvironments: [{ computeEnvironment: batchCe, order: 1 }],
+    });
+
     // --- Async execution of FaaS-class processes (Prefer: respond-async, ADR-0005 item 12) ---
     // Event invocation; both destinations deliver the invocation record to faas-completion, which writes the
     // terminal job state. No retries: a failed user function fails its job (same as on the sync path).
@@ -407,6 +440,11 @@ export class PlatformStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'JobsTableName', { value: jobsTable.tableName });
     new cdk.CfnOutput(this, 'EchoFunctionName', { value: echoFn.functionName });
     new cdk.CfnOutput(this, 'VesselFaasFunctionName', { value: vesselFaas.functionName });
+    new cdk.CfnOutput(this, 'ViewshedFaasFunctionName', { value: viewshedFaas.functionName });
+    new cdk.CfnOutput(this, 'EvalBatchQueueArn', { value: batchQueue.jobQueueArn });
+    new cdk.CfnOutput(this, 'EvalBatchJobRoleArn', { value: batchJobRole.roleArn });
+    new cdk.CfnOutput(this, 'WorkerExecRoleArn', { value: workerExecRole.roleArn });
+    new cdk.CfnOutput(this, 'WorkerLogGroupName', { value: workerLogGroup.logGroupName });
     new cdk.CfnOutput(this, 'DataBucketName', { value: dataBucket.bucketName });
     new cdk.CfnOutput(this, 'ResultsBucketName', { value: resultsBucket.bucketName });
     new cdk.CfnOutput(this, 'WorkerRepoUri', { value: workerRepo.repositoryUri });

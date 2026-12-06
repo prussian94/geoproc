@@ -25,6 +25,39 @@ Fargate 1 vCPU / 4 GB (60 s minimum, per-second); Lambda 3008 MB (1 ms). Prices 
 Crossover t*: predicted 23.52 s; measured 22.84 s (cold) / 23.48 s (warm) -> within +/-25 %: True / True.
 
 
+## Table 5.y2 - H1 sensitivity: crossover t* (s) under container billing regimes
+
+Container overhead: design-time 21.38 s, measured 34.66 s; FaaS overhead cold 0.68 s, warm 0.04 s.
+
+| billing regime | predicted t* | measured cold / warm | deviation cold / warm % | within +/-25 % | t* for overhead 0/10/20/30/40/50 s |
+|---|---|---|---|---|---|
+| per-second, 60 s minimum (as measured) | 23.52 | 22.84 / 23.48 | -2.9 / -0.2 | True | 23.48/23.48/23.48/23.48/25.84/32.5 |
+| per-second, no minimum | 14.11 | 21.28 / 22.31 | 50.8 / 58.1 | False | 0.0/6.63/12.9/19.56/25.84/32.5 |
+| per-minute rounding, 60 s minimum | 23.52 | 22.84 / 23.48 | -2.9 / -0.2 | True | 23.48/23.48/23.48/23.48/47.01/47.01 |
+
+## Table 5.y3 - H1 second clause: viewshed on CaaS (Fargate) vs FaaS (Lambda), median per job
+
+Fargate 1 vCPU / 2 GB; Lambda 2048 MB. Prices 2026-12-05.
+
+| case | Fargate billed s (USD) | Lambda cold ms (USD) | Lambda warm ms (USD) | Lambda cold init ms | cheaper cold/warm |
+|---|---|---|---|---|---|
+| viewshed-10km | 60.0 (0.000988) | 1239.0 (0.000042) | 408.5 (0.000014) | 418.095 | FaaS/FaaS |
+| viewshed-25km | 60.0 (0.000988) | 1913.0 (0.000064) | 1098.0 (0.000037) | 367.905 | FaaS/FaaS |
+
+H1 second clause (viewshed cheaper on CaaS) holds: False.
+
+
+## Table 5.y4 - RQ2: vessel density as AWS Batch jobs (Fargate) vs the platform path, median per job
+
+| workload | Batch submit->start s | Batch submit->stop s | Batch billed s (USD) | platform start s | platform T_job s | platform billed s (USD) |
+|---|---|---|---|---|---|---|
+| W1-1h-2km | 27.2385 | 58.3861 | 60.0 (0.001152) | 24.261 | 42.675 | 60.0 (0.001152) |
+| W2-24h-2km | 26.3828 | 59.6805 | 60.0 (0.001152) | 21.958 | 42.0045 | 60.0 (0.001152) |
+| W3-24h-500m | 27.0286 | 62.4001 | 60.0 (0.001152) | 23.2795 | 44.1005 | 60.0 (0.001152) |
+
+Failures: Batch 0, platform 0.
+
+
 ## Table 5.z - RQ3/H2: ndvi-anomaly input transfer, range reads vs full download (median)
 
 | AOI side | a | range MB (Eq. 3.3 pred.) | full MB | bytes ratio | T_data range s | T_data full s | T_data ratio |
@@ -55,4 +88,20 @@ Prices: AWS Price List, eu-north-1, captured 2026-12-05. Fargate includes public
 | vessel-faas-W2-24h-2km-warm | Lambda | - | 0.000199 |
 | vessel-faas-W3-24h-500m-warm | Lambda | - | 0.000239 |
 
-Idle: ECR 1.38 GB ($0.138/mo) + data 0.125 GB ($0.0029/mo) = **$0.141/month**.
+Idle (measurement run, 2026-12-05): ECR 1.38 GB ($0.138/mo) + data 0.125 GB ($0.0029/mo) = **$0.141/month**.
+
+Idle re-measured 2026-12-07 (after the review runs; superseded image versions and validation data retained): ECR 1.9 GB ($0.19/mo) + data 0.216 GB ($0.005/mo) = $0.195/month.
+
+
+## Bootstrap 95 % confidence intervals (examiner review)
+
+Method: percentile bootstrap, B=10000, 95 %, seed 20261205; bursts resampled as whole groups.
+
+- E1 ndvi-default: T_job [65.54, 75.1], T_prov [19.5, 22.93], pull [6.001, 7.066], prov share [0.282, 0.3252]
+- E1 vessel-24h-2km: T_job [41.49, 49.43], T_prov [20.5, 27.81], pull [6.691, 8.843], prov share [0.4981, 0.5646]
+- E1 viewshed-10km: T_job [27.87, 30.82], T_prov [15.95, 18.8], pull [2.645, 4.905], prov share [0.5728, 0.6108]
+- E1 viewshed-25km: T_job [27.07, 30.88], T_prov [14.62, 18.03], pull [2.76, 5.026], prov share [0.5432, 0.5845]
+- H1 crossover deviation from prediction (%): cold [-3.0, -2.8], warm [-0.2, -0.2]; CaaS overhead median [34.14, 35.37] s
+- H2 5km: bytes ratio [22.48, 22.71], T_data ratio [7.56, 11.05]
+- H2 40km: bytes ratio [4.12, 4.16], T_data ratio [2.17, 2.75]
+- H3 level 50: queue-wait p95 [161.1, 170.7] s, median [50.5, 60.5] s

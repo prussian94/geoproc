@@ -5,6 +5,7 @@ Statistics: median + IQR (latency distributions are skewed); predictions from Ch
 """
 from __future__ import annotations
 
+import datetime
 import glob
 import json
 import math
@@ -185,6 +186,7 @@ def h1(out: dict, md: list[str], p: dict) -> None:
                         "measuredColdS": t_meas_cold, "measuredWarmS": t_meas_warm,
                         "measuredOverheads": {"caasS": round(o_f, 2), "faasColdS": round(o_l_cold, 2), "faasWarmS": round(o_l_warm, 2)},
                         "withinTolCold": within(t_meas_cold), "withinTolWarm": within(t_meas_warm)}
+    res["_samples"] = {"overheadsCaas": overheads_f, "overheadsFaas": overheads_l, "vcpu": vcpu, "gb": gb, "memMb": mem_mb}
     res["apiSyncWallS"] = q([r["wallS"] for r in api])
     out["H1"] = res
 
@@ -218,6 +220,245 @@ def h1(out: dict, md: list[str], p: dict) -> None:
     ax.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(RES / "fig-h1-crossover.png", dpi=200)
+
+
+# ------------------------------------------------------------------ H1 sensitivity (which terms does the agreement test?)
+BILLING_REGIMES = {  # name -> (minimum billed s, rounding granularity s) for the container substrate
+    "per-second, 60 s minimum (as measured)": (60.0, 1.0),
+    "per-second, no minimum": (0.0, 1.0),
+    "per-minute rounding, 60 s minimum": (60.0, 60.0),
+}
+FAAS_MAX_S = 900.0  # functions runtime maximum duration
+
+
+def crossover_regime(p: dict, vcpu: float, gb: float, mem_mb: float, o_caas: float, o_faas: float,
+                     min_s: float, gran_s: float) -> float | None:
+    """Smallest useful work t (0.01 s steps) at which FaaS stops being cheaper; None if FaaS stays cheaper
+    up to the functions runtime limit."""
+    def caas(t):
+        d = max(min_s, t + o_caas)
+        return fargate_cost(math.ceil(d / gran_s - 1e-9) * gran_s, vcpu, gb, p)
+    t = 0.0
+    while t + o_faas <= FAAS_MAX_S:
+        if lambda_cost((t + o_faas) * 1000, mem_mb, p) >= caas(t):
+            return round(t, 2)
+        t += 0.01
+    return None
+
+
+def h1_sensitivity(out: dict, md: list[str], p: dict) -> None:
+    h = out["H1"]
+    vcpu, gb, mem = h["fargate"]["vcpu"], h["fargate"]["gb"], h["lambdaMemoryMb"]
+    c = h["crossover"]
+    o_design, o_meas = c["assumptions"]["caasOverheadS"], c["measuredOverheads"]["caasS"]
+    o_cold, o_warm = c["measuredOverheads"]["faasColdS"], c["measuredOverheads"]["faasWarmS"]
+    res = {"inputs": {"designCaasOverheadS": o_design, "measuredCaasOverheadS": o_meas,
+                      "faasColdOverheadS": o_cold, "faasWarmOverheadS": o_warm}, "regimes": {}}
+    for name, (min_s, gran) in BILLING_REGIMES.items():
+        pred = crossover_regime(p, vcpu, gb, mem, o_design, 0.0, min_s, gran)
+        cold = crossover_regime(p, vcpu, gb, mem, o_meas, o_cold, min_s, gran)
+        warm = crossover_regime(p, vcpu, gb, mem, o_meas, o_warm, min_s, gran)
+        dev = lambda m: round(100 * (m - pred) / pred, 1) if (m is not None and pred) else None
+        # sensitivity of t* to the container overhead: 0..60 s
+        sweep = {o: crossover_regime(p, vcpu, gb, mem, float(o), o_warm, min_s, gran) for o in (0, 10, 20, 30, 40, 50)}
+        res["regimes"][name] = {"predictedS": pred, "measuredColdS": cold, "measuredWarmS": warm,
+                                "deviationColdPct": dev(cold), "deviationWarmPct": dev(warm),
+                                "withinTol": all(d is not None and abs(d) <= 100 * TOL for d in (dev(cold), dev(warm))),
+                                "tStarByCaasOverheadS": sweep}
+    out["H1sensitivity"] = res
+    md.append("\n## Table 5.y2 - H1 sensitivity: crossover t* (s) under container billing regimes\n")
+    md.append(f"Container overhead: design-time {o_design} s, measured {o_meas} s; FaaS overhead cold {o_cold} s, warm {o_warm} s.\n")
+    md.append("| billing regime | predicted t* | measured cold / warm | deviation cold / warm % | within +/-25 % | t* for overhead 0/10/20/30/40/50 s |")
+    md.append("|---|---|---|---|---|---|")
+    for name, v in res["regimes"].items():
+        sw = "/".join(str(x) for x in v["tStarByCaasOverheadS"].values())
+        md.append(f"| {name} | {v['predictedS']} | {v['measuredColdS']} / {v['measuredWarmS']} | "
+                  f"{v['deviationColdPct']} / {v['deviationWarmPct']} | {v['withinTol']} | {sw} |")
+
+
+# ------------------------------------------------------------------ E3b: H1 second clause (viewshed)
+def h1_viewshed(out: dict, md: list[str], p: dict) -> None:
+    rows = load("e3b-h1-viewshed")
+    if not rows:
+        return
+    env = next((r for r in rows if r.get("kind") == "environment"), {})
+    rr = ((env.get("processes") or {}).get("viewshed") or {}).get("resources") or {}
+    vcpu, gb = float(rr.get("coresMin", 1)), float(rr.get("ramMin", 2048)) / 1024
+    mem = next((r["memoryMb"] for r in rows if r.get("kind") == "faas-config"), 2048)
+    faas = [r for r in rows if r.get("kind") == "faas" and not r.get("functionError")]
+    jobs = [r for r in rows if r.get("kind") == "job" and r["status"] == "successful"]
+    res = {"fargate": {"vcpu": vcpu, "gb": gb}, "lambdaMemoryMb": mem, "cases": {},
+           "failedFaas": sum(1 for r in rows if r.get("kind") == "faas" and r.get("functionError"))}
+    for case in sorted({r["case"] for r in faas} | {r["case"] for r in jobs}):
+        fr = [r for r in jobs if r["case"] == case]
+        fb = [r["terms"]["fargate_billed_s"] for r in fr if r["terms"].get("fargate_billed_s")]
+        e = {"fargateBilledS": q(fb), "fargateCostUsd": q([fargate_cost(b, vcpu, gb, p) for b in fb]),
+             "fargateWorkS": q([(r["summary"].get("timingS") or {}).get("total") for r in fr]),
+             "fargateTjobS": q([r["terms"].get("T_job") for r in fr])}
+        for temp in ("cold", "warm"):
+            lr = [r for r in faas if r["case"] == case and r["start"] == temp]
+            billed = [r["report"].get("Billed Duration") for r in lr]
+            e[f"lambda_{temp}"] = {"billedMs": q(billed), "initMs": q([r["report"].get("Init Duration") for r in lr]),
+                                   "workS": q([(r.get("summary") or {}).get("timingS", {}).get("total") for r in lr]),
+                                   "wallS": q([r["wallS"] for r in lr]),
+                                   "maxMemMb": q([r["report"].get("Max Memory Used") for r in lr]),
+                                   "costUsd": q([lambda_cost(b, mem, p) for b in billed if b])}
+        cf = e["fargateCostUsd"].get("median")
+        e["cheaper"] = {t: ("FaaS" if (e[f"lambda_{t}"]["costUsd"].get("median") or 1e9) < (cf or 0) else "CaaS")
+                        for t in ("cold", "warm")}
+        res["cases"][case] = e
+    # H1 second clause: "viewshed class cheaper on CaaS"
+    res["secondClauseHolds"] = all(v["cheaper"]["cold"] == "CaaS" and v["cheaper"]["warm"] == "CaaS"
+                                   for v in res["cases"].values()) if res["cases"] else None
+    out["H1viewshed"] = res
+    md.append("\n## Table 5.y3 - H1 second clause: viewshed on CaaS (Fargate) vs FaaS (Lambda), median per job\n")
+    md.append(f"Fargate {vcpu:g} vCPU / {gb:g} GB; Lambda {mem} MB. Prices {p['capturedOn']}.\n")
+    md.append("| case | Fargate billed s (USD) | Lambda cold ms (USD) | Lambda warm ms (USD) | Lambda cold init ms | cheaper cold/warm |")
+    md.append("|---|---|---|---|---|---|")
+    for case, e in res["cases"].items():
+        f = lambda d: f"{d['billedMs'].get('median')} ({(d['costUsd'].get('median') or float('nan')):.6f})"
+        md.append(f"| {case} | {e['fargateBilledS'].get('median')} ({(e['fargateCostUsd'].get('median') or float('nan')):.6f}) | "
+                  f"{f(e['lambda_cold'])} | {f(e['lambda_warm'])} | {e['lambda_cold']['initMs'].get('median')} | "
+                  f"{e['cheaper']['cold']}/{e['cheaper']['warm']} |")
+    md.append(f"\nH1 second clause (viewshed cheaper on CaaS) holds: {res['secondClauseHolds']}.\n")
+
+
+# ------------------------------------------------------------------ E3c: managed batch (RQ2)
+def batch_eval(out: dict, md: list[str], p: dict) -> None:
+    rows = load("e3c-batch")
+    if not rows:
+        return
+    env = next((r for r in rows if r.get("kind") == "environment"), {})
+    rr = ((env.get("processes") or {}).get("vessel-density") or {}).get("resources") or {}
+    vcpu, gb = float(rr.get("coresMin", 1)), float(rr.get("ramMin", 4096)) / 1024
+    bj = [r for r in rows if r.get("kind") == "batch"]
+    jobs = [r for r in rows if r.get("kind") == "job" and r["status"] == "successful"]
+    res = {"task": {"vcpu": vcpu, "gb": gb}, "workloads": {},
+           "batchFailed": sum(1 for r in bj if r["status"] != "SUCCEEDED"),
+           "platformFailed": sum(1 for r in rows if r.get("kind") == "job" and r["status"] != "successful")}
+    for wl in sorted({r["workload"] for r in bj}):
+        ok = [r for r in bj if r["workload"] == wl and r["status"] == "SUCCEEDED"]
+        billed = []
+        for r in ok:
+            if r.get("taskPullStartedAt") and r.get("taskStoppedAt"):
+                billed.append(max(60.0, math.ceil(r["taskStoppedAt"] - r["taskPullStartedAt"])))
+        pf = [r for r in jobs if r.get("workload") == wl]
+        pb = [r["terms"]["fargate_billed_s"] for r in pf if r["terms"].get("fargate_billed_s")]
+        res["workloads"][wl] = {
+            "batch": {"n": len(ok),
+                      "submitToStartS": q([r["startedAt"] - r["tClientSend"] for r in ok if r.get("startedAt")]),
+                      "submitToStopS": q([r["stoppedAt"] - r["tClientSend"] for r in ok if r.get("stoppedAt")]),
+                      "pullToStartS": q([r["taskStartedAt"] - r["taskPullStartedAt"] for r in ok
+                                         if r.get("taskStartedAt") and r.get("taskPullStartedAt")]),
+                      "workS": q([(r.get("summary") or {}).get("timingS", {}).get("total") for r in ok]),
+                      "billedS": q(billed), "costUsd": q([fargate_cost(b, vcpu, gb, p) for b in billed])},
+            "platform": {"n": len(pf), "T_job": q([r["terms"].get("T_job") for r in pf]),
+                         "T_start": q([(r["terms"].get("T_queue") or 0) + (r["terms"].get("T_launch") or 0)
+                                       + (r["terms"].get("T_prov") or 0) for r in pf]),
+                         "workS": q([(r["summary"].get("timingS") or {}).get("total") for r in pf]),
+                         "billedS": q(pb), "costUsd": q([fargate_cost(b, vcpu, gb, p) for b in pb])}}
+    out["batch"] = res
+    md.append("\n## Table 5.y4 - RQ2: vessel density as AWS Batch jobs (Fargate) vs the platform path, median per job\n")
+    md.append("| workload | Batch submit->start s | Batch submit->stop s | Batch billed s (USD) | platform start s | platform T_job s | platform billed s (USD) |")
+    md.append("|---|---|---|---|---|---|---|")
+    for wl, e in res["workloads"].items():
+        bb, pp = e["batch"], e["platform"]
+        md.append(f"| {wl} | {bb['submitToStartS'].get('median')} | {bb['submitToStopS'].get('median')} | "
+                  f"{bb['billedS'].get('median')} ({(bb['costUsd'].get('median') or float('nan')):.6f}) | "
+                  f"{pp['T_start'].get('median')} | {pp['T_job'].get('median')} | "
+                  f"{pp['billedS'].get('median')} ({(pp['costUsd'].get('median') or float('nan')):.6f}) |")
+    md.append(f"\nFailures: Batch {res['batchFailed']}, platform {res['platformFailed']}.\n")
+
+
+
+# ------------------------------------------------------------------ bootstrap confidence intervals (examiner review)
+BOOT_B = 10000
+RNG = np.random.default_rng(20261205)
+
+
+def boot_ci(values, stat=np.median, B=BOOT_B) -> list | None:
+    v = np.array([float(x) for x in values if x is not None])
+    if len(v) < 3:
+        return None
+    s = stat(v[RNG.integers(0, len(v), (B, len(v)))], axis=1)
+    lo, hi = np.percentile(s, [2.5, 97.5])
+    return [float(f"{lo:.4g}"), float(f"{hi:.4g}")]
+
+
+def boot_ratio_ci(num, den, B=BOOT_B) -> list | None:
+    a = np.array([float(x) for x in num if x is not None]); b = np.array([float(x) for x in den if x is not None])
+    if len(a) < 3 or len(b) < 3:
+        return None
+    s = np.median(a[RNG.integers(0, len(a), (B, len(a)))], axis=1) / np.median(b[RNG.integers(0, len(b), (B, len(b)))], axis=1)
+    lo, hi = np.percentile(s, [2.5, 97.5])
+    return [round(float(lo), 2), round(float(hi), 2)]
+
+
+def cluster_p_ci(groups: list[list[float]], pct: float, B: int = 4000) -> list | None:
+    """CI of a percentile when observations come in correlated groups (bursts): resample whole groups."""
+    if len(groups) < 3:
+        return None
+    vals = []
+    for _ in range(B):
+        pick = RNG.integers(0, len(groups), len(groups))
+        vals.append(np.percentile(np.concatenate([groups[i] for i in pick]), pct))
+    lo, hi = np.percentile(vals, [2.5, 97.5])
+    return [round(float(lo), 1), round(float(hi), 1)]
+
+
+def cis(out: dict, md: list[str], p: dict) -> None:
+    res = {"method": f"percentile bootstrap, B={BOOT_B}, 95 %, seed 20261205; bursts resampled as whole groups"}
+    # E1 (Table 5.4, F2)
+    e1rows = [r for r in load("e1-latency") if r.get("kind") == "job" and r["status"] == "successful"]
+    e1 = {}
+    for case in sorted({r["case"] for r in e1rows}):
+        rs = [r for r in e1rows if r["case"] == case]
+        g = lambda k: [r["terms"].get(k) for r in rs]
+        e1[case] = {"T_job": boot_ci(g("T_job")), "T_prov": boot_ci(g("T_prov")), "T_prov_pull": boot_ci(g("T_prov_pull")),
+                    "provShare": boot_ci([a / b for a, b in zip(g("T_prov"), g("T_job")) if a and b])}
+    res["E1"] = e1
+    # H1 crossover (F1): resample the measured overhead samples, recompute t*, express as deviation from prediction
+    h = out.get("H1") or {}
+    smp = h.get("_samples")
+    if smp:
+        pred = h["crossover"]["predictedS"]
+        oc = np.array(smp["overheadsCaas"]); cold = np.array([o for o, t in smp["overheadsFaas"] if t == "cold"])
+        warm = np.array([o for o, t in smp["overheadsFaas"] if t == "warm"])
+        devs = {"cold": [], "warm": []}
+        for _ in range(2000):
+            mc = float(np.median(oc[RNG.integers(0, len(oc), len(oc))]))
+            for k, arr in (("cold", cold), ("warm", warm)):
+                ml = float(np.median(arr[RNG.integers(0, len(arr), len(arr))]))
+                devs[k].append(100 * (crossover(p, smp["vcpu"], smp["gb"], smp["memMb"], mc, ml) - pred) / pred)
+        res["H1"] = {k: [round(float(x), 1) for x in np.percentile(v, [2.5, 97.5])] for k, v in devs.items()}
+        res["H1"]["caasOverheadS"] = boot_ci(oc)
+    # H2 (Table 5.6): ratios full/range of medians
+    h2rows = [r for r in load("e4-h2") if r.get("kind") == "job" and r["status"] == "successful"]
+    h2 = {}
+    for side in sorted({r["sideKm"] for r in h2rows if r["mode"] == "full"}):
+        rng_ = [r for r in h2rows if r["mode"] == "range" and r["sideKm"] == side]
+        full = [r for r in h2rows if r["mode"] == "full" and r["sideKm"] == side]
+        h2[f"{side}km"] = {"bytesRatio": boot_ratio_ci([r["summary"].get("bytesReceived") for r in full],
+                                                       [r["summary"].get("bytesReceived") for r in rng_]),
+                           "tDataRatio": boot_ratio_ci([r["terms"].get("T_data") for r in full],
+                                                       [r["terms"].get("T_data") for r in rng_])}
+    res["H2"] = h2
+    # H3 (F4): queue-wait median and p95 at level 50, bursts as groups
+    jobs = [r for r in load("e2-concurrency") if r.get("kind") == "job" and r.get("level") == 50]
+    groups = [[r["terms"]["T_queue"] for r in jobs if r["rep"] == rep and r["terms"].get("T_queue") is not None]
+              for rep in sorted({r["rep"] for r in jobs})]
+    res["H3"] = {"level50_p95": cluster_p_ci(groups, 95), "level50_median": cluster_p_ci(groups, 50)}
+    out["CI"] = res
+    md.append("\n## Bootstrap 95 % confidence intervals (examiner review)\n")
+    md.append(f"Method: {res['method']}.\n")
+    for case, v in e1.items():
+        md.append(f"- E1 {case}: T_job {v['T_job']}, T_prov {v['T_prov']}, pull {v['T_prov_pull']}, prov share {v['provShare']}")
+    if "H1" in res:
+        md.append(f"- H1 crossover deviation from prediction (%): cold {res['H1']['cold']}, warm {res['H1']['warm']}; "
+                  f"CaaS overhead median {res['H1']['caasOverheadS']} s")
+    for side, v in h2.items():
+        md.append(f"- H2 {side}: bytes ratio {v['bytesRatio']}, T_data ratio {v['tDataRatio']}")
+    md.append(f"- H3 level 50: queue-wait p95 {res['H3']['level50_p95']} s, median {res['H3']['level50_median']} s")
 
 
 # ------------------------------------------------------------------ H2
@@ -393,6 +634,12 @@ def h3(out: dict, md: list[str]) -> None:
 
 
 # ------------------------------------------------------------------ costs (5.6.4)
+IDLE_SNAPSHOT_20261205 = {"ecrGb": 1.38, "ecrUsd": 0.138, "dataGb": 0.125, "s3Usd": 0.0029, "totalUsdPerMonth": 0.141,
+                          "measuredOn": "2026-12-05",
+                          "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, "
+                                  "CloudFront, CloudWatch within free tiers at prototype volume (not modeled)."}
+
+
 def costs(out: dict, md: list[str], p: dict) -> None:
     e1rows = [r for r in load("e1-latency") if r.get("kind") == "job" and r["status"] == "successful"]
     env = next((r for r in load("e1-latency") if r.get("kind") == "environment"), {})
@@ -427,7 +674,10 @@ def costs(out: dict, md: list[str], p: dict) -> None:
             "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, CloudFront, "
                     "CloudWatch within free tiers at prototype volume (not modeled)."}
     idle["totalUsdPerMonth"] = round(idle["ecrUsd"] + idle["s3Usd"], 3)
-    out["costs"] = {"prices": p, "perJob": per, "idleMonthly": idle}
+    idle["measuredOn"] = datetime.date.today().isoformat()
+    # The idle cost is a live measurement of the account. The thesis reports the state of the measurement run
+    # (2026-12-05); later review runs left superseded image versions and validation data behind. Both are kept.
+    out["costs"] = {"prices": p, "perJob": per, "idleMonthly": IDLE_SNAPSHOT_20261205, "idleMonthlyRemeasured": idle}
 
     md.append("\n## Table 5.v - Cost per analysis (median) and idle platform cost\n")
     md.append(f"Prices: AWS Price List, eu-north-1, captured {p['capturedOn']}. Fargate includes public IPv4 per task-hour.\n")
@@ -436,15 +686,20 @@ def costs(out: dict, md: list[str], p: dict) -> None:
     for case, v in per.items():
         task = f"{v['vcpu']:g} vCPU / {v['gb']:g} GB" if "vcpu" in v else "Lambda"
         md.append(f"| {case} | {task} | {v.get('billedS', {}).get('median', '-')} | {v['totalUsdMedian']:.6f} |")
-    md.append(f"\nIdle: ECR {idle['ecrGb']} GB (${idle['ecrUsd']}/mo) + data {idle['dataGb']} GB (${idle['s3Usd']}/mo) "
-              f"= **${idle['totalUsdPerMonth']}/month**.\n")
+    snap = IDLE_SNAPSHOT_20261205
+    md.append(f"\nIdle (measurement run, 2026-12-05): ECR {snap['ecrGb']} GB (${snap['ecrUsd']}/mo) + data {snap['dataGb']} GB "
+              f"(${snap['s3Usd']}/mo) = **${snap['totalUsdPerMonth']}/month**.\n")
+    md.append(f"Idle re-measured {idle['measuredOn']} (after the review runs; superseded image versions and validation "
+              f"data retained): ECR {idle['ecrGb']} GB (${idle['ecrUsd']}/mo) + data {idle['dataGb']} GB "
+              f"(${idle['s3Usd']}/mo) = ${idle['totalUsdPerMonth']}/month.\n")
 
 
 def main() -> None:
     p = prices()
     out, md = {}, ["# Phase 6 results (generated by eval/analyze.py - do not edit)\n"]
-    for fn in (lambda: e1(out, md), lambda: h1(out, md, p), lambda: h2(out, md), lambda: h3(out, md),
-               lambda: costs(out, md, p)):
+    for fn in (lambda: e1(out, md), lambda: h1(out, md, p), lambda: h1_sensitivity(out, md, p),
+               lambda: h1_viewshed(out, md, p), lambda: batch_eval(out, md, p), lambda: h2(out, md),
+               lambda: h3(out, md), lambda: costs(out, md, p), lambda: cis(out, md, p)):
         try:
             fn()
         except Exception as e:  # partial data during runs: report and continue
@@ -453,6 +708,8 @@ def main() -> None:
         f = RES / name
         if f.exists():
             out[name.removesuffix(".json")] = json.loads(f.read_text())
+    if "H1" in out:
+        out["H1"].pop("_samples", None)
     (RES / "analysis.json").write_text(json.dumps(out, indent=2, default=str))
     (RES / "tables.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
