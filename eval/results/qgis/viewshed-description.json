@@ -1,0 +1,90 @@
+{
+  "id": "viewshed",
+  "version": "1.0.1",
+  "title": "Viewshed / line-of-sight (military terrain analysis)",
+  "description": "Terrain visibility from an observer over Copernicus DEM GLO-30. Outputs a visibility COG, a map preview and summary statistics (visible area, fraction).",
+  "jobControlOptions": [
+    "async-execute"
+  ],
+  "outputTransmission": [
+    "value"
+  ],
+  "links": [
+    {
+      "href": "https://zzp95259ze.execute-api.eu-north-1.amazonaws.com/processes/viewshed",
+      "rel": "self",
+      "type": "application/json"
+    }
+  ],
+  "inputs": {
+    "dem": {
+      "title": "Elevation model (COG)",
+      "schema": {
+        "type": "string",
+        "format": "uri",
+        "default": "s3://geoprocplatform-databuckete3889a50-fftrbtxrma6k/dem/copernicus-glo30/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+      },
+      "minOccurs": 0,
+      "maxOccurs": 1
+    },
+    "observerHeight": {
+      "title": "Observer height above ground (m)",
+      "schema": {
+        "type": "number",
+        "default": 2
+      },
+      "minOccurs": 0,
+      "maxOccurs": 1
+    },
+    "observerLat": {
+      "title": "Observer latitude (\u00b0)",
+      "schema": {
+        "type": "number",
+        "default": 40.2342
+      },
+      "minOccurs": 0,
+      "maxOccurs": 1
+    },
+    "observerLon": {
+      "title": "Observer longitude (\u00b0)",
+      "schema": {
+        "type": "number",
+        "default": 26.3236
+      },
+      "minOccurs": 0,
+      "maxOccurs": 1
+    },
+    "radius": {
+      "title": "Maximum distance (m)",
+      "schema": {
+        "type": "number",
+        "default": 10000
+      },
+      "minOccurs": 0,
+      "maxOccurs": 1
+    }
+  },
+  "outputs": {
+    "preview": {
+      "title": "Map preview (PNG)",
+      "schema": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "summary": {
+      "title": "Summary statistics (JSON)",
+      "schema": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "viewshed": {
+      "title": "Visibility raster (COG; 255 visible, 0 invisible, 1 out of range)",
+      "schema": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}

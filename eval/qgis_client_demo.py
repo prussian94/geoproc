@@ -93,7 +93,8 @@ def main() -> None:
     osm = basemap()
     project.addMapLayer(osm)
 
-    # 2. Execute viewshed (Gallipoli observer) and load the COG result.
+    # 2. Execute viewshed from the process default observer (Kocadere valley, DEM 71.2 m; mislabelled
+    #    "Chunuk Bair" until 2026-12-06) and load the COG result.
     res = run("viewshed", {"observerLon": 26.3236, "observerLat": 40.2342, "radius": 10000})
     vs = QgsRasterLayer(f"/vsicurl/{res['viewshed']['href']}", "viewshed (geoproc-cloud)", "gdal")
     assert vs.isValid(), "viewshed COG not loadable"

@@ -1,0 +1,122 @@
+[
+  {
+    "method": "GET",
+    "path": "/processes",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/processes/viewshed",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "POST",
+    "path": "/processes/viewshed/execution",
+    "status": 201,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/b32b11bf-54fb-449a-83a9-4cf2a595c6b9/results",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "POST",
+    "path": "/processes/vessel-density/execution",
+    "status": 201,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76",
+    "status": 200,
+    "error": 0
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/da21bae9-612e-49dd-8cec-b59464069c76/results",
+    "status": 200,
+    "error": 0
+  }
+]

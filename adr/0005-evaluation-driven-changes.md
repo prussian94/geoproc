@@ -128,3 +128,10 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
     taken): no `Link` header; the execution record is kept internally (`internal: true`) for audit
     and measurement and is never listed or served by `/jobs`. Clients that expect a JSON object (web
     UI, eval harness) send `response=document`.
+14. **Viewshed default observer mislabelled (found 2026-12-06, by the QGIS Figure 4.2 render).** The
+    observer 26.3236 E, 40.2342 N, used in E1/E2, gate 4 and the first GRASS case, was called "Chunuk
+    Bair". It lies on the valley floor about 0.5 km from Kocadere village (DEM 71.2 m); the Chunuk Bair
+    coordinate of the en.wikipedia "Battle of Chunuk Bair" article (26.3085 E, 40.2520 N; DEM 265.9 m)
+    is about 2.4 km to the north-west. All measurements stay valid (only the name was wrong); the point is
+    now called "Kocadere valley". Chunuk Bair was added as a fourth GRASS observer: 98.09 % agreement,
+    κ 0.866, 21.99 vs 26.54 km²; the rerun reproduced the three earlier cases exactly.

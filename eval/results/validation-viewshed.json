@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-05T15:53:36.087Z",
+  "at": "2026-12-06T09:47:15.769Z",
   "reference": "GRASS r.viewshed (osgeo/grass-gis:releasebranch_8_4-ubuntu)",
   "refraction": 0.14286,
   "cases": [
     {
-      "case": "viewshed-chunuk-bair",
+      "case": "viewshed-kocadere-valley",
       "jobId": "44df93a6-ecb6-4838-bd79-81d512cec1a0",
       "observer": {
         "observerLon": 26.3236,
@@ -72,6 +72,30 @@
         "01": 5357,
         "10": 971,
         "11": 47200
+      },
+      "cloudEqualsLocal": true
+    },
+    {
+      "case": "viewshed-chunuk-bair",
+      "jobId": "8ea6b098-1270-4801-acb0-9d34e227717e",
+      "observer": {
+        "observerLon": 26.3085,
+        "observerLat": 40.252,
+        "observerHeight": 2.0,
+        "radius": 10000.0,
+        "dem": "/data/Copernicus_DSM_COG_10_N40_00_E026_00_DEM.tif"
+      },
+      "crs": "EPSG:32635",
+      "cellsCompared": 349113,
+      "agreement": 0.9809,
+      "kappa": 0.866,
+      "visibleKm2Platform": 21.986,
+      "visibleKm2Grass": 26.536,
+      "confusion(platform,grass)": {
+        "00": 318821,
+        "01": 5863,
+        "10": 808,
+        "11": 23621
       },
       "cloudEqualsLocal": true
     }

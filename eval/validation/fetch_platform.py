@@ -15,7 +15,12 @@ from common import Api, Stack, wait_all  # noqa: E402
 
 WORK = Path(__file__).resolve().parent / "work"
 CASES = {
-    "viewshed-chunuk-bair": ("viewshed", {"observerLon": 26.3236, "observerLat": 40.2342}),
+    # The process default observer: valley floor near Kocadere (DEM 71.2 m). It was mislabelled "Chunuk Bair"
+    # until 2026-12-06; the summit is the separate case below.
+    "viewshed-kocadere-valley": ("viewshed", {"observerLon": 26.3236, "observerLat": 40.2342}),
+    # Chunuk Bair: coordinate of the en.wikipedia "Battle of Chunuk Bair" article (40.252000 N, 26.308500 E);
+    # DEM 265.9 m there. Added 2026-12-06.
+    "viewshed-chunuk-bair": ("viewshed", {"observerLon": 26.3085, "observerLat": 40.2520}),
     "viewshed-eceabat": ("viewshed", {"observerLon": 26.3570, "observerLat": 40.1840}),
     "viewshed-kepez": ("viewshed", {"observerLon": 26.4500, "observerLat": 40.1000}),
     "vessel-default": ("vessel-density", {}),

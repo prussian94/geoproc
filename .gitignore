@@ -17,3 +17,6 @@ test-results/
 playwright-report/
 eval/.venv/
 eval/validation/work/
+
+# QGIS demo project: layer sources are presigned S3 URLs carrying temporary STS session tokens
+eval/results/qgis/*.qgz
