@@ -1,0 +1,46 @@
+{
+  "note": "QA1 (deploy -> invocable -> successful) as printed by scripts/smoke-part3-dru.ps1 on 2026-12-06. The gate polls the job every 10 s, so each value is an upper bound with 10 s resolution (the true time lies in (value-10, value]). Process: echo-test container package (DRU POST then execution).",
+  "date": "2026-12-06",
+  "resolutionS": 10,
+  "observations": [
+    {
+      "run": "gates-20261206",
+      "deployToSuccessfulS": 42
+    },
+    {
+      "run": "round2-20261206",
+      "deployToSuccessfulS": 32
+    },
+    {
+      "run": "round3-20261206",
+      "deployToSuccessfulS": 42
+    },
+    {
+      "run": "round4-20261206",
+      "deployToSuccessfulS": 32
+    },
+    {
+      "run": "round5-20261206",
+      "deployToSuccessfulS": 32
+    },
+    {
+      "run": "seal",
+      "deployToSuccessfulS": 42
+    },
+    {
+      "run": "ui-round1",
+      "deployToSuccessfulS": 42
+    },
+    {
+      "run": "ui-v2b",
+      "deployToSuccessfulS": 42
+    },
+    {
+      "run": "viewshed-fix",
+      "deployToSuccessfulS": 32
+    }
+  ],
+  "min": 32.0,
+  "max": 42.0,
+  "n": 9
+}
