@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><testng-results ignored="0" total="54" passed="48" failed="0" skipped="6">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-06T09:35:38 UTC" name="ogcapi-processes-1.0-1.3" finished-at="2026-12-06T09:36:05 UTC" duration-ms="27752">
+  <suite started-at="2026-12-06T11:01:19 UTC" name="ogcapi-processes-1.0-1.3" finished-at="2026-12-06T11:02:02 UTC" duration-ms="42578">
     <groups>
       <group name="processlist">
         <method signature="ProcessList.testProcessList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" name="testProcessList" class="org.opengis.cite.ogcapiprocesses10.processlist.ProcessList"/>
@@ -17,17 +17,17 @@
         <method signature="LandingPage.testLandingPageValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" name="testLandingPageValidation" class="org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage"/>
       </group> <!-- A.2.1. Landing Page / -->
       <group name="ogcprocessdescription">
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionJSON" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionInputDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionInputDefinitionOfMixedType" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionInputsDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionOutputDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionOutputDefinitionOfMixedType" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
-        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" name="testOGCProcessDescriptionOutputsDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionJSON" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionInputDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionInputDefinitionOfMixedType" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionInputsDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionOutputDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionOutputDefinitionOfMixedType" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
+        <method signature="OGCProcessDescription.testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" name="testOGCProcessDescriptionOutputsDef" class="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription"/>
       </group> <!-- ogcprocessdescription -->
       <group name="jobList">
-        <method signature="JobList.testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" name="testJobList" class="org.opengis.cite.ogcapiprocesses10.joblist.JobList"/>
-        <method signature="JobList.testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" name="testJobListSuccess" class="org.opengis.cite.ogcapiprocesses10.joblist.JobList"/>
+        <method signature="JobList.testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" name="testJobList" class="org.opengis.cite.ogcapiprocesses10.joblist.JobList"/>
+        <method signature="JobList.testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" name="testJobListSuccess" class="org.opengis.cite.ogcapiprocesses10.joblist.JobList"/>
       </group> <!-- jobList -->
       <group name="pl">
         <method signature="ProcessList.testPlLimitDefinition()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" name="testPlLimitDefinition" class="org.opengis.cite.ogcapiprocesses10.processlist.ProcessList"/>
@@ -38,92 +38,88 @@
         <method signature="Conformance.testValidateConformanceOperationAndResponse(org.opengis.cite.ogcapiprocesses10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" name="testValidateConformanceOperationAndResponse" class="org.opengis.cite.ogcapiprocesses10.conformance.Conformance"/>
       </group> <!-- A.2.3. Conformance Path /conformance -->
     </groups>
-    <test started-at="2026-12-06T09:35:38 UTC" name="Core" finished-at="2026-12-06T09:36:02 UTC" duration-ms="24213">
+    <test started-at="2026-12-06T11:01:19 UTC" name="Core" finished-at="2026-12-06T11:01:58 UTC" duration-ms="38806">
       <class name="org.opengis.cite.ogcapiprocesses10.jobs.Jobs">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="setup" finished-at="2026-12-06T11:01:39 UTC" duration-ms="116" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="setup" finished-at="2026-12-06T09:35:43 UTC" duration-ms="123" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="testJobCreationAutoExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationAutoExecutionMode" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T09:35:43 UTC" duration-ms="242" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@2750bc0a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testJobCreationAutoExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationAutoExecutionMode" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T11:01:39 UTC" duration-ms="244" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationAutoExecutionMode -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationAutoExecutionMode status=SUCCESS method=Jobs.testJobCreationAutoExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationAutoExecutionMode status=SUCCESS method=Jobs.testJobCreationAutoExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationDefaultExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationDefaultExecutionMode" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T09:35:43 UTC" duration-ms="127" status="PASS">
+        <test-method signature="testJobCreationDefaultExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationDefaultExecutionMode" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T11:01:39 UTC" duration-ms="116" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationDefaultExecutionMode -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationDefaultExecutionMode status=SUCCESS method=Jobs.testJobCreationDefaultExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationDefaultExecutionMode status=SUCCESS method=Jobs.testJobCreationDefaultExecutionMode()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationDefaultOutputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationDefaultOutputs" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T09:35:43 UTC" duration-ms="113" status="PASS">
+        <test-method signature="testJobCreationDefaultOutputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationDefaultOutputs" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T11:01:39 UTC" duration-ms="123" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationDefaultOutputs -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationDefaultOutputs status=SUCCESS method=Jobs.testJobCreationDefaultOutputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationDefaultOutputs status=SUCCESS method=Jobs.testJobCreationDefaultOutputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationInputArray()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationInputArray" description="Implements Requirement /req/core/job-creation-input-array " finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="SKIP">
+        <test-method signature="testJobCreationInputArray()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationInputArray" description="Implements Requirement /req/core/job-creation-input-array " finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No input of type array found.
@@ -132,37 +128,41 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputArray -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationInputArray status=SKIP method=Jobs.testJobCreationInputArray()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationInputInline()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationInputInline" description="Implements Requirement /req/core/job-creation-input-inline " finished-at="2026-12-06T09:35:43 UTC" duration-ms="121" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testJobCreationInputInline -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationInputInline status=SUCCESS method=Jobs.testJobCreationInputInline()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationInputArray status=SKIP method=Jobs.testJobCreationInputArray()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationInputInlineBbox()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationInputInlineBbox" description="Implements Requirement /req/core/job-creation-input-inline-bbox " finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="SKIP">
+        <test-method signature="testJobCreationInputInline()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationInputInline" description="Implements Requirement /req/core/job-creation-input-inline " finished-at="2026-12-06T11:01:39 UTC" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testJobCreationInputInline -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationInputInline status=SUCCESS method=Jobs.testJobCreationInputInline()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobCreationInputInlineBbox()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationInputInlineBbox" description="Implements Requirement /req/core/job-creation-input-inline-bbox " finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No input of type bounding box found.
@@ -171,87 +171,98 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputInlineBbox -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationInputInlineBinary()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationInputInlineBinary" description="Implements Requirement /req/core/job-creation-input-binary " finished-at="2026-12-06T09:35:43 UTC" duration-ms="121" status="PASS">
+        <test-method signature="testJobCreationInputInlineBinary()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="testJobCreationInputInlineBinary" description="Implements Requirement /req/core/job-creation-input-binary " finished-at="2026-12-06T11:01:40 UTC" duration-ms="123" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputInlineBinary -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationInputInlineBbox status=SKIP method=Jobs.testJobCreationInputInlineBbox()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationInputInlineBbox status=SKIP method=Jobs.testJobCreationInputInlineBbox()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="clearMessages" finished-at="2026-12-06T09:35:43 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationInputInlineBinary status=SUCCESS method=Jobs.testJobCreationInputInlineBinary()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationInputInlineMixed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:43 UTC" name="testJobCreationInputInlineMixed" description="Implements Requirement /req/core/job-creation-input-inline-mixed " finished-at="2026-12-06T09:35:44 UTC" duration-ms="112" status="PASS">
+        <test-method signature="testJobCreationInputInlineMixed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationInputInlineMixed" description="Implements Requirement /req/core/job-creation-input-inline-mixed " finished-at="2026-12-06T11:01:40 UTC" duration-ms="120" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputInlineMixed -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationInputInlineMixed status=SUCCESS method=Jobs.testJobCreationInputInlineMixed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationInputInlineBinary status=SUCCESS method=Jobs.testJobCreationInputInlineBinary()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationInputInlineObject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationInputInlineObject" description="Implements Requirement /req/core/job-creation-input-inline-object " finished-at="2026-12-06T09:35:44 UTC" duration-ms="119" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationInputInlineMixed status=SUCCESS method=Jobs.testJobCreationInputInlineMixed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobCreationInputInlineObject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationInputInlineObject" description="Implements Requirement /req/core/job-creation-input-inline-object " finished-at="2026-12-06T11:01:40 UTC" duration-ms="129" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputInlineObject -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method signature="testJobCreationInputRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationInputRef" description="Implements Requirement /req/core/job-creation-input-ref " finished-at="2026-12-06T11:01:40 UTC" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testJobCreationInputRef -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationInputInlineObject status=SUCCESS method=Jobs.testJobCreationInputInlineObject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationInputInlineObject status=SUCCESS method=Jobs.testJobCreationInputInlineObject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationInputRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationInputRef" description="Implements Requirement /req/core/job-creation-input-ref " finished-at="2026-12-06T09:35:44 UTC" duration-ms="115" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testJobCreationInputRef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationInputValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationInputValidation" description="Implements Requirement /req/core/job-creation-input-validation " finished-at="2026-12-06T09:35:44 UTC" duration-ms="119" status="SKIP">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationInputRef status=SUCCESS method=Jobs.testJobCreationInputRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobCreationInputValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationInputValidation" description="Implements Requirement /req/core/job-creation-input-validation " finished-at="2026-12-06T11:01:40 UTC" duration-ms="117" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No input with specified format found, skipping test.
@@ -260,360 +271,345 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputValidation -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationInputRef status=SUCCESS method=Jobs.testJobCreationInputRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationInputValidation status=SKIP method=Jobs.testJobCreationInputValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationInputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationInputs" description="Implements Requirement /req/core/job-creation-inputs " finished-at="2026-12-06T09:35:44 UTC" duration-ms="121" status="PASS">
+        <test-method signature="testJobCreationInputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationInputs" description="Implements Requirement /req/core/job-creation-inputs " finished-at="2026-12-06T11:01:40 UTC" duration-ms="132" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationInputs -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationInputs status=SUCCESS method=Jobs.testJobCreationInputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationInputValidation status=SKIP method=Jobs.testJobCreationInputValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationOp" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T09:35:44 UTC" duration-ms="320" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:40 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationInputs status=SUCCESS method=Jobs.testJobCreationInputs()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobCreationOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="testJobCreationOp" description="Implements Requirement /req/core/job-creation-op " finished-at="2026-12-06T11:01:41 UTC" duration-ms="326" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationOp -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationOp status=SUCCESS method=Jobs.testJobCreationOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:40 UTC" name="clearMessages" finished-at="2026-12-06T11:01:40 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationRequest()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="testJobCreationRequest" description="Implements Requirement /req/core/job-creation-request " finished-at="2026-12-06T09:35:45 UTC" duration-ms="314" status="PASS">
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testJobCreationRequest()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="testJobCreationRequest" description="Implements Requirement /req/core/job-creation-request " finished-at="2026-12-06T11:01:41 UTC" duration-ms="317" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationRequest -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:44 UTC" name="clearMessages" finished-at="2026-12-06T09:35:44 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="clearMessages" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationRequest status=SUCCESS method=Jobs.testJobCreationRequest()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationOp status=SUCCESS method=Jobs.testJobCreationOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="clearMessages" finished-at="2026-12-06T09:35:45 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="clearMessages" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationSuccessAsync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="testJobCreationSuccessAsync" description="Implements Requirement /req/core/job-creation-success-async " finished-at="2026-12-06T09:35:45 UTC" duration-ms="320" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationRequest status=SUCCESS method=Jobs.testJobCreationRequest()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobCreationSuccessAsync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="testJobCreationSuccessAsync" description="Implements Requirement /req/core/job-creation-success-async " finished-at="2026-12-06T11:01:41 UTC" duration-ms="346" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSuccessAsync -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="clearMessages" finished-at="2026-12-06T11:01:41 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationSuccessAsync status=SUCCESS method=Jobs.testJobCreationSuccessAsync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationSuccessAsync status=SUCCESS method=Jobs.testJobCreationSuccessAsync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="clearMessages" finished-at="2026-12-06T09:35:45 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationSyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="testJobCreationSyncDocument" description="Implements Requirement /req/core/job-creation-sync-document " finished-at="2026-12-06T09:35:45 UTC" duration-ms="120" status="PASS">
+        <test-method signature="testJobCreationSyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="testJobCreationSyncDocument" description="Implements Requirement /req/core/job-creation-sync-document " finished-at="2026-12-06T11:01:41 UTC" duration-ms="120" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSyncDocument -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:41 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationSyncDocument status=SUCCESS method=Jobs.testJobCreationSyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationSyncDocument status=SUCCESS method=Jobs.testJobCreationSyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="clearMessages" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobCreationSyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="testJobCreationSyncRawMixedMulti" description="Implements Requirement /req/core/job-creation-sync-raw-mixed-multi " finished-at="2026-12-06T09:35:45 UTC" duration-ms="119" status="PASS">
+        <test-method signature="testJobCreationSyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="testJobCreationSyncRawMixedMulti" description="Implements Requirement /req/core/job-creation-sync-raw-mixed-multi " finished-at="2026-12-06T11:01:41 UTC" duration-ms="116" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSyncRawMixedMulti -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="clearMessages" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:41 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationSyncRawMixedMulti status=SUCCESS method=Jobs.testJobCreationSyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationSyncRawMixedMulti status=SUCCESS method=Jobs.testJobCreationSyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationSyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="testJobCreationSyncRawRef" description="Implements Requirement /req/core/job-creation-sync-raw-ref " finished-at="2026-12-06T09:35:45 UTC" duration-ms="117" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="clearMessages" finished-at="2026-12-06T11:01:41 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testJobCreationSyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:41 UTC" name="testJobCreationSyncRawRef" description="Implements Requirement /req/core/job-creation-sync-raw-ref " finished-at="2026-12-06T11:01:42 UTC" duration-ms="120" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSyncRawRef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="clearMessages" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:45 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationSyncRawRef status=SUCCESS method=Jobs.testJobCreationSyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationSyncRawRef status=SUCCESS method=Jobs.testJobCreationSyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationSyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="testJobCreationSyncRawValueMulti" description="Implements Requirement /req/core/job-creation-sync-raw-value-multi " finished-at="2026-12-06T09:35:46 UTC" duration-ms="120" status="PASS">
+        <test-method signature="testJobCreationSyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobCreationSyncRawValueMulti" description="Implements Requirement /req/core/job-creation-sync-raw-value-multi " finished-at="2026-12-06T11:01:42 UTC" duration-ms="112" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSyncRawValueMulti -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:45 UTC" name="clearMessages" finished-at="2026-12-06T09:35:45 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobCreationSyncRawValueMulti status=SUCCESS method=Jobs.testJobCreationSyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobCreationSyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="testJobCreationSyncRawValueOne" description="Implements Requirement /req/core/job-creation-sync-raw-value-one " finished-at="2026-12-06T09:35:46 UTC" duration-ms="110" status="PASS">
+        <test-method signature="testJobCreationSyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobCreationSyncRawValueOne" description="Implements Requirement /req/core/job-creation-sync-raw-value-one " finished-at="2026-12-06T11:01:42 UTC" duration-ms="121" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobCreationSyncRawValueOne -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="clearMessages" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:46 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobCreationSyncRawValueOne status=SUCCESS method=Jobs.testJobCreationSyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobCreationSyncRawValueMulti status=SUCCESS method=Jobs.testJobCreationSyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobExceptionNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="testJobExceptionNoSuchJob" description="Implements Requirement /req/core/job-exception-no-such-job " finished-at="2026-12-06T09:35:46 UTC" duration-ms="94" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobCreationSyncRawValueOne status=SUCCESS method=Jobs.testJobCreationSyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testJobExceptionNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobExceptionNoSuchJob" description="Implements Requirement /req/core/job-exception-no-such-job " finished-at="2026-12-06T11:01:42 UTC" duration-ms="94" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobExceptionNoSuchJob -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="clearMessages" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:46 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobExceptionNoSuchJob status=SUCCESS method=Jobs.testJobExceptionNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobExceptionNoSuchJob status=SUCCESS method=Jobs.testJobExceptionNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="testJobOp" description="Implements Requirement /req/core/job " finished-at="2026-12-06T09:35:46 UTC" duration-ms="129" status="PASS">
+        <test-method signature="testJobOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobOp" description="Implements Requirement /req/core/job " finished-at="2026-12-06T11:01:42 UTC" duration-ms="116" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobOp -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="clearMessages" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobResults()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="testJobResults" description="Implements Requirement /req/core/job-results " finished-at="2026-12-06T09:35:46 UTC" duration-ms="504" status="PASS">
+        <test-method signature="testJobResults()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobResults" description="Implements Requirement /req/core/job-results " finished-at="2026-12-06T11:01:42 UTC" duration-ms="491" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResults -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobOp status=SUCCESS method=Jobs.testJobOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobOp status=SUCCESS method=Jobs.testJobOp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="clearMessages" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobResultsAsyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="testJobResultsAsyncDocument" description="Implements Requirement /req/core/job-results-async-document " finished-at="2026-12-06T09:35:47 UTC" duration-ms="232" status="PASS">
+        <test-method signature="testJobResultsAsyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="testJobResultsAsyncDocument" description="Implements Requirement /req/core/job-results-async-document " finished-at="2026-12-06T11:01:43 UTC" duration-ms="221" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsAsyncDocument -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResults status=SUCCESS method=Jobs.testJobResults()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResults status=SUCCESS method=Jobs.testJobResults()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:46 UTC" name="clearMessages" finished-at="2026-12-06T09:35:46 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:42 UTC" name="clearMessages" finished-at="2026-12-06T11:01:42 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobResultsAsyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="testJobResultsAsyncRawMixedMulti" description="Implements Requirement /req/core/job-results-async-raw-mixed-multi " finished-at="2026-12-06T09:35:47 UTC" duration-ms="312" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobResultsAsyncDocument status=SUCCESS method=Jobs.testJobResultsAsyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobResultsAsyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="testJobResultsAsyncRawMixedMulti" description="Implements Requirement /req/core/job-results-async-raw-mixed-multi " finished-at="2026-12-06T11:01:43 UTC" duration-ms="310" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsAsyncRawMixedMulti -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:47 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobResultsAsyncDocument status=SUCCESS method=Jobs.testJobResultsAsyncDocument()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="clearMessages" finished-at="2026-12-06T09:35:47 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="clearMessages" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:47 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsAsyncRawMixedMulti status=SUCCESS method=Jobs.testJobResultsAsyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsAsyncRawMixedMulti status=SUCCESS method=Jobs.testJobResultsAsyncRawMixedMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobResultsAsyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="testJobResultsAsyncRawRef" description="Implements Requirement /req/core/job-results-async-raw-ref " finished-at="2026-12-06T09:35:47 UTC" duration-ms="335" status="PASS">
+        <test-method signature="testJobResultsAsyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="testJobResultsAsyncRawRef" description="Implements Requirement /req/core/job-results-async-raw-ref " finished-at="2026-12-06T11:01:43 UTC" duration-ms="314" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsAsyncRawRef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="clearMessages" finished-at="2026-12-06T09:35:47 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="clearMessages" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:47 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsAsyncRawRef status=SUCCESS method=Jobs.testJobResultsAsyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsAsyncRawRef status=SUCCESS method=Jobs.testJobResultsAsyncRawRef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobResultsAsyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="testJobResultsAsyncRawValueMulti" description="Implements Requirement /req/core/job-results-async-raw-value-multi " finished-at="2026-12-06T09:35:48 UTC" duration-ms="299" status="PASS">
+        <test-method signature="testJobResultsAsyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="testJobResultsAsyncRawValueMulti" description="Implements Requirement /req/core/job-results-async-raw-value-multi " finished-at="2026-12-06T11:01:44 UTC" duration-ms="309" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsAsyncRawValueMulti -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:47 UTC" name="clearMessages" finished-at="2026-12-06T09:35:47 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:43 UTC" name="clearMessages" finished-at="2026-12-06T11:01:43 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:48 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:48 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobResultsAsyncRawValueMulti status=SUCCESS method=Jobs.testJobResultsAsyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobResultsAsyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:48 UTC" name="testJobResultsAsyncRawValueOne" description="Implements Requirement /req/core/job-results-async-raw-value-one " finished-at="2026-12-06T09:36:01 UTC" duration-ms="13593" status="PASS">
+        <test-method signature="testJobResultsAsyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:44 UTC" name="testJobResultsAsyncRawValueOne" description="Implements Requirement /req/core/job-results-async-raw-value-one " finished-at="2026-12-06T11:01:57 UTC" duration-ms="13553" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsAsyncRawValueOne -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:35:48 UTC" name="clearMessages" finished-at="2026-12-06T09:35:48 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:44 UTC" name="clearMessages" finished-at="2026-12-06T11:01:44 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:01 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:44 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:44 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsAsyncRawValueOne status=SUCCESS method=Jobs.testJobResultsAsyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsAsyncRawValueMulti status=SUCCESS method=Jobs.testJobResultsAsyncRawValueMulti()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="clearMessages" finished-at="2026-12-06T09:36:01 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:57 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobResultsAsyncRawValueOne status=SUCCESS method=Jobs.testJobResultsAsyncRawValueOne()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobResultsExceptionResultsNotReady()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="testJobResultsExceptionResultsNotReady" description="Implements Requirement /req/core/job-results-exception-results-not-ready " finished-at="2026-12-06T09:36:01 UTC" duration-ms="90" status="SKIP">
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobResultsExceptionResultsNotReady()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="testJobResultsExceptionResultsNotReady" description="Implements Requirement /req/core/job-results-exception-results-not-ready " finished-at="2026-12-06T11:01:57 UTC" duration-ms="94" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No input with id pause found.
@@ -622,87 +618,91 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsExceptionResultsNotReady -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="clearMessages" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsExceptionResultsNotReady status=SKIP method=Jobs.testJobResultsExceptionResultsNotReady()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsExceptionResultsNotReady status=SKIP method=Jobs.testJobResultsExceptionResultsNotReady()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobResultsFailed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="testJobResultsFailed" description="Implements Requirement /req/core/job-results-failed " finished-at="2026-12-06T09:36:01 UTC" duration-ms="92" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="clearMessages" finished-at="2026-12-06T11:01:57 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testJobResultsFailed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="testJobResultsFailed" description="Implements Requirement /req/core/job-results-failed " finished-at="2026-12-06T11:01:57 UTC" duration-ms="92" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsFailed -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="clearMessages" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsFailed status=SUCCESS method=Jobs.testJobResultsFailed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsFailed status=SUCCESS method=Jobs.testJobResultsFailed()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobResultsNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="testJobResultsNoSuchJob" description="Implements Requirement /req/core/job-results-exception-no-such-job " finished-at="2026-12-06T09:36:01 UTC" duration-ms="90" status="PASS">
+        <test-method signature="testJobResultsNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="testJobResultsNoSuchJob" description="Implements Requirement /req/core/job-results-exception-no-such-job " finished-at="2026-12-06T11:01:57 UTC" duration-ms="95" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsNoSuchJob -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="clearMessages" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="clearMessages" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testJobResultsSync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="testJobResultsSync" description="Implements Requirement /req/core/job-results-sync " finished-at="2026-12-06T09:36:02 UTC" duration-ms="223" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [TestResult name=testJobResultsNoSuchJob status=SUCCESS method=Jobs.testJobResultsNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addAttributesOnTestFailure -->
+        <test-method signature="testJobResultsSync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="testJobResultsSync" description="Implements Requirement /req/core/job-results-sync " finished-at="2026-12-06T11:01:58 UTC" duration-ms="197" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobResultsSync -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:57 UTC" name="clearMessages" finished-at="2026-12-06T11:01:57 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:58 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:58 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobResultsNoSuchJob status=SUCCESS method=Jobs.testJobResultsNoSuchJob()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobResultsSync status=SUCCESS method=Jobs.testJobResultsSync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:01 UTC" name="clearMessages" finished-at="2026-12-06T09:36:01 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:02 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                [TestResult name=testJobResultsSync status=SUCCESS method=Jobs.testJobResultsSync()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:02 UTC" name="clearMessages" finished-at="2026-12-06T09:36:02 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:02 UTC" name="testJobSuccess" description="Implements Requirement /req/core/job-success " finished-at="2026-12-06T09:36:02 UTC" duration-ms="313" status="PASS">
+        <test-method signature="testJobSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:58 UTC" name="testJobSuccess" description="Implements Requirement /req/core/job-success " finished-at="2026-12-06T11:01:58 UTC" duration-ms="301" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobSuccess -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be]" started-at="2026-12-06T09:36:02 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:58 UTC" name="clearMessages" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805]" started-at="2026-12-06T11:01:58 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobSuccess status=SUCCESS method=Jobs.testJobSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@82cc0be] output={null}]
+                [TestResult name=testJobSuccess status=SUCCESS method=Jobs.testJobSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.jobs.Jobs@3f0eb805] output={null}]
               </value>
             </param>
           </params>
@@ -711,26 +711,26 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.jobs.Jobs -->
       <class name="org.opengis.cite.ogcapiprocesses10.general.GeneralHttp">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T09:35:38 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:38 UTC" duration-ms="419" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T11:01:19 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:19 UTC" duration-ms="241" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T09:35:38 UTC" name="clearMessages" finished-at="2026-12-06T09:35:38 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T11:01:19 UTC" name="clearMessages" finished-at="2026-12-06T11:01:19 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testHttp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T09:35:38 UTC" name="testHttp" description="Implements A.2.1.1. HTTP, Abstract Test 1 (Requirement /req/core/http)" finished-at="2026-12-06T09:35:39 UTC" duration-ms="1185" status="PASS">
+        <test-method signature="testHttp()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T11:01:19 UTC" name="testHttp" description="Implements A.2.1.1. HTTP, Abstract Test 1 (Requirement /req/core/http)" finished-at="2026-12-06T11:01:36 UTC" duration-ms="16467" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testHttp -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T09:35:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:39 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.general.GeneralHttp@5c24294e]" started-at="2026-12-06T11:01:36 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:36 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -743,26 +743,26 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.general.GeneralHttp -->
       <class name="org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:39 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:39 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:36 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:39 UTC" name="clearMessages" finished-at="2026-12-06T09:35:39 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testLandingPageRetrieval()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:39 UTC" name="testLandingPageRetrieval" description="Implements Abstract Test 1: /conf/core/landingpage-op" groups="A.2.1. Landing Page /" finished-at="2026-12-06T09:35:40 UTC" duration-ms="155" status="PASS">
+        <test-method signature="testLandingPageRetrieval()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="testLandingPageRetrieval" description="Implements Abstract Test 1: /conf/core/landingpage-op" groups="A.2.1. Landing Page /" finished-at="2026-12-06T11:01:36 UTC" duration-ms="135" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testLandingPageRetrieval -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:40 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:40 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="clearMessages" finished-at="2026-12-06T11:01:36 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:36 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -773,15 +773,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testLandingPageValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:40 UTC" name="testLandingPageValidation" description="Implements Abstract Test 2: /conf/core/landingpage-success" groups="A.2.1. Landing Page /" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1100" status="PASS">
+        <test-method signature="testLandingPageValidation()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="testLandingPageValidation" description="Implements Abstract Test 2: /conf/core/landingpage-success" groups="A.2.1. Landing Page /" finished-at="2026-12-06T11:01:37 UTC" duration-ms="867" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testLandingPageValidation -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:40 UTC" name="clearMessages" finished-at="2026-12-06T09:35:40 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:36 UTC" name="clearMessages" finished-at="2026-12-06T11:01:36 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T09:35:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage@2c4a818a]" started-at="2026-12-06T11:01:37 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -794,22 +794,22 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.landingpage.LandingPage -->
       <class name="org.opengis.cite.ogcapiprocesses10.conformance.Conformance">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T09:35:42 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:42 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T11:01:39 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T09:35:42 UTC" name="clearMessages" finished-at="2026-12-06T09:35:42 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T11:01:39 UTC" name="clearMessages" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method signature="testValidateConformanceOperationAndResponse(org.opengis.cite.ogcapiprocesses10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T09:35:42 UTC" name="testValidateConformanceOperationAndResponse" description="Implements /conf/core/conformance-success (partial)" groups="A.2.3. Conformance Path /conformance" data-provider="conformance" finished-at="2026-12-06T09:35:43 UTC" duration-ms="185" status="PASS">
+        <test-method signature="testValidateConformanceOperationAndResponse(org.opengis.cite.ogcapiprocesses10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T11:01:39 UTC" name="testValidateConformanceOperationAndResponse" description="Implements /conf/core/conformance-success (partial)" groups="A.2.3. Conformance Path /conformance" data-provider="conformance" finished-at="2026-12-06T11:01:39 UTC" duration-ms="176" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -820,7 +820,7 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testValidateConformanceOperationAndResponse -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T09:35:43 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -831,11 +831,11 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="storeRequirementClassesInTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T09:35:43 UTC" name="storeRequirementClassesInTestContext" finished-at="2026-12-06T09:35:43 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="storeRequirementClassesInTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.conformance.Conformance@382f34d9]" started-at="2026-12-06T11:01:39 UTC" name="storeRequirementClassesInTestContext" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
@@ -844,37 +844,37 @@
         </test-method> <!-- storeRequirementClassesInTestContext -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.conformance.Conformance -->
       <class name="org.opengis.cite.ogcapiprocesses10.process.Process">
-        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="setup" finished-at="2026-12-06T09:35:42 UTC" duration-ms="47" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:38 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method signature="testProcess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="testProcess" description="Implements Requirement /req/core/process " groups="process" finished-at="2026-12-06T09:35:42 UTC" duration-ms="107" status="PASS">
+        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="setup" finished-at="2026-12-06T11:01:38 UTC" duration-ms="36" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@2750bc0a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="testProcess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="testProcess" description="Implements Requirement /req/core/process " groups="process" finished-at="2026-12-06T11:01:38 UTC" duration-ms="100" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testProcess -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="clearMessages" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="clearMessages" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -885,15 +885,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testProcessExceptionNoSuchProcess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="testProcessExceptionNoSuchProcess" description="Implements Requirement /req/core/process-exception-no-such-process " groups="process" finished-at="2026-12-06T09:35:42 UTC" duration-ms="96" status="PASS">
+        <test-method signature="testProcessExceptionNoSuchProcess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="testProcessExceptionNoSuchProcess" description="Implements Requirement /req/core/process-exception-no-such-process " groups="process" finished-at="2026-12-06T11:01:38 UTC" duration-ms="98" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testProcessExceptionNoSuchProcess -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="clearMessages" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="clearMessages" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -904,15 +904,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testProcessSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="testProcessSuccess" description="Implements Requirement /req/core/process-success " groups="process" finished-at="2026-12-06T09:35:42 UTC" duration-ms="99" status="PASS">
+        <test-method signature="testProcessSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="testProcessSuccess" description="Implements Requirement /req/core/process-success " groups="process" finished-at="2026-12-06T11:01:39 UTC" duration-ms="93" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testProcessSuccess -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="clearMessages" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:38 UTC" name="clearMessages" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T09:35:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.process.Process@43848011]" started-at="2026-12-06T11:01:39 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:39 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -925,30 +925,30 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.process.Process -->
       <class name="org.opengis.cite.ogcapiprocesses10.processlist.ProcessList">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="initCommonFixture" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="setup()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="setup" finished-at="2026-12-06T11:01:37 UTC" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@4928574a
+                org.testng.TestRunner@2750bc0a
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="setup()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="setup" finished-at="2026-12-06T09:35:41 UTC" duration-ms="301" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="clearMessages" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testPlLimitDefinition()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="testPlLimitDefinition" description="Implements Requirement /req/core/pl-limit-definition " groups="pl" finished-at="2026-12-06T09:35:41 UTC" duration-ms="5" status="PASS">
+        <test-method signature="testPlLimitDefinition()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="testPlLimitDefinition" description="Implements Requirement /req/core/pl-limit-definition " groups="pl" finished-at="2026-12-06T11:01:37 UTC" duration-ms="3" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testPlLimitDefinition -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="clearMessages" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -959,15 +959,19 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="clearMessages" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testPlLimitResponse()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="testPlLimitResponse" description="Implements Requirement /req/core/pl-limit-response " groups="pl" finished-at="2026-12-06T09:35:41 UTC" duration-ms="206" status="PASS">
+        <test-method signature="testPlLimitResponse()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="testPlLimitResponse" description="Implements Requirement /req/core/pl-limit-response " groups="pl" finished-at="2026-12-06T11:01:37 UTC" duration-ms="168" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testPlLimitResponse -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="clearMessages" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="clearMessages" finished-at="2026-12-06T11:01:37 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -978,15 +982,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="clearMessages" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testPlLinks()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="testPlLinks" description="Implements Requirement /req/core/pl-links " groups="pl" finished-at="2026-12-06T09:35:41 UTC" duration-ms="115" status="PASS">
+        <test-method signature="testPlLinks()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="testPlLinks" description="Implements Requirement /req/core/pl-links " groups="pl" finished-at="2026-12-06T11:01:37 UTC" duration-ms="108" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testPlLinks -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="clearMessages" finished-at="2026-12-06T11:01:37 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -997,15 +1001,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="clearMessages" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testProcessList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="testProcessList" description="Implements Requirement /req/core/process-list " groups="processlist" finished-at="2026-12-06T09:35:41 UTC" duration-ms="104" status="PASS">
+        <test-method signature="testProcessList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="testProcessList" description="Implements Requirement /req/core/process-list " groups="processlist" finished-at="2026-12-06T11:01:37 UTC" duration-ms="105" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testProcessList -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:41 UTC" duration-ms="1" status="PASS">
+        <test-method signature="testProcessListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="testProcessListSuccess" description="Implements Requirement /req/core/process-list-success " groups="processlist" finished-at="2026-12-06T11:01:38 UTC" duration-ms="697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testProcessListSuccess -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1016,15 +1020,11 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testProcessListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="testProcessListSuccess" description="Implements Requirement /req/core/process-list-success " groups="processlist" finished-at="2026-12-06T09:35:42 UTC" duration-ms="711" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testProcessListSuccess -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:41 UTC" name="clearMessages" finished-at="2026-12-06T09:35:41 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:37 UTC" name="clearMessages" finished-at="2026-12-06T11:01:37 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T09:35:42 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:35:42 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.processlist.ProcessList@2004e3c8]" started-at="2026-12-06T11:01:38 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:38 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1037,69 +1037,69 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.processlist.ProcessList -->
     </test> <!-- Core -->
-    <test started-at="2026-12-06T09:36:02 UTC" name="OGC Process Description" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1397">
+    <test started-at="2026-12-06T11:01:58 UTC" name="OGC Process Description" finished-at="2026-12-06T11:01:59 UTC" duration-ms="1399">
       <class name="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription">
-        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="setup" finished-at="2026-12-06T09:36:02 UTC" duration-ms="26" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:58 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@6b70edef
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="initCommonFixture" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                org.testng.TestRunner@6b70edef
+                org.testng.TestRunner@72ad8d2e
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method signature="testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="testOGCProcessDescriptionJSON" description="Implements Requirement /req/ogc-process-description/json-encoding" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:02 UTC" duration-ms="226" status="PASS">
+        <test-method is-config="true" signature="setup(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="setup" finished-at="2026-12-06T11:01:58 UTC" duration-ms="13" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@72ad8d2e
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="clearMessages" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="testOGCProcessDescriptionJSON" description="Implements Requirement /req/ogc-process-description/json-encoding" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:58 UTC" duration-ms="192" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionJSON -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="clearMessages" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionJSON status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionJSON status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionJSON()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="testOGCProcessDescriptionInputDef" description="Implements Requirement /req/ogc-process-description/input-def" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:02 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="187" status="PASS">
+        <test-method signature="testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="testOGCProcessDescriptionInputDef" description="Implements Requirement /req/ogc-process-description/input-def" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:58 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="196" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionInputDef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="clearMessages" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="clearMessages" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:58 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionInputDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionInputDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionInputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="testOGCProcessDescriptionInputDefinitionOfMixedType" description="Implements Requirement /req/ogc-process-description/input-mixed-type" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:03 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="187" status="SKIP">
+        <test-method signature="testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="testOGCProcessDescriptionInputDefinitionOfMixedType" description="Implements Requirement /req/ogc-process-description/input-mixed-type" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:59 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="191" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No input definition of 'echo' process identifies a mixed type input
@@ -1108,64 +1108,60 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionInputDefinitionOfMixedType -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:02 UTC" name="clearMessages" finished-at="2026-12-06T09:36:02 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:58 UTC" name="clearMessages" finished-at="2026-12-06T11:01:58 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionInputDefinitionOfMixedType status=SKIP method=OGCProcessDescription.testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionInputDefinitionOfMixedType status=SKIP method=OGCProcessDescription.testOGCProcessDescriptionInputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="testOGCProcessDescriptionInputsDef" description="Implements Requirement /req/ogc-process-description/inputs-def" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:03 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="194" status="PASS">
+        <test-method signature="testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="testOGCProcessDescriptionInputsDef" description="Implements Requirement /req/ogc-process-description/inputs-def" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:59 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="203" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionInputsDef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="clearMessages" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="clearMessages" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionInputsDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionInputsDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionInputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="testOGCProcessDescriptionOutputDef" description="Implements Requirement /req/ogc-process-description/output-def " groups="ogcprocessdescription" finished-at="2026-12-06T09:36:03 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="188" status="PASS">
+        <test-method signature="testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="testOGCProcessDescriptionOutputDef" description="Implements Requirement /req/ogc-process-description/output-def " groups="ogcprocessdescription" finished-at="2026-12-06T11:01:59 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="198" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionOutputDef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="clearMessages" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="clearMessages" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="clearMessages" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:59 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionOutputDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionOutputDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionOutputDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="testOGCProcessDescriptionOutputDefinitionOfMixedType" description="Implements Requirement /req/ogc-process-description/output-mixed-type" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:03 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="185" status="SKIP">
+        <test-method signature="testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="testOGCProcessDescriptionOutputDefinitionOfMixedType" description="Implements Requirement /req/ogc-process-description/output-mixed-type" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:59 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="199" status="SKIP">
           <exception class="org.testng.SkipException">
             <message>
               No output definition of 'echo' process identifies a mixed type output
@@ -1174,30 +1170,34 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testOGCProcessDescriptionOutputDefinitionOfMixedType -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="clearMessages" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionOutputDefinitionOfMixedType status=SKIP method=OGCProcessDescription.testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionOutputDefinitionOfMixedType status=SKIP method=OGCProcessDescription.testOGCProcessDescriptionOutputDefinitionOfMixedType()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="testOGCProcessDescriptionOutputsDef" description="Implements Requirement /req/ogc-process-description/outputs-def" groups="ogcprocessdescription" finished-at="2026-12-06T09:36:03 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="192" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testOGCProcessDescriptionOutputsDef -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="clearMessages" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="clearMessages" finished-at="2026-12-06T11:01:59 UTC" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855]" started-at="2026-12-06T09:36:03 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:03 UTC" duration-ms="0" status="PASS">
+        <test-method signature="testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="testOGCProcessDescriptionOutputsDef" description="Implements Requirement /req/ogc-process-description/outputs-def" groups="ogcprocessdescription" finished-at="2026-12-06T11:01:59 UTC" depends-on-methods="org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription.testOGCProcessDescriptionJSON" duration-ms="198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testOGCProcessDescriptionOutputsDef -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c]" started-at="2026-12-06T11:01:59 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testOGCProcessDescriptionOutputsDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@4a1d2855] output={null}]
+                [TestResult name=testOGCProcessDescriptionOutputsDef status=SUCCESS method=OGCProcessDescription.testOGCProcessDescriptionOutputsDef()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription@2748af5c] output={null}]
               </value>
             </param>
           </params>
@@ -1206,55 +1206,55 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.ogcprocessdescription.OGCProcessDescription -->
     </test> <!-- OGC Process Description -->
-    <test started-at="2026-12-06T09:36:03 UTC" name="Job List" finished-at="2026-12-06T09:36:05 UTC" duration-ms="2139">
+    <test started-at="2026-12-06T11:01:59 UTC" name="Job List" finished-at="2026-12-06T11:02:02 UTC" duration-ms="2371">
       <class name="org.opengis.cite.ogcapiprocesses10.joblist.JobList">
-        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:03 UTC" name="initCommonFixture" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:01:59 UTC" name="initCommonFixture" finished-at="2026-12-06T11:01:59 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                org.testng.TestRunner@3d18a3ba
+                org.testng.TestRunner@57b4ffbe
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- initCommonFixture -->
-        <test-method is-config="true" signature="setup()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:03 UTC" name="setup" finished-at="2026-12-06T09:36:03 UTC" duration-ms="12" status="PASS">
+        <test-method is-config="true" signature="setup()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:01:59 UTC" name="setup" finished-at="2026-12-06T11:01:59 UTC" duration-ms="9" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:03 UTC" name="clearMessages" finished-at="2026-12-06T09:36:03 UTC" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- clearMessages -->
-        <test-method signature="testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:03 UTC" name="testJobList" description="Implements Requirement /req/job-list/job-list-op " groups="jobList" finished-at="2026-12-06T09:36:04 UTC" duration-ms="1011" status="PASS">
+        <test-method signature="testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:01:59 UTC" name="testJobList" description="Implements Requirement /req/job-list/job-list-op " groups="jobList" finished-at="2026-12-06T11:02:01 UTC" duration-ms="1230" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobList -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:04 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:04 UTC" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:01:59 UTC" name="clearMessages" finished-at="2026-12-06T11:01:59 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:02:01 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:02:01 UTC" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobList status=SUCCESS method=JobList.testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2] output={null}]
+                [TestResult name=testJobList status=SUCCESS method=JobList.testJobList()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91] output={null}]
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- addAttributesOnTestFailure -->
-        <test-method signature="testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:04 UTC" name="testJobListSuccess" description="Implements Requirement /req/job-list/job-list-success " groups="jobList" finished-at="2026-12-06T09:36:05 UTC" duration-ms="1111" status="PASS">
+        <test-method signature="testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:02:01 UTC" name="testJobListSuccess" description="Implements Requirement /req/job-list/job-list-success " groups="jobList" finished-at="2026-12-06T11:02:02 UTC" duration-ms="1130" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testJobListSuccess -->
-        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:04 UTC" name="clearMessages" finished-at="2026-12-06T09:36:04 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:02:01 UTC" name="clearMessages" finished-at="2026-12-06T11:02:01 UTC" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- clearMessages -->
-        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2]" started-at="2026-12-06T09:36:05 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T09:36:05 UTC" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="addAttributesOnTestFailure(org.testng.ITestResult)[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91]" started-at="2026-12-06T11:02:02 UTC" name="addAttributesOnTestFailure" finished-at="2026-12-06T11:02:02 UTC" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                [TestResult name=testJobListSuccess status=SUCCESS method=JobList.testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@135371f2] output={null}]
+                [TestResult name=testJobListSuccess status=SUCCESS method=JobList.testJobListSuccess()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.joblist.JobList@3299d91] output={null}]
               </value>
             </param>
           </params>
@@ -1263,7 +1263,7 @@
         </test-method> <!-- addAttributesOnTestFailure -->
       </class> <!-- org.opengis.cite.ogcapiprocesses10.joblist.JobList -->
       <class name="org.opengis.cite.ogcapiprocesses10.SuitePreconditions">
-        <test-method is-config="true" signature="verifyTestSubject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.SuitePreconditions@5af62b52]" started-at="2026-12-06T09:35:38 UTC" name="verifyTestSubject" finished-at="2026-12-06T09:35:38 UTC" duration-ms="7" status="PASS">
+        <test-method is-config="true" signature="verifyTestSubject()[pri:0, instance:org.opengis.cite.ogcapiprocesses10.SuitePreconditions@5af62b52]" started-at="2026-12-06T11:01:19 UTC" name="verifyTestSubject" finished-at="2026-12-06T11:01:19 UTC" duration-ms="6" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyTestSubject -->

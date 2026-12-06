@@ -135,3 +135,32 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
     is about 2.4 km to the north-west. All measurements stay valid (only the name was wrong); the point is
     now called "Kocadere valley". Chunuk Bair was added as a fourth GRASS observer: 98.09 % agreement,
     κ 0.866, 21.99 vs 26.54 km²; the rerun reproduced the three earlier cases exactly.
+15. **Viewshed accepted an observer outside its DEM (found 2026-12-06 by the user in the web UI).** With an
+    uploaded DEM and the default observer elsewhere, `gdal.Warp` filled the missing window with 0 and the
+    job reported "successful" (94 km² "visible" over a flat plane). The worker (v1.0.2+) now rejects an
+    observer outside the DEM, a radius window leaving it, or a no-data observer cell (exit 2). Failure
+    reasons reach the user: a worker may write `error.json` to its output prefix, the completion handler
+    stores it as `failureMessage`, the facade serves it as OGC `statusInfo.message` (FaaS jobs: the
+    Lambda error message). Valid inputs are unaffected: the new image reproduces the validated
+    viewshed pixel for pixel. Gate 4 has a regression check.
+16. **Product web UI driven by package UI hints (2026-12-06).** Packages may declare
+    `hints["geoproc:UiHints"]` (product name/category/icon, widgets such as map point, map rectangle,
+    slider, select, dataset with browser preview, time/date ranges, result headlines, layer legends, a
+    STAC scene-availability check). The facade serves them as `x-geoproc.ui` in the process
+    description; the UI renders any hinted process with the same generic code and lists only hinted
+    processes (the test processes declare none). Extensions outside OGC API – Processes:
+    `/uploads` (presigned PUT/list/delete under `uploads/<user>/`) and `/datasets/url` (short-lived
+    read URL + size for previews of own uploads and the sample datasets). ETS stays 48/0/6 (patched).
+17. **Scan gate passed images whose scan was still pending (found 2026-12-06).** The DRU scan gate
+    rejects CRITICAL findings but, by prototype policy, lets a pending scan through. viewshed v1.0.2
+    (`sha256:772dd271…`) was deployed that way although its completed scan showed 85 CRITICAL and
+    484 HIGH findings, all in Ubuntu packages of the 2024 base image (curl, OpenSSL, Pillow, Python,
+    glibc, …). The next replace was rejected by the gate. Fix: `apt-get upgrade` on the same pinned
+    GDAL 3.9.3 base; v1.0.3 (`sha256:7f855a70…`) scans with zero findings and reproduces the validated
+    output pixel for pixel. Operational rule: push, wait for the scan, then deploy. Thesis Ch. 4.4 should
+    state the pending-scan policy and this observation.
+18. **Image digests after the post-measurement redeploys.** Measured (E1–E5, validations): viewshed
+    `d4588750…` (v1.0.1), vessel-density `b36dc7f0…` (v1.0.1), ndvi-anomaly `1233d834…` (v1.0.3).
+    Live after 2026-12-06: viewshed `7f855a70…` (v1.0.3), vessel-density `1b7c32a4…` (v1.0.2; same
+    source, the Java build is not byte-reproducible; 42 HIGH / 0 CRITICAL), ndvi-anomaly unchanged
+    `1233d834…` (v1.0.4, descriptor-only change).
