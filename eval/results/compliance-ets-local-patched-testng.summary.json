@@ -1,0 +1,326 @@
+[
+  {
+    "class": "Jobs",
+    "test": "testJobCreationAutoExecutionMode",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultExecutionMode",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationDefaultOutputs",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputArray",
+    "status": "SKIP",
+    "message": "No input of type array found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInline",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBinary",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineBbox",
+    "status": "SKIP",
+    "message": "No input of type bounding box found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineMixed",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInlineObject",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputRef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputValidation",
+    "status": "SKIP",
+    "message": "No input with specified format found, skipping test."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputs",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationOp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationRequest",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSuccessAsync",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncDocument",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawMixedMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawRef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationSyncRawValueOne",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobExceptionNoSuchJob",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobOp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResults",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncDocument",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawMixedMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawRef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueMulti",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsAsyncRawValueOne",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsExceptionResultsNotReady",
+    "status": "SKIP",
+    "message": "No input with id pause found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsFailed",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsNoSuchJob",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobResultsSync",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "GeneralHttp",
+    "test": "testHttp",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageRetrieval",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "LandingPage",
+    "test": "testLandingPageValidation",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Conformance",
+    "test": "testValidateConformanceOperationAndResponse",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessExceptionNoSuchProcess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "Process",
+    "test": "testProcessSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitDefinition",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLimitResponse",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testPlLinks",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessList",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "ProcessList",
+    "test": "testProcessListSuccess",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionJSON",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No input definition of 'echo' process identifies a mixed type input"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionInputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputDefinitionOfMixedType",
+    "status": "SKIP",
+    "message": "No output definition of 'echo' process identifies a mixed type output"
+  },
+  {
+    "class": "OGCProcessDescription",
+    "test": "testOGCProcessDescriptionOutputsDef",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "JobList",
+    "test": "testJobList",
+    "status": "PASS",
+    "message": ""
+  },
+  {
+    "class": "JobList",
+    "test": "testJobListSuccess",
+    "status": "PASS",
+    "message": ""
+  }
+]

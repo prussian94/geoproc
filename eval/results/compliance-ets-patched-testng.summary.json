@@ -19,15 +19,15 @@
   },
   {
     "class": "Jobs",
-    "test": "testJobCreationInputInline",
-    "status": "PASS",
-    "message": ""
-  },
-  {
-    "class": "Jobs",
     "test": "testJobCreationInputArray",
     "status": "SKIP",
     "message": "No input of type array found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInline",
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -62,8 +62,8 @@
   {
     "class": "Jobs",
     "test": "testJobCreationInputValidation",
-    "status": "FAIL",
-    "message": "Server did not return result in 20 seconds."
+    "status": "SKIP",
+    "message": "No input with specified format found, skipping test."
   },
   {
     "class": "Jobs",
@@ -116,8 +116,8 @@
   {
     "class": "Jobs",
     "test": "testJobCreationSyncRawValueOne",
-    "status": "FAIL",
-    "message": "expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -164,8 +164,8 @@
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueOne",
-    "status": "FAIL",
-    "message": "Server did not return result in 20 seconds."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -285,7 +285,7 @@
     "class": "OGCProcessDescription",
     "test": "testOGCProcessDescriptionInputDefinitionOfMixedType",
     "status": "SKIP",
-    "message": "No input definition of 'echo-fargate' process identifies a mixed type input"
+    "message": "No input definition of 'echo' process identifies a mixed type input"
   },
   {
     "class": "OGCProcessDescription",
@@ -303,7 +303,7 @@
     "class": "OGCProcessDescription",
     "test": "testOGCProcessDescriptionOutputDefinitionOfMixedType",
     "status": "SKIP",
-    "message": "No output definition of 'echo-fargate' process identifies a mixed type output"
+    "message": "No output definition of 'echo' process identifies a mixed type output"
   },
   {
     "class": "OGCProcessDescription",

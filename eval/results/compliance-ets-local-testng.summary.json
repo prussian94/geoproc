@@ -2,8 +2,8 @@
   {
     "class": "Jobs",
     "test": "testJobCreationAutoExecutionMode",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -19,15 +19,15 @@
   },
   {
     "class": "Jobs",
-    "test": "testJobCreationInputInline",
-    "status": "PASS",
-    "message": ""
-  },
-  {
-    "class": "Jobs",
     "test": "testJobCreationInputArray",
     "status": "SKIP",
     "message": "No input of type array found."
+  },
+  {
+    "class": "Jobs",
+    "test": "testJobCreationInputInline",
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -57,13 +57,13 @@
     "class": "Jobs",
     "test": "testJobCreationInputRef",
     "status": "FAIL",
-    "message": "body: More than 1 schema is valid. (code: 1023) From: body.<oneOf> expected [true] but found [false]"
+    "message": "Unrecognized token 'teststring': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false') at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 11]"
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputValidation",
     "status": "FAIL",
-    "message": "body: More than 1 schema is valid. (code: 1023) From: body.<oneOf> expected [true] but found [false]"
+    "message": "Unrecognized token 'teststring': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false') at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 11]"
   },
   {
     "class": "Jobs",
@@ -74,20 +74,20 @@
   {
     "class": "Jobs",
     "test": "testJobCreationOp",
-    "status": "FAIL",
-    "message": "body: Field 'jobID' is required. (code: 1026) From: body.<required> body: Field 'status' is required. (code: 1026) From: body.<required> body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] "
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationRequest",
-    "status": "FAIL",
-    "message": "body: Field 'jobID' is required. (code: 1026) From: body.<required> body: Field 'status' is required. (code: 1026) From: body.<required> body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] "
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSuccessAsync",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -140,38 +140,38 @@
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncDocument",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawMixedMulti",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawRef",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueMulti",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueOne",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsExceptionResultsNotReady",
     "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "message": "No input with id pause found."
   },
   {
     "class": "Jobs",
@@ -188,14 +188,14 @@
   {
     "class": "Jobs",
     "test": "testJobResultsSync",
-    "status": "FAIL",
-    "message": "Permission 7 and Requirement 33 of OGC 18-062r2 state that for servers that support the creation of a job for synchronously executed processes, a successful execution of the operation SHALL include an HTTP Link header wi"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobSuccess",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "GeneralHttp",

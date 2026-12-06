@@ -34,25 +34,31 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
    skips the offset for flagged items; the corrected mean is 0.58 (median 0.73, 30 % below 0.3).
    The Çumra AOI is plausible and is kept. An independent local implementation with the same
    mistake agreed to 2.4e-4, so agreement alone could not catch the bug; the physical-range check did.
-5. **OGC ETS cannot authenticate; facade defects it found.** `ogccite/ets-ogcapi-processes10`
-   (image `sha256:8879e2d6…11e8`, built 2025-01-07) has no auth parameter, so against the deployed
-   API almost all job tests fail with authorizer 401s (API Gateway's 401 body also lacks an OGC
-   `type`). The suite therefore also runs against the same facade code served locally without the
-   authorizer, twice: with `echoprocessid=echo` (Lambda, sync) and with `echo-fargate` (container,
-   async). The ETS decides async support from the echo process alone, so only the second subject
-   exercises the async path (`scripts/run-ets.ps1`). Facade fixes, deployed 2026-12-06 after all
-   measurements: `/processes?limit`; absolute `rel=monitor` Link on sync execution; exception
-   `type` on sync failure; OGC exception bodies for request-validation and body-parse 400s
-   (previously Fastify's default body); a `monitor` link in `statusInfo` while a job is in
-   progress; Lambda processes advertise only `sync-execute` (they had advertised `async-execute`
-   but always ran synchronously); `PUBLIC_BASE_URL` so the local subject's links are reachable
-   (they pointed at `https://host.docker.internal/…`, port 443).
-   Results (pass / fail / skip of 54), before (commit 37158d0) and after:
-   deployed 16/33/5 → 17/24/13; local `echo` 36/13/5 → 36/5/13; local `echo-fargate` – → 46/3/5.
-   Remaining failures: deployed, 401s from the authorizer; local, the ETS defects of item 11; the
-   two async failures say "Server did not return result in 20 seconds": the ETS stops polling after
-   20 s, while provisioning plus persistence alone take ≈ 27.6 s in E1 (viewshed-10km medians:
-   T_prov 17.329 s + T_persist 10.313 s), before any queueing behind the cap of 10.
+5. **OGC compliance: the ETS found facade defects; final result 0 failures.** The ETS
+   (`ogccite/ets-ogcapi-processes10` 1.3, image `sha256:8879e2d6…11e8`, the latest published) has no
+   auth parameter. Subjects (`scripts/run-ets.ps1`): **deployed**, the deployed API reached through
+   `scripts/ets-auth-proxy.mjs`, which injects a deployer bearer token and rewrites the API origin in
+   headers and bodies, so API Gateway, the JWT authorizer and the facade Lambda are exercised unchanged;
+   **local**, the same facade code served without the authorizer. Facade defects found and fixed
+   (deployed 2026-12-06, after all measurements): `/processes?limit`; OGC exception bodies for
+   request-validation and body-parse 400s (Fastify's default body had no `type`); `type` on sync
+   failure; a `monitor` link in `statusInfo` while a job is in progress; link origin overridable
+   (`PUBLIC_BASE_URL`, local subject only); Lambda processes advertised `async-execute` but always
+   ran synchronously, now async on `Prefer: respond-async` (item 12); synchronous results ignored the
+   requested `outputs` and `response` and returned undeclared fields and raw `s3://` hrefs (item 13).
+   Results (pass / fail / skip of 54):
+
+   | ETS run | deployed | local |
+   |---|---|---|
+   | official ETS, before (commit 37158d0) | 16 / 33 / 5 (no proxy: 401s) | 36 / 13 / 5 |
+   | official ETS, after all fixes | 47 / 2 / 5 | 47 / 2 / 5 |
+   | patched ETS (`eval/ets-patch`, item 11) | **48 / 0 / 6** | **48 / 0 / 6** |
+
+   The 6 skips are tests whose inputs the platform's `echo` does not have (array, bounding box,
+   `pause`, an input with a declared format, mixed-type input/output); `echo` was deliberately not
+   extended to the OGC reference echo (decision 2026-12-05/06). Intermediate runs on 2026-12-06 also
+   used a third subject, `echo-fargate`, to cover the async path before item 12; it is no longer needed
+   (two of its tests timed out: the ETS stops polling after 20 s, a Fargate job needs ≈ 27.6 s).
 6. **H3 model amendment.** Erlang-C requires utilisation ρ < 1. A 50-job burst in 60 s with about
    40 s of slot occupancy gives ρ ≈ 3, so the burst is a transient, not a steady state. H3 is
    evaluated against a transient queue simulation (actual arrival times, c = 10, measured
@@ -82,18 +88,43 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
     updates afterwards (the harness's `COLD_TAG` cold-start forcing), so this image served every H1
     invocation. Record: `eval/results/faas-image-measured.json`. A `.dockerignore` now keeps local
     `target/` builds out of the asset hash.
-11. **ETS defects (source read: `Jobs.java`, ets-ogcapi-processes10 master, commit 996dbe3,
-    2024-11-22).** Local failures not caused by the facade:
+11. **ETS defects and the patched ETS (source read: `Jobs.java`, ets-ogcapi-processes10 master, commit 996dbe3,
+    2024-11-22; tag 1.3 = commit 7ec421d9, unchanged since in `Jobs.java` and the bundled spec).**
+    The ETS always validates against its bundled spec (`USE_LOCAL_SCHEMA` is hard-coded `true`).
     - `testJobResultsSync` matches the literal substring `rel=monitor` and takes the URL as
       `header.split(";")[0]`, keeping the `<…>` brackets. Java's `URI.create` rejects that string
       (checked with jshell: `IllegalArgumentException: Illegal character in scheme name at index
-      0`), so an RFC 8288-conformant `Link: <url>; rel="monitor"` cannot pass. The facade keeps the
-      RFC form (decision 2026-12-06).
-    - `testJobCreationOp` and `testJobCreationRequest` validate a synchronous 200 raw result against
-      the `getStatus` (statusInfo) schema, so any raw sync result fails (`jobID`/`status`/`type`
-      required).
-    - `testJobCreationInputRef` and `testJobCreationInputValidation`: openapi4j reports "More than 1
-      schema is valid" (`oneOf`). The ETS defines `checkForIssue54` to tolerate this known schema
-      ambiguity (ogcapi-processes issue 350) but never calls it.
-    - `testJobCreationSyncRawValueOne` sends a sync `response=raw` request even when the echo
-      process is async-only and expects `teststring` in the 201 body.
+      0`), so an RFC 8288-conformant `Link: <url>; rel="monitor"` cannot pass. Resolved without a
+      patch: the facade no longer creates jobs for synchronous executions (item 13; OGC Permission 7
+      is optional), so Requirement 33 and this test do not apply.
+    - `testJobCreationOp` and `testJobCreationRequest` validate a synchronous raw result against the
+      `statusInfo` schema. They take that branch only for sync-only echo processes; resolved without a
+      patch by item 12 (echo supports both modes).
+    - `testJobCreationSyncRawValueOne` sends a sync request even to an async-only echo process;
+      irrelevant once `echo` supports both modes.
+    - `testJobCreationInputRef` and `testJobCreationInputValidation`: the ETS JSON-parses every
+      synchronous 200 body, so the raw text result that Requirement 28 prescribes fails to parse
+      (although the bundled spec lists "Text-based single data output"); a JSON string or object
+      body instead fails the bundled schema's `oneOf` ("More than 1 schema is valid", ogcapi-processes
+      issue 350). The ETS defines `checkForIssue54` for this ambiguity but never calls it. No
+      conformant response passes these two tests, so they run with a patched ETS
+      (`eval/ets-patch/`: official image + `Jobs.class` recompiled from the 1.3 source with a 26-line
+      patch; 77 of 79 jar entries byte-identical): non-JSON sync 200 bodies are validated as strings,
+      and a result is accepted when every validation item is the issue-350 ambiguity.
+12. **Async execution of FaaS-class processes (2026-12-06).** `Prefer: respond-async` on a Lambda
+    process: the facade writes an `accepted` job, invokes the function with `InvocationType=Event`
+    and returns 201 + `Location`; Lambda's on-success and on-failure destinations deliver the
+    invocation record to `control/src/faas-completion.ts`, which writes the terminal state
+    (conditional on accepted/running, so dismissal wins); retries 0. No queue and no execution slot.
+    Chosen over routing through the job manager, which would have needed a longer job-manager
+    timeout and queue visibility (components of the H3 measurement). Without `Prefer`, execution
+    stays synchronous (Requirement 25C). Gate 1 checks the path.
+13. **Synchronous results per OGC Requirements 27–32 (2026-12-06).** The sync path returned the
+    worker's whole output object (including undeclared fields such as echo's `jobId` and raw
+    `s3://` hrefs) regardless of the request. Now: only the requested (declared) outputs, `s3://`
+    hrefs presigned; `response=document` returns a results document; the default `response=raw`
+    returns one output as the value itself (strings as `text/plain`, other values as JSON) and
+    several as `multipart/related`. Synchronous executions create no OGC job (Permission 7 not
+    taken): no `Link` header; the execution record is kept internally (`internal: true`) for audit
+    and measurement and is never listed or served by `/jobs`. Clients that expect a JSON object (web
+    UI, eval harness) send `response=document`.

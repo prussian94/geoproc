@@ -2,20 +2,20 @@
   {
     "class": "Jobs",
     "test": "testJobCreationAutoExecutionMode",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationDefaultExecutionMode",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationDefaultOutputs",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -26,8 +26,8 @@
   {
     "class": "Jobs",
     "test": "testJobCreationInputInline",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
@@ -38,164 +38,164 @@
   {
     "class": "Jobs",
     "test": "testJobCreationInputInlineBinary",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputInlineMixed",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputInlineObject",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputRef",
     "status": "FAIL",
-    "message": "Got unexpected status code: 401"
+    "message": "Unrecognized token 'teststring': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false') at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 11]"
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputValidation",
     "status": "FAIL",
-    "message": "Got unexpected status code: 401"
+    "message": "Unrecognized token 'teststring': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false') at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 11]"
   },
   {
     "class": "Jobs",
     "test": "testJobCreationInputs",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationOp",
-    "status": "FAIL",
-    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationRequest",
-    "status": "FAIL",
-    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSuccessAsync",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSyncDocument",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSyncRawMixedMulti",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSyncRawRef",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSyncRawValueMulti",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSyncRawValueOne",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobExceptionNoSuchJob",
-    "status": "FAIL",
-    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobOp",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResults",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncDocument",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawMixedMulti",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawRef",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueMulti",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueOne",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsExceptionResultsNotReady",
     "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
+    "message": "No input with id pause found."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsFailed",
-    "status": "FAIL",
-    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsNoSuchJob",
-    "status": "FAIL",
-    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobResultsSync",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "Jobs",
     "test": "testJobSuccess",
-    "status": "SKIP",
-    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "GeneralHttp",
@@ -314,13 +314,13 @@
   {
     "class": "JobList",
     "test": "testJobList",
-    "status": "FAIL",
-    "message": "jobList.testjobList(): An exception occured when trying to retrieve the job list from https://zzp95259ze.execute-api.eu-north-1.amazonaws.com//jobs"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "JobList",
     "test": "testJobListSuccess",
-    "status": "FAIL",
-    "message": "The response document failed validation against: https://schemas.opengis.net/ogcapi/processes/part1/1.0/openapi/schemas/jobList.yaml expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   }
 ]
