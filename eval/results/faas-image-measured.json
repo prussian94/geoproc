@@ -1,0 +1,16 @@
+{
+  "note": "Image of the vessel-density FaaS function as measured in E3/H1 (the H1 environment records have imageDigest=null for it). Captured 2026-12-06 before a cdk deploy replaced the image (comment-only source change, commit 0a48227, plus floating base images). CloudTrail shows CreateFunction at 2026-12-05T15:25:38Z and afterwards only UpdateFunctionConfiguration calls (the harness's COLD_TAG cold-start forcing, 16:31-16:53Z), no UpdateFunctionCode, so this image served every H1 Lambda invocation.",
+  "functionName": "GeoprocPlatform-VesselDensityFaas4713066E-OkF2vSWZZM8l",
+  "imageUri": "122552374850.dkr.ecr.eu-north-1.amazonaws.com/cdk-hnb659fds-container-assets-122552374850-eu-north-1:48d1e43627a5ab72591a9e4c9e9d0fc519fa0141b99688983512f1927a6bc5c8",
+  "resolvedImageUri": "122552374850.dkr.ecr.eu-north-1.amazonaws.com/cdk-hnb659fds-container-assets-122552374850-eu-north-1@sha256:fcbdc708ab3492adb9bac2808b35e2c715e241220d240dc12625cf2d1159bc36",
+  "codeSha256": "fcbdc708ab3492adb9bac2808b35e2c715e241220d240dc12625cf2d1159bc36",
+  "createFunction": "2026-12-05T15:25:38Z",
+  "lastModifiedBeforeRedeploy": "2026-12-05T16:53:55Z",
+  "memorySizeMb": 3008,
+  "architecture": "x86_64",
+  "replacedBy": {
+    "codeSha256": "eefcd17e30069bf3a0207679dc6ed422b78e8ebd4917e63b22f11b4cac91bba2",
+    "lastModified": "2026-12-06T08:03:21Z",
+    "reason": "cdk deploy of the facade OGC fixes rebuilt the image (comment-only source change + floating base images); not used for any measurement"
+  }
+}

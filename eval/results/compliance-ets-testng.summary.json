@@ -2,8 +2,8 @@
   {
     "class": "Jobs",
     "test": "testJobCreationAutoExecutionMode",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
   },
   {
     "class": "Jobs",
@@ -75,19 +75,19 @@
     "class": "Jobs",
     "test": "testJobCreationOp",
     "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
   },
   {
     "class": "Jobs",
     "test": "testJobCreationRequest",
     "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "message": "body: Field 'type' is required. (code: 1026) From: body.<required> expected [true] but found [false]"
   },
   {
     "class": "Jobs",
     "test": "testJobCreationSuccessAsync",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
@@ -140,38 +140,38 @@
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncDocument",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawMixedMulti",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawRef",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueMulti",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsAsyncRawValueOne",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
     "test": "testJobResultsExceptionResultsNotReady",
     "status": "SKIP",
-    "message": "No input with id pause found."
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode."
   },
   {
     "class": "Jobs",
@@ -194,8 +194,8 @@
   {
     "class": "Jobs",
     "test": "testJobSuccess",
-    "status": "FAIL",
-    "message": "Got unexpected status code: 401 expected [true] but found [false]"
+    "status": "SKIP",
+    "message": "This test is skipped because the server has not declared support for asynchronous execution mode. Also note that the specification does not mandate that servers create a job as a result of executing a process synchronous"
   },
   {
     "class": "GeneralHttp",
@@ -248,8 +248,8 @@
   {
     "class": "ProcessList",
     "test": "testPlLimitResponse",
-    "status": "FAIL",
-    "message": "Wrong number of processes, expected 1, got 6 expected [true] but found [false]"
+    "status": "PASS",
+    "message": ""
   },
   {
     "class": "ProcessList",
