@@ -1,0 +1,319 @@
+{
+ "retrievedOn": "2026-12-07",
+ "source": "AWS Cost Explorer GetCostAndUsage, RECORD_TYPE=Usage (gross usage before credits)",
+ "period": "2026-12-01 to 2026-12-06 inclusive (data for 2026-12-06 may be incomplete at retrieval)",
+ "note": "Evidence for the cost scope of thesis Section 5.6.4.",
+ "byServiceAndUsageType": [
+  {
+   "service": "AWS CloudFormation",
+   "usageType": "EUN1-Resource-Operation-Count",
+   "quantity": 279.0,
+   "unit": "Count",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Key Management Service",
+   "usageType": "eu-north-1-KMS-Requests",
+   "quantity": 121.0,
+   "unit": "Requests",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-Lambda-GB-Second",
+   "quantity": 1650.275,
+   "unit": "Lambda-GB-Second",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-Lambda-GB-Second-ARM",
+   "quantity": 230.321,
+   "unit": "Lambda-GB-Second",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-Request",
+   "quantity": 13208.0,
+   "unit": "Requests",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-Request-ARM",
+   "quantity": 8.0,
+   "unit": "Requests",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-USE1-AWS-In-Bytes",
+   "quantity": 0.00010256,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "AWS Lambda",
+   "usageType": "EUN1-USE1-AWS-Out-Bytes",
+   "quantity": 8.0209e-05,
+   "unit": "GB",
+   "usd": 2e-06
+  },
+  {
+   "service": "Amazon API Gateway",
+   "usageType": "EUN1-ApiGatewayHttpRequest",
+   "quantity": 6142.0,
+   "unit": "Requests",
+   "usd": 0.006511
+  },
+  {
+   "service": "Amazon API Gateway",
+   "usageType": "EUN1-DataTransfer-Out-Bytes",
+   "quantity": 0.3429008872,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon CloudFront",
+   "usageType": "EU-DataTransfer-Out-Bytes",
+   "quantity": 0.0024871178,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon CloudFront",
+   "usageType": "EU-Requests-Tier2-HTTPS",
+   "quantity": 194.0,
+   "unit": "Requests",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon CloudFront",
+   "usageType": "Invalidations",
+   "quantity": 8.0,
+   "unit": "URLs",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Cognito",
+   "usageType": "EUN1-CUPM2MAppClientsFull",
+   "quantity": 0.85277094,
+   "unit": "CognitoUserPools-M2MAppClientMo",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Cognito",
+   "usageType": "EUN1-CUPM2MTokenRequestsFull",
+   "quantity": 90.0,
+   "unit": "CognitoUserPools-M2MTokens",
+   "usd": 0.2025
+  },
+  {
+   "service": "Amazon Cognito",
+   "usageType": "EUN1-CognitoEssentialsMAU",
+   "quantity": 2.0,
+   "unit": "CognitoUserPoolsMAU",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon DynamoDB",
+   "usageType": "EUN1-ReadRequestUnits",
+   "quantity": 87817.5,
+   "unit": "ReadRequestUnits",
+   "usd": 0.011811
+  },
+  {
+   "service": "Amazon DynamoDB",
+   "usageType": "EUN1-TimedStorage-ByteHrs",
+   "quantity": 2.9123e-05,
+   "unit": "GB-Month",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon DynamoDB",
+   "usageType": "EUN1-WriteRequestUnits",
+   "quantity": 13744.0,
+   "unit": "WriteRequestUnits",
+   "usd": 0.009208
+  },
+  {
+   "service": "Amazon EC2 Container Registry (ECR)",
+   "usageType": "EUN1-TimedStorage-ByteHrs",
+   "quantity": 0.0494349192,
+   "unit": "GB-Month",
+   "usd": 0.004943
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-CloudFront-In-Bytes",
+   "quantity": 0.001850547,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-CloudFront-Out-Bytes",
+   "quantity": 0.0002511226,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-DataTransfer-Regional-Bytes",
+   "quantity": 0.1411554972,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-Fargate-GB-Hours",
+   "quantity": 46.2616666381,
+   "unit": "Hrs",
+   "usd": 0.226682
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-Fargate-vCPU-Hours:perCPU",
+   "quantity": 17.3466666911,
+   "unit": "Hrs",
+   "usd": 0.771927
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-USW2-AWS-In-Bytes",
+   "quantity": 28.6536667296,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Elastic Container Service",
+   "usageType": "EUN1-USW2-AWS-Out-Bytes",
+   "quantity": 0.069942215,
+   "unit": "GB",
+   "usd": 0.001399
+  },
+  {
+   "service": "Amazon Simple Queue Service",
+   "usageType": "EUN1-DataTransfer-In-Bytes",
+   "quantity": 4.828e-06,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Queue Service",
+   "usageType": "EUN1-Requests-Tier1",
+   "quantity": 62004.0,
+   "unit": "Requests",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "DataTransfer-Out-Bytes",
+   "quantity": 2.03e-06,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-CloudFront-Out-Bytes",
+   "quantity": 0.0070433787,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-DataTransfer-In-Bytes",
+   "quantity": 0.228644404,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-DataTransfer-Out-Bytes",
+   "quantity": 0.0876795381,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-Requests-Annotation-Tier1",
+   "quantity": 1.0,
+   "unit": "Requests",
+   "usd": 5e-06
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-Requests-Tier1",
+   "quantity": 8599.0,
+   "unit": "Requests",
+   "usd": 0.042995
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-Requests-Tier2",
+   "quantity": 5370.0,
+   "unit": "Requests",
+   "usd": 0.002148
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "EUN1-TimedStorage-ByteHrs",
+   "quantity": 9.29e-05,
+   "unit": "GB-Month",
+   "usd": 2e-06
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "Global-Bucket-Hrs-FreeTier",
+   "quantity": 0.0215053719,
+   "unit": "Bucket-Mo",
+   "usd": 0.0
+  },
+  {
+   "service": "Amazon Simple Storage Service",
+   "usageType": "Requests-Tier1",
+   "quantity": 2.0,
+   "unit": "Requests",
+   "usd": 1e-05
+  },
+  {
+   "service": "Amazon Virtual Private Cloud",
+   "usageType": "EUN1-PublicIPv4:InUseAddress",
+   "quantity": 19.822255,
+   "unit": "Hrs",
+   "usd": 0.099111
+  },
+  {
+   "service": "AmazonCloudWatch",
+   "usageType": "EUN1-DataProcessing-Bytes",
+   "quantity": 0.0010470234,
+   "unit": "GB",
+   "usd": 0.0
+  },
+  {
+   "service": "AmazonCloudWatch",
+   "usageType": "EUN1-TimedStorage-ByteHrs",
+   "quantity": 0.0001004371,
+   "unit": "GB-Month",
+   "usd": 0.0
+  },
+  {
+   "service": "AmazonCloudWatch",
+   "usageType": "EUN1-VendedLog-Bytes",
+   "quantity": 0.0069973005,
+   "unit": "GB",
+   "usd": 0.0
+  }
+ ],
+ "logIngestion20261205": {
+  "incomingBytes": 6174645.0,
+  "jobsRecorded": 704,
+  "source": "CloudWatch AWS/Logs IncomingBytes, account level, 2026-12-05 UTC"
+ },
+ "cognitoM2MTokenPriceUsd_eu_north_1": {
+  "tier1_0_250000": 0.00225,
+  "appClient": 0.0,
+  "source": "AWS Price List Query API, AmazonCognito, 2026-12-07"
+ }
+}

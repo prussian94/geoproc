@@ -636,8 +636,8 @@ def h3(out: dict, md: list[str]) -> None:
 # ------------------------------------------------------------------ costs (5.6.4)
 IDLE_SNAPSHOT_20261205 = {"ecrGb": 1.38, "ecrUsd": 0.138, "dataGb": 0.125, "s3Usd": 0.0029, "totalUsdPerMonth": 0.141,
                           "measuredOn": "2026-12-05",
-                          "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, "
-                                  "CloudFront, CloudWatch within free tiers at prototype volume (not modeled)."}
+                          "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Excluded: "
+                                  "CloudWatch Logs, Cognito, CloudFront, data transfer (sized in billing-2026-12-07.json)."}
 
 
 def costs(out: dict, md: list[str], p: dict) -> None:
@@ -671,8 +671,8 @@ def costs(out: dict, md: list[str], p: dict) -> None:
         Bucket=common.Stack()["DataBucketName"]) for o in page.get("Contents", []))
     idle = {"ecrGb": round(img_bytes / 1e9, 2), "ecrUsd": round(img_bytes / 1e9 * p["ecr_storage_gb_month"], 3),
             "dataGb": round(data_bytes / 1e9, 3), "s3Usd": round(data_bytes / 1e9 * p["s3_standard_gb_month"], 4),
-            "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, CloudFront, "
-                    "CloudWatch within free tiers at prototype volume (not modeled)."}
+            "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Excluded: CloudWatch "
+                    "Logs, Cognito, CloudFront, data transfer (sized in billing-2026-12-07.json)."}
     idle["totalUsdPerMonth"] = round(idle["ecrUsd"] + idle["s3Usd"], 3)
     idle["measuredOn"] = datetime.date.today().isoformat()
     # The idle cost is a live measurement of the account. The thesis reports the state of the measurement run

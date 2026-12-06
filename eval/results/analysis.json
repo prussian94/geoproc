@@ -2475,14 +2475,14 @@
       "s3Usd": 0.0029,
       "totalUsdPerMonth": 0.141,
       "measuredOn": "2026-12-05",
-      "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, CloudFront, CloudWatch within free tiers at prototype volume (not modeled)."
+      "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Excluded: CloudWatch Logs, Cognito, CloudFront, data transfer (sized in billing-2026-12-07.json)."
     },
     "idleMonthlyRemeasured": {
       "ecrGb": 1.9,
       "ecrUsd": 0.19,
       "dataGb": 0.216,
       "s3Usd": 0.005,
-      "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Cognito, CloudFront, CloudWatch within free tiers at prototype volume (not modeled).",
+      "note": "Lambda, API Gateway, SQS, DynamoDB on-demand, Fargate: no charge when idle. Excluded: CloudWatch Logs, Cognito, CloudFront, data transfer (sized in billing-2026-12-07.json).",
       "totalUsdPerMonth": 0.195,
       "measuredOn": "2026-12-07"
     }

@@ -8,6 +8,12 @@ with one file changed: `org/opengis/cite/ogcapiprocesses10/jobs/Jobs.class` (and
 byte-identical (CRC) to the official jar. `Jobs.java` and the bundled OpenAPI are unchanged on the ETS master
 branch since 1.3 (checked 2026-12-06), so no newer upstream version contains a fix.
 
+Upstream status (checked 2026-12-07): both defects are reported in
+[ets-ogcapi-processes10#106](https://github.com/opengeospatial/ets-ogcapi-processes10/issues/106) (2025-10-22), and the open
+pull request [#107](https://github.com/opengeospatial/ets-ogcapi-processes10/pull/107) (2026-12-02, not merged) makes the
+same two changes. #107 skips schema validation for non-JSON `execute` 200 responses instead of validating them as
+strings, and re-applies the `checkForIssue54` tolerance; this patch was written independently and gives the same result.
+
 Build: `./build.ps1` (Docker + git). Run: `scripts/run-ets.ps1 -EtsImage geoproc/ets-ogcapi-processes10:1.3-geoproc-patch`
 (writes `eval/results/compliance-ets*-patched-testng.xml`; the official-ETS result files are kept).
 

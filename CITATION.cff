@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or its evaluation data, please cite it as below."
+title: "geoproc-cloud: customized geospatial analysis services on public cloud (OGC API – Processes Parts 1 and 2)"
+type: software
+authors:
+  - family-names: "Apohan"
+    given-names: "Hakan"
+    affiliation: "Istanbul Technical University"
+license: Apache-2.0
+repository-code: "https://github.com/prussian94/geoproc"
+abstract: >-
+  Reference implementation of OGC API – Processes Part 1 (Core) and the draft Part 2
+  (Deploy, Replace, Undeploy) on AWS serverless infrastructure, with the evaluation harness,
+  raw measurement records and analysis script of the M.Sc. thesis "Design and implementation
+  of customized geospatial analysis services in cloud environments".
+keywords:
+  - OGC API – Processes
+  - geoprocessing
+  - serverless
+  - cloud-native geospatial
+  - CWL
+references:
+  - type: thesis
+    title: "Design and implementation of customized geospatial analysis services in cloud environments"
+    authors:
+      - family-names: "Apohan"
+        given-names: "Hakan"
+    institution:
+      name: "Istanbul Technical University"
+    thesis-type: "M.Sc. thesis"
