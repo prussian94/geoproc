@@ -41,7 +41,19 @@ const executeBodySchema = {
 export function buildApp(): FastifyInstance {
   const app = Fastify({ logger: true });
 
-  const base = (req: { protocol: string; hostname: string }) => `https://${req.hostname}`;
+  // Request-validation and body-parse errors become OGC exceptions (exception.yaml requires `type`).
+  // Registered before any route: Fastify binds each route to the handler in place when it is created.
+  app.setErrorHandler((error: { statusCode?: number; validation?: unknown; message: string }, _req, reply) => {
+    if (error.validation || error.statusCode === 400) {
+      return reply.code(400).send({ type: INVALID_PARAMETER, title: 'Invalid request', detail: error.message });
+    }
+    throw error; // anything else: Fastify's default handler
+  });
+
+  // Behind API Gateway the public origin is always https on 443. PUBLIC_BASE_URL overrides it for the
+  // local ETS subject (scripts/run-ets.ps1), which serves plain http on another port; unset in AWS.
+  const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL?.replace(/\/+$/, '');
+  const base = (req: { protocol: string; hostname: string }) => PUBLIC_BASE_URL ?? `https://${req.hostname}`;
 
   app.get('/', async (req) => ({
     title: 'geoproc-cloud',
@@ -281,6 +293,10 @@ function statusInfo(job: JobRecord, baseUrl: string) {
     failureCode: job.failureCode,
     links: [
       { href: `${baseUrl}/jobs/${job.jobId}`, rel: 'self', type: 'application/json' },
+      // In-progress jobs point clients at the status document to poll (clients match rel exactly).
+      ...(job.status === 'accepted' || job.status === 'running'
+        ? [{ href: `${baseUrl}/jobs/${job.jobId}`, rel: 'monitor', type: 'application/json' }]
+        : []),
       ...(job.status === 'successful'
         ? [{ href: `${baseUrl}/jobs/${job.jobId}/results`, rel: 'http://www.opengis.net/def/rel/ogc/1.0/results', type: 'application/json' }]
         : []),
