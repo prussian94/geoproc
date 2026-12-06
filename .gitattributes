@@ -1,3 +1,4 @@
 # Shell scripts must stay LF — they execute inside Linux containers.
 *.sh text eol=lf
 *.ps1 text eol=crlf
+*.patch text eol=lf
