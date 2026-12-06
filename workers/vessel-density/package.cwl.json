@@ -91,7 +91,8 @@
         ],
         "layers": {
           "density": { "label": "Positions per cell", "style": "choropleth", "property": "value", "ramp": ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"] }
-        }
+        },
+        "downloads": { "density": "Density grid (GeoJSON)", "summary": "Summary (JSON)" }
       }
     },
     "geoproc:substrate": "fargate",

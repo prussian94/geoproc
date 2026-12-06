@@ -61,7 +61,7 @@ export interface UiHints {
   composites?: Record<string, CompositeHint>;
   inputs?: Record<string, InputHint>;
   groups?: { title: string; inputs: string[]; advanced?: boolean }[];
-  results?: { headline?: Headline[]; layers?: Record<string, LayerHint> };
+  results?: { headline?: Headline[]; layers?: Record<string, LayerHint>; downloads?: Record<string, string> };
 }
 
 export type Analysis = ProcessDescription & { ui: UiHints };

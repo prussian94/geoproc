@@ -104,7 +104,8 @@
         "layers": {
           "preview": { "label": "NDVI change", "gradient": { "colors": ["#ff0000", "#ffffff", "#00ff00"], "labels": ["−0.4 loss", "0", "+0.4 gain"] } },
           "exceedance": { "label": "Vigor-loss areas", "style": "outline", "color": "#b91c1c" }
-        }
+        },
+        "downloads": { "anomaly": "NDVI change raster (GeoTIFF)", "exceedance": "Vigor-loss areas (GeoJSON)", "preview": "Map image (PNG)", "summary": "Summary (JSON)" }
       }
     },
     "geoproc:substrate": "fargate",

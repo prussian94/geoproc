@@ -4,17 +4,21 @@ on:
   push:
     branches: [main]
 
+# Static checks only: no AWS credentials in CI (deployments are done by the operator, see README).
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter infra build
+      # Type-check every package (facade, control, infra) and build the web UI bundle.
+      - run: pnpm -r run build
+      # Synthesize the whole platform (CloudFormation) without deploying it.
       - run: pnpm --filter infra exec cdk synth --quiet
-  # Phase 3+: add facade tests, worker image builds (OIDC role, no long-lived keys)
+      # Every case-study package must stay valid JSON (UI hints included).
+      - run: for f in workers/*/package.cwl.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"; done

@@ -74,7 +74,8 @@
         ],
         "layers": {
           "preview": { "label": "Visibility", "legend": [ { "color": "#ff8c00", "label": "Visible" }, { "color": "#1e286e", "label": "Not visible" } ] }
-        }
+        },
+        "downloads": { "viewshed": "Visibility raster (GeoTIFF)", "preview": "Map image (PNG)", "summary": "Summary (JSON)" }
       }
     },
     "geoproc:substrate": "fargate",

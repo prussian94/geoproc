@@ -161,6 +161,7 @@ Each item below was found by a Phase 6 measurement or validation step, not by de
     state the pending-scan policy and this observation.
 18. **Image digests after the post-measurement redeploys.** Measured (E1–E5, validations): viewshed
     `d4588750…` (v1.0.1), vessel-density `b36dc7f0…` (v1.0.1), ndvi-anomaly `1233d834…` (v1.0.3).
-    Live after 2026-12-06: viewshed `7f855a70…` (v1.0.3), vessel-density `1b7c32a4…` (v1.0.2; same
+    Sealed (`v1.0`, 2026-12-06): viewshed `7f855a70…` (v1.0.4), vessel-density `1b7c32a4…` (v1.0.3; same
     source, the Java build is not byte-reproducible; 42 HIGH / 0 CRITICAL), ndvi-anomaly unchanged
-    `1233d834…` (v1.0.4, descriptor-only change).
+    `1233d834…` (v1.0.5). The last redeploys changed descriptors only (UI hints, download labels); every image
+    scan was COMPLETE with 0 CRITICAL before deployment.

@@ -14,6 +14,17 @@ foreach ($name in $Only) {
     docker push "${repo}:$name"
     if ($LASTEXITCODE -ne 0) { throw "docker push $name failed" }
 
+    # Wait for the ECR scan before deploying, so the server-side scan gate judges a COMPLETE scan
+    # (the gate lets a still-pending scan through by prototype policy; ADR-0005 item 17).
+    $deadline = (Get-Date).AddMinutes(10)
+    do {
+        Start-Sleep -Seconds 10
+        $scan = aws ecr describe-image-scan-findings --repository-name $repo.Split('/')[-1] --image-id "imageTag=$name" `
+            --region $Region --query '{s:imageScanStatus.status,c:imageScanFindings.findingSeverityCounts.CRITICAL}' --output json 2>$null | ConvertFrom-Json
+    } until ($scan.s -in @('COMPLETE', 'FAILED', 'UNSUPPORTED_IMAGE') -or (Get-Date) -gt $deadline)
+    Write-Host "   scan ${name}: $($scan.s), CRITICAL $([int]$scan.c)"
+    if ($scan.s -ne 'COMPLETE') { throw "image scan for $name did not complete ($($scan.s))" }
+
     $cwl = (Get-Content (Join-Path $dir 'package.cwl.json') -Raw).
         Replace('{{REPO_URI}}', $repo).Replace('{{DATA_BUCKET}}', $Stack['DataBucketName']) | ConvertFrom-Json
     $body = @{ cwl = $cwl } | ConvertTo-Json -Depth 10

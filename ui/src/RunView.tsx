@@ -101,7 +101,7 @@ export function RunView({ job, analysis, summary, files, onCancel, onRerun, onNe
               <li key={k}>
                 <a href={o.href} target="_blank" rel="noreferrer" download>
                   <Icon name="download" size={15} />
-                  <span>{analysis?.outputs[k]?.title ?? humanize(k)}</span>
+                  <span>{analysis?.ui.results?.downloads?.[k] ?? analysis?.outputs[k]?.title ?? humanize(k)}</span>
                 </a>
                 <small>{(o.type ?? '').split(';')[0]}</small>
               </li>
